@@ -16,9 +16,6 @@ export interface PublicNavItem {
   href: string;
 }
 
-/**
- * Primary navigation for the 7 Public Website screens (Milestone 3).
- */
 export const PUBLIC_NAV_ITEMS: readonly PublicNavItem[] = [
   { id: "pub-home", labelKey: "publicNav.home", href: "/" },
   { id: "pub-about", labelKey: "publicNav.about", href: "/about" },
@@ -31,9 +28,6 @@ export const PUBLIC_NAV_ITEMS: readonly PublicNavItem[] = [
 
 export const PUBLIC_ROUTE_SET = new Set(PUBLIC_NAV_ITEMS.map((item) => item.href));
 
-/**
- * Active Foundation & Public entry routes shown in the internal/portal sidebar.
- */
 export const ACTIVE_NAV_ITEMS: readonly NavItem[] = [
   {
     id: "overview",
@@ -42,6 +36,7 @@ export const ACTIVE_NAV_ITEMS: readonly NavItem[] = [
     icon: "Globe",
     status: "completed",
     milestone: 3,
+    exactMatch: true,
   },
   {
     id: "design-system",
@@ -61,9 +56,6 @@ export const ACTIVE_NAV_ITEMS: readonly NavItem[] = [
   },
 ];
 
-/**
- * Active Demo Authentication routes (Milestone 2).
- */
 export const AUTH_NAV_ITEMS: readonly NavItem[] = [
   {
     id: "login",
@@ -99,107 +91,44 @@ export const AUTH_NAV_ITEMS: readonly NavItem[] = [
   },
 ];
 
-/**
- * Role-aware protected route shells (Milestone 2).
- */
+const STUDENT_PORTAL_ITEMS: readonly NavItem[] = [
+  { id: "st-dash", labelKey: "studentNav.dashboard", href: "/student", icon: "LayoutDashboard", status: "completed", milestone: 4, exactMatch: true },
+  { id: "st-profile", labelKey: "studentNav.profile", href: "/student/profile", icon: "User", status: "completed", milestone: 4 },
+  { id: "st-att", labelKey: "studentNav.attendance", href: "/student/attendance", icon: "CalendarCheck", status: "completed", milestone: 4 },
+  { id: "st-tt", labelKey: "studentNav.timetable", href: "/student/timetable", icon: "CalendarDays", status: "completed", milestone: 4 },
+  { id: "st-sub", labelKey: "studentNav.subjects", href: "/student/subjects", icon: "BookOpen", status: "completed", milestone: 4 },
+  { id: "st-asg", labelKey: "studentNav.assignments", href: "/student/assignments", icon: "ClipboardList", status: "completed", milestone: 4 },
+  { id: "st-mat", labelKey: "studentNav.materials", href: "/student/materials", icon: "FileText", status: "completed", milestone: 4 },
+  { id: "st-ex", labelKey: "studentNav.examinations", href: "/student/examinations", icon: "BookOpenCheck", status: "completed", milestone: 4 },
+  { id: "st-res", labelKey: "studentNav.results", href: "/student/results", icon: "Award", status: "completed", milestone: 4 },
+  { id: "st-lv", labelKey: "studentNav.leave", href: "/student/leave", icon: "CalendarOff", status: "completed", milestone: 4 },
+  { id: "st-ntf", labelKey: "studentNav.notifications", href: "/student/notifications", icon: "Bell", status: "completed", milestone: 4 },
+  { id: "st-ai", labelKey: "studentNav.aiAssistant", href: "/student/ai-assistant", icon: "Bot", status: "completed", milestone: 4, badge: "Demo" },
+  { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+];
+
+const PARENT_PORTAL_ITEMS: readonly NavItem[] = [
+  { id: "pr-dash", labelKey: "parentNav.dashboard", href: "/parent", icon: "LayoutDashboard", status: "completed", milestone: 4, exactMatch: true },
+  { id: "pr-att", labelKey: "parentNav.attendance", href: "/parent/attendance", icon: "CalendarCheck", status: "completed", milestone: 4 },
+  { id: "pr-perf", labelKey: "parentNav.performance", href: "/parent/performance", icon: "BarChart3", status: "completed", milestone: 4 },
+  { id: "pr-fees", labelKey: "parentNav.fees", href: "/parent/fees", icon: "Wallet", status: "completed", milestone: 4, badge: "Demo" },
+  { id: "pr-ntf", labelKey: "parentNav.notices", href: "/parent/notices", icon: "Bell", status: "completed", milestone: 4 },
+  { id: "pr-msg", labelKey: "parentNav.messages", href: "/parent/messages", icon: "MessageSquare", status: "completed", milestone: 4 },
+];
+
 const PORTAL_NAV_BY_ROLE: Record<DemoRole, readonly NavItem[]> = {
-  student: [
-    {
-      id: "student-shell",
-      labelKey: "nav.studentPortal",
-      href: "/student",
-      icon: "GraduationCap",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-    {
-      id: "library-shell",
-      labelKey: "nav.aiLibrary",
-      href: "/library",
-      icon: "Library",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-    {
-      id: "virtual-lab-shell",
-      labelKey: "nav.virtualLab",
-      href: "/virtual-lab",
-      icon: "FlaskConical",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-  ],
-  parent: [
-    {
-      id: "parent-shell",
-      labelKey: "nav.parentPortal",
-      href: "/parent",
-      icon: "Users",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-  ],
+  student: STUDENT_PORTAL_ITEMS,
+  parent: PARENT_PORTAL_ITEMS,
   faculty: [
-    {
-      id: "faculty-shell",
-      labelKey: "nav.facultyPortal",
-      href: "/faculty",
-      icon: "BookOpenCheck",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-    {
-      id: "library-shell",
-      labelKey: "nav.aiLibrary",
-      href: "/library",
-      icon: "Library",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-    {
-      id: "virtual-lab-shell",
-      labelKey: "nav.virtualLab",
-      href: "/virtual-lab",
-      icon: "FlaskConical",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
+    { id: "faculty-shell", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 2, badge: "Shell" },
+    { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+    { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
   ],
   admin: [
-    {
-      id: "admin-shell",
-      labelKey: "nav.adminPortal",
-      href: "/admin",
-      icon: "Building2",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-    {
-      id: "library-shell",
-      labelKey: "nav.aiLibrary",
-      href: "/library",
-      icon: "Library",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
-    {
-      id: "virtual-lab-shell",
-      labelKey: "nav.virtualLab",
-      href: "/virtual-lab",
-      icon: "FlaskConical",
-      status: "completed",
-      milestone: 2,
-      badge: "Shell",
-    },
+    { id: "admin-shell", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 2, badge: "Shell" },
+    { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+    { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
   ],
 };
 
@@ -207,64 +136,13 @@ export function getRoleNavItems(role: DemoRole): readonly NavItem[] {
   return PORTAL_NAV_BY_ROLE[role];
 }
 
-/**
- * Guarded route shell shortcuts shown in the internal sidebar when signed out.
- */
 export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
-  {
-    id: "student-portal",
-    labelKey: "nav.studentPortal",
-    href: "/student",
-    icon: "GraduationCap",
-    status: "completed",
-    milestone: 2,
-    badge: "Guard",
-  },
-  {
-    id: "parent-portal",
-    labelKey: "nav.parentPortal",
-    href: "/parent",
-    icon: "Users",
-    status: "completed",
-    milestone: 2,
-    badge: "Guard",
-  },
-  {
-    id: "faculty-portal",
-    labelKey: "nav.facultyPortal",
-    href: "/faculty",
-    icon: "BookOpenCheck",
-    status: "completed",
-    milestone: 2,
-    badge: "Guard",
-  },
-  {
-    id: "admin-portal",
-    labelKey: "nav.adminPortal",
-    href: "/admin",
-    icon: "Building2",
-    status: "completed",
-    milestone: 2,
-    badge: "Guard",
-  },
-  {
-    id: "ai-library",
-    labelKey: "nav.aiLibrary",
-    href: "/library",
-    icon: "Library",
-    status: "completed",
-    milestone: 2,
-    badge: "Guard",
-  },
-  {
-    id: "virtual-lab",
-    labelKey: "nav.virtualLab",
-    href: "/virtual-lab",
-    icon: "FlaskConical",
-    status: "completed",
-    milestone: 2,
-    badge: "Guard",
-  },
+  { id: "student-portal", labelKey: "nav.studentPortal", href: "/student", icon: "GraduationCap", status: "completed", milestone: 4, badge: "M4" },
+  { id: "parent-portal", labelKey: "nav.parentPortal", href: "/parent", icon: "Users", status: "completed", milestone: 4, badge: "M4" },
+  { id: "faculty-portal", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "admin-portal", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "ai-library", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "virtual-lab", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
 ];
 
 export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
@@ -292,8 +170,8 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     routePrefix: "/student/*",
     milestone: 4,
     screenCount: 12,
-    status: "planned",
-    description: "Protected shell active in M2. Dashboard, attendance, timetable, assignments, exams, results, leave & AI assistant in M4.",
+    status: "completed",
+    description: "Dashboard, profile, attendance, timetable, subjects, assignments, materials, exams, results, leave, notifications & demo AI assistant.",
   },
   {
     id: "area-parent",
@@ -301,8 +179,8 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     routePrefix: "/parent/*",
     milestone: 4,
     screenCount: 6,
-    status: "planned",
-    description: "Protected shell active in M2. Linked fictional student attendance, performance, fees demo & notices in M4.",
+    status: "completed",
+    description: "Linked fictional student dashboard, attendance, performance, fees demo status, notices & faculty communication demo.",
   },
   {
     id: "area-faculty",
@@ -343,64 +221,13 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
 ];
 
 export const MILESTONES: readonly MilestoneSummary[] = [
-  {
-    id: 1,
-    title: "Foundation & Shared System",
-    scope: "Project setup, design tokens, Inter & Noto Sans Malayalam fonts, light/dark themes, responsive layout shell, reusable components, docs.",
-    status: "completed",
-  },
-  {
-    id: 2,
-    title: "Demo Auth & Role Navigation",
-    scope: "Demo login, role selector, forgot/reset password screens, non-sensitive session context, role-aware navigation, protected route shells.",
-    status: "completed",
-    screensCount: 4,
-  },
-  {
-    id: 3,
-    title: "Public Website",
-    scope: "7 public pages covering home, about, configurable pilot department, academics, fictional faculty directory, demo events, and validated enquiry form.",
-    status: "completed",
-    screensCount: 7,
-  },
-  {
-    id: 4,
-    title: "Student & Parent Portals",
-    scope: "12 student screens and 6 parent screens scoped strictly to the linked fictional student.",
-    status: "planned",
-    screensCount: 18,
-  },
-  {
-    id: 5,
-    title: "Faculty & Admin Portals",
-    scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.",
-    status: "planned",
-    screensCount: 21,
-  },
-  {
-    id: 6,
-    title: "AI Digital Library",
-    scope: "6 screens including resource browser, sample PDF viewer, and clearly labelled sample AI chat.",
-    status: "planned",
-    screensCount: 6,
-  },
-  {
-    id: 7,
-    title: "AI Virtual Lab",
-    scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation.",
-    status: "planned",
-    screensCount: 7,
-  },
-  {
-    id: 8,
-    title: "Localization & Mobile Refinement",
-    scope: "Full English/Malayalam coverage on key screens and responsive tablet/mobile polish.",
-    status: "planned",
-  },
-  {
-    id: 9,
-    title: "QA, Docs & Preview Deployment",
-    scope: "Final QA pass, bug fixes, documentation, and preview deployment readiness.",
-    status: "planned",
-  },
+  { id: 1, title: "Foundation & Shared System", scope: "Project setup, design tokens, fonts, themes, responsive layout shell, reusable components, docs.", status: "completed" },
+  { id: 2, title: "Demo Auth & Role Navigation", scope: "Demo login, role selector, forgot/reset password, non-sensitive session context, role-aware nav, protected shells.", status: "completed", screensCount: 4 },
+  { id: 3, title: "Public Website", scope: "7 public pages covering home, about, pilot department, academics, fictional faculty directory, events, and contact.", status: "completed", screensCount: 7 },
+  { id: 4, title: "Student & Parent Portals", scope: "12 student screens and 6 parent screens backed by one shared fictional dataset and Reset Demo Data.", status: "completed", screensCount: 18 },
+  { id: 5, title: "Faculty & Admin Portals", scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.", status: "planned", screensCount: 21 },
+  { id: 6, title: "AI Digital Library", scope: "6 screens including resource browser, sample PDF viewer, and clearly labelled sample AI chat.", status: "planned", screensCount: 6 },
+  { id: 7, title: "AI Virtual Lab", scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation.", status: "planned", screensCount: 7 },
+  { id: 8, title: "Localization & Mobile Refinement", scope: "Full English/Malayalam coverage on key screens and responsive tablet/mobile polish.", status: "planned" },
+  { id: 9, title: "QA, Docs & Preview Deployment", scope: "Final QA pass, bug fixes, documentation, and preview deployment readiness.", status: "planned" },
 ];

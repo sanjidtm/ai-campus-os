@@ -5,35 +5,31 @@ Strict milestone workflow: implement **one milestone at a time**, verify with ru
 ## Milestone 1: Foundation, Design Tokens, Fonts, Shared Layout, Navigation & Reusable Components
 **Status:** Completed (approved)
 
-- [x] Next.js App Router scaffold, strict TypeScript, Tailwind CSS v4, brand tokens, light/dark themes, `Inter` & `Noto Sans Malayalam` fonts
-- [x] Responsive sidebar shell, reusable UI primitives, EN/ML foundation, configurable pilot context, PWA manifest/icon, docs
-- [x] Verified, committed, and pushed
-
 ## Milestone 2: Demo Authentication, Role Selection, Role-Aware Navigation & Route Shells
 **Status:** Completed (approved)
 
-- [x] Four demo auth screens: `/login`, `/select-role`, `/forgot-password`, `/reset-password`
-- [x] Fictional `@demo.edu` identities, non-sensitive `DemoSessionProvider`, Sign Out & Reset Demo
-- [x] Role-aware navigation and protected route shells (`/student`, `/parent`, `/faculty`, `/admin`, `/library`, `/virtual-lab`)
-- [x] Verified, committed, and pushed
-
 ## Milestone 3: Public Website (7 Main Screens)
-**Status:** Completed (awaiting review & approval before Milestone 4)
+**Status:** Completed (approved)
+
+## Milestone 4: Student Portal (12 Screens) & Parent Portal (6 Screens)
+**Status:** Completed (awaiting review & approval before Milestone 5)
 
 - [x] Pull latest `origin/main` and re-read documentation
-- [x] Create shared typed mock data (`src/types/public.ts`, `src/data/public-demo-data.ts`) with zero fabricated rankings, accreditation, staff identities, phone numbers, fees, or regulations
-- [x] Add original abstract geometric SVG hero visual (`src/components/shared/campus-hero-visual.tsx`) with zero official logos or copyrighted hotlinked images
-- [x] Add dedicated public college-website layout (`src/components/layout/public-shell.tsx`) while preserving the internal sidebar layout for `/design-system`, `/architecture`, auth, and protected route shells
-- [x] Build all 7 public screens: `/`, `/about`, `/departments`, `/academics`, `/faculty-directory`, `/events`, `/contact`
-- [x] Implement filtering & search on `/departments`, `/faculty-directory`, and `/events`
-- [x] Implement validated demo enquiry form on `/contact` (inline errors, demo-only success alert, immediate input reset, zero data sent or stored)
-- [x] Keep EN/ML switching working across public navbar, hero, and page headings; preserve light/dark themes, keyboard accessibility, and mobile drawer responsiveness
-- [x] Run app and interactively test all 7 public routes, filters, contact validation, EN/ML toggle, dark/light toggle, mobile layout (`390×844`), preservation checks, type-check, lint, and production build
+- [x] Build single shared fictional dataset (`src/types/portal.ts`, `src/data/portal-demo-data.ts`, `src/lib/portal-calculations.ts`)
+- [x] Build `PortalDataProvider` persisting only non-sensitive fictional mutations in `localStorage` with `Reset Demo Data`
+- [x] Build accessible CSS/SVG bar chart (`src/components/shared/mini-bar-chart.tsx`)
+- [x] Update role-aware sidebar/mobile navigation & EN/ML labels for all 12 Student and 6 Parent screens
+- [x] Build all 12 Student Portal routes: `/student`, `/student/profile`, `/student/attendance`, `/student/timetable`, `/student/subjects`, `/student/assignments`, `/student/materials`, `/student/examinations`, `/student/results`, `/student/leave`, `/student/notifications`, `/student/ai-assistant`
+- [x] Build all 6 Parent Portal routes (strictly linked to `DEMO-EE-001`): `/parent`, `/parent/attendance`, `/parent/performance`, `/parent/fees`, `/parent/notices`, `/parent/messages`
+- [x] Verify consistent live attendance formula (`Present / Conducted × 100`) across Student and Parent portals (`84%`, `21 / 25`)
+- [x] Verify interactive demo actions (profile preferences, assignment submit, materials inline preview, leave validation/submit, notification read, AI canned demo replies, parent message compose, disabled fees payment button, Reset Demo Data)
+- [x] Fix QA cosmetic findings (removed literal markdown asterisks in AI assistant greeting; improved mobile wrapping on Parent link alert)
+- [x] Preserve Faculty, Admin, AI Library, and Virtual Lab as protected route shells only
+- [x] Run type-check, lint, production build, and interactive browser QA across all 19 checks
 - [x] Update documentation, commit, and push to `main`
 
 ## Remaining Milestones (Do Not Start Until Approved)
 
-- [ ] **Milestone 4:** Student portal (12 screens) and parent portal (6 screens, linked fictional student only)
 - [ ] **Milestone 5:** Faculty portal (9 screens) and central admin portal (12 screens) with demo CRUD
 - [ ] **Milestone 6:** AI Digital Library interface (6 screens), sample PDF viewer, and clearly labelled sample AI chat with sample citations
 - [ ] **Milestone 7:** AI Virtual Lab (7 screens) and working Ohm's Law simulator (`I = V / R`) with validation

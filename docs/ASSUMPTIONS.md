@@ -27,13 +27,13 @@ These fields must be supplied and verified by the institution before replacing t
 | Fees & Compliance | Fee structure, payment provider approval, data retention policy, privacy/consent notices, institutional hosting & DPDP/security review |
 | Library & Virtual Lab | Licensed/faculty-approved study materials for RAG indexing, approved syllabus-aligned lab experiments and validation criteria |
 
-## Known Limitations at Milestone 3
+## Known Limitations at Milestone 4
 
-- **Fictional Public Content Only:** Faculty directory profiles (`Faculty Persona A`–`F`), events, notices, programme templates, semester outlines, and placeholder campus contact details are strictly fictional/demo placeholders derived from `src/data/public-demo-data.ts`. No official rankings, accreditations, real staff names, phone numbers, fees, or regulations are claimed.
-- **No Real Enquiry Submission:** `/contact` validates fields client-side and clears inputs on submit with a simulated confirmation reference (`DEMO-ENQ-*`); nothing is transmitted or stored.
-- **Original Abstract Visual Only:** `CampusHeroVisual` (`src/components/shared/campus-hero-visual.tsx`) and `src/app/icon.svg` are original geometric SVGs — not official logos or photography.
-- **Client-side demo auth only:** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, and all protected route guards remain client-side UX simulations — **not** production authentication or authorization. Phase 2 requires server-side auth + Supabase/PostgreSQL RLS.
-- **No portal, AI Library, or Virtual Lab features yet:** Protected routes remain Milestone 2 shells until Milestones 4–7.
-- **Partial Malayalam copy:** Public navigation, hero, page headings/subtitles, auth labels, and shared shell chrome translate cleanly between EN and ML; detailed body copy across all 63 screens lands in Milestone 8.
-- **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without adding a caching service worker prematurely.
-- **Unused M1 component retained:** `src/features/foundation/foundation-overview.tsx` is kept preserved in the repo after `/` transitioned to the Public Website Home (`HomeView`).
+- **Single Shared Fictional Student & Parent Link:** All 18 Milestone 4 screens read from `src/data/portal-demo-data.ts` (`demo-student-01` / `DEMO-EE-001` linked to `demo-parent-01`). Subjects, codes (`EE-DEMO-401`–`405`), credits, timetable slots, exam dates, diagnostic scores, demo bands, leave entries, and notices are strictly fictional placeholders.
+- **No Real Payments:** `/parent/fees` shows demo statuses only (`paid_demo`, `due_demo`, `upcoming_demo`) with no official amounts, no card/bank inputs, and visibly disabled payment buttons (`Demo Only — Payments Disabled`).
+- **Sample AI Assistant Only:** `/student/ai-assistant` returns deterministic canned template replies derived from the browser demo store — no live AI model, PDF retrieval, RAG, or external API calls.
+- **Non-Sensitive Local Persistence:** Only fictional demo mutations (`studyGoalNote`, `preferredStudySlot`, `reminderEnabled`, assignment notes/statuses, leave requests, read notification IDs, parent demo messages, and assistant chat log) are stored under `ai-campus-os.portal-state`. **Reset Demo Data** restores the seed dataset cleanly.
+- **Client-side demo auth only:** Route guards and session checks remain client-side UX simulations — **not** production authorization (Phase 2 requires Supabase Auth + PostgreSQL RLS).
+- **Faculty, Admin, AI Library & Virtual Lab remain shells:** Protected routes for Milestones 5–7 intentionally remain Milestone 2 shells.
+- **Partial Malayalam coverage:** Portal navigation, headers, role badges, and shared chrome translate cleanly between EN and ML; detailed body copy across all 63 screens lands in Milestone 8.
+- **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without premature caching.

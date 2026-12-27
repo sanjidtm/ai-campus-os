@@ -5,6 +5,7 @@ import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/shared/theme-prov
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { SITE_CONFIG } from "@/config/site";
 import { DemoSessionProvider } from "@/features/auth/demo-session-provider";
+import { PortalDataProvider } from "@/features/portal/portal-data-provider";
 import { LocaleProvider } from "@/i18n/use-locale";
 import "./globals.css";
 
@@ -62,7 +63,9 @@ export default function RootLayout({
         <ThemeProvider>
           <LocaleProvider>
             <DemoSessionProvider>
-              <AppShell>{children}</AppShell>
+              <PortalDataProvider>
+                <AppShell>{children}</AppShell>
+              </PortalDataProvider>
             </DemoSessionProvider>
           </LocaleProvider>
         </ThemeProvider>

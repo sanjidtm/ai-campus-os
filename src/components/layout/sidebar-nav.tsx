@@ -4,8 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Award,
+  BarChart3,
+  Bell,
+  BookOpen,
   BookOpenCheck,
+  Bot,
   Building2,
+  CalendarCheck,
+  CalendarDays,
+  CalendarOff,
+  ClipboardList,
+  FileText,
   FlaskConical,
   Globe,
   GraduationCap,
@@ -13,12 +23,15 @@ import {
   LayoutDashboard,
   Library,
   LogIn,
+  MessageSquare,
   Network,
   Palette,
   RefreshCcw,
   ShieldCheck,
+  User,
   UserCog,
   Users,
+  Wallet,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -31,9 +44,9 @@ import { INSTITUTION_CONFIG } from "@/config/institution";
 import { useDemoSession } from "@/features/auth/demo-session-provider";
 import { useLocale } from "@/i18n/use-locale";
 import { cn } from "@/lib/utils";
-import type { NavItem } from "@/types";
+import type { NavIconName, NavItem } from "@/types";
 
-const NAV_ICONS: Record<NavItem["icon"], React.ComponentType<{ className?: string }>> = {
+const NAV_ICONS: Record<NavIconName, React.ComponentType<{ className?: string }>> = {
   LayoutDashboard,
   Palette,
   Network,
@@ -49,6 +62,19 @@ const NAV_ICONS: Record<NavItem["icon"], React.ComponentType<{ className?: strin
   Building2,
   Library,
   FlaskConical,
+  User,
+  CalendarCheck,
+  CalendarDays,
+  BookOpen,
+  ClipboardList,
+  FileText,
+  Award,
+  CalendarOff,
+  Bell,
+  Bot,
+  Wallet,
+  MessageSquare,
+  BarChart3,
 };
 
 interface SidebarNavProps {
@@ -65,16 +91,17 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
 
   const renderLink = (item: NavItem, muted = false) => {
     const Icon = NAV_ICONS[item.icon];
-    const isActive =
-      item.href === "/"
-        ? pathname === "/"
-        : !item.href.includes("#") && pathname.startsWith(item.href);
+    const isActive = item.exactMatch
+      ? pathname === item.href
+      : !item.href.includes("#") &&
+        (pathname === item.href || pathname.startsWith(`${item.href}/`));
 
     return (
       <Link
         key={item.id}
         href={item.href}
         onClick={onNavigate}
+        aria-current={isActive ? "page" : undefined}
         title={
           collapsed
             ? `${t(item.labelKey)}${item.badge ? ` (${item.badge})` : ""}`
@@ -114,12 +141,25 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
       aria-label="Main navigation"
       className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4"
     >
+      {session ? (
+        <div className="space-y-1">
+          {!collapsed ? (
+            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-accent">
+              {t("common.rolePortalSection")}
+            </p>
+          ) : null}
+          {roleNavItems.map((item) => renderLink(item))}
+        </div>
+      ) : null}
+
       <div className="space-y-1">
         {!collapsed ? (
           <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">
             {t("common.activeSection")}
           </p>
-        ) : null}
+        ) : (
+          <div className="mx-2 h-px bg-white/10" />
+        )}
         {ACTIVE_NAV_ITEMS.map((item) => renderLink(item))}
       </div>
 
@@ -134,18 +174,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
         {AUTH_NAV_ITEMS.map((item) => renderLink(item))}
       </div>
 
-      {session ? (
-        <div className="space-y-1">
-          {!collapsed ? (
-            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-accent">
-              {t("common.rolePortalSection")}
-            </p>
-          ) : (
-            <div className="mx-2 h-px bg-white/10" />
-          )}
-          {roleNavItems.map((item) => renderLink(item))}
-        </div>
-      ) : (
+      {!session ? (
         <div className="space-y-1">
           {!collapsed ? (
             <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">
@@ -156,7 +185,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
           )}
           {PLANNED_NAV_ITEMS.map((item) => renderLink(item, true))}
         </div>
-      )}
+      ) : null}
 
       {!collapsed ? (
         <div className="mt-auto space-y-2">

@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 3 (Public Website) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 4 (Student & Parent Portals) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -41,8 +41,8 @@ src/
 │   ├── select-role/          # Fictional role selector (/select-role)
 │   ├── forgot-password/      # Simulated demo recovery (/forgot-password)
 │   ├── reset-password/       # Simulated demo reset (/reset-password)
-│   ├── student/              # Protected route shell (student)
-│   ├── parent/               # Protected route shell (parent)
+│   ├── student/              # 12 Student Portal screens (/student/*)
+│   ├── parent/               # 6 Parent Portal screens (/parent/* — linked DEMO-EE-001 only)
 │   ├── faculty/              # Protected route shell (faculty)
 │   ├── admin/                # Protected route shell (admin)
 │   ├── library/              # Protected workspace shell (student, faculty, admin)
@@ -53,13 +53,16 @@ src/
 │   ├── shared/               # Cross-app blocks (DemoModeBanner, CampusHeroVisual, ThemeToggle, LanguageToggle, etc.)
 │   └── layout/               # AppShell router switch, PublicShell (top nav + footer), SidebarNav, TopHeader
 ├── config/                   # Configurable institution, pilot department, site, portal shells & navigation
-├── data/                     # Fictional demo account registry & shared typed public demo data
+├── data/                     # Fictional demo accounts, public demo data & shared portal dataset
 ├── features/
 │   ├── foundation/           # Milestone 1 feature views
 │   ├── auth/                 # Milestone 2 demo session, auth views, RouteGuard, PortalShellView
-│   └── public/               # Milestone 3 Public Website views (7 screens)
+│   ├── public/               # Milestone 3 Public Website views (7 screens)
+│   ├── portal/               # Milestone 4 shared PortalDataProvider & demo state store
+│   ├── student/              # Milestone 4 Student Portal views (12 screens)
+│   └── parent/               # Milestone 4 Parent Portal views (6 screens)
 ├── i18n/                     # English (`en`) and Malayalam (`ml`) dictionaries & locale provider
-├── lib/                      # Pure helpers (`cn`, attendance formula helper)
+├── lib/                      # Pure helpers (`cn`, attendance & portal calculations)
 ├── services/                 # Typed service interfaces (Supabase-ready), demo auth service & safe storage
 └── types/                    # Shared TypeScript interfaces for UI, domain entities, and demo session
 ```

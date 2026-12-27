@@ -1,11 +1,11 @@
 import { SITE_CONFIG } from "@/config/site";
 import { findDemoAccountById } from "@/data/demo-accounts";
-import type { DemoSession, Locale, ThemeMode } from "@/types";
+import type { DemoSession, Locale, PersistedPortalMutations, ThemeMode } from "@/types";
 
 /**
- * Safe client-side storage helpers for non-sensitive demo preferences and
- * the fictional demo session identifier ONLY.
- * Never store passwords, tokens, API keys, or real personal data in localStorage.
+ * Safe client-side storage helpers for non-sensitive demo preferences,
+ * fictional demo session ID, and fictional Milestone 4 portal mutations ONLY.
+ * Never store passwords, tokens, API keys, payment details, or real personal data.
  */
 
 export function readStoredTheme(): ThemeMode | null {
@@ -23,7 +23,7 @@ export function writeStoredTheme(theme: ThemeMode): void {
   try {
     window.localStorage.setItem(SITE_CONFIG.themeStorageKey, theme);
   } catch {
-    // Ignore storage quota or privacy-mode errors
+    // Ignore storage errors
   }
 }
 
@@ -42,7 +42,7 @@ export function writeStoredLocale(locale: Locale): void {
   try {
     window.localStorage.setItem(SITE_CONFIG.localeStorageKey, locale);
   } catch {
-    // Ignore storage quota or privacy-mode errors
+    // Ignore storage errors
   }
 }
 
@@ -63,7 +63,6 @@ export function readStoredDemoSession(): DemoSession | null {
       return null;
     }
 
-    // Re-hydrate strictly from the known fictional account registry; ignore any extra fields.
     return {
       accountId: account.id,
       role: account.role,
@@ -106,12 +105,47 @@ export function clearStoredDemoSession(): void {
   }
 }
 
+export function readPortalMutations(): PersistedPortalMutations | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(SITE_CONFIG.portalStateStorageKey);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    return parsed as PersistedPortalMutations;
+  } catch {
+    return null;
+  }
+}
+
+export function writePortalMutations(mutations: PersistedPortalMutations): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      SITE_CONFIG.portalStateStorageKey,
+      JSON.stringify(mutations)
+    );
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearPortalMutations(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(SITE_CONFIG.portalStateStorageKey);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function resetDemoPreferences(): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.removeItem(SITE_CONFIG.themeStorageKey);
     window.localStorage.removeItem(SITE_CONFIG.localeStorageKey);
     window.localStorage.removeItem(SITE_CONFIG.sessionStorageKey);
+    window.localStorage.removeItem(SITE_CONFIG.portalStateStorageKey);
   } catch {
     // Ignore storage errors
   }

@@ -18,6 +18,7 @@ import { LanguageToggle } from "@/components/shared/language-toggle";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { useTheme } from "@/components/shared/theme-provider";
 import { useDemoSession } from "@/features/auth/demo-session-provider";
+import { usePortalData } from "@/features/portal/portal-data-provider";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { useLocale } from "@/i18n/use-locale";
 
@@ -36,15 +37,17 @@ export function TopHeader({
   const { setTheme } = useTheme();
   const { setLocale, t } = useLocale();
   const { session, signOut, resetDemoSession } = useDemoSession();
+  const { resetPortalData } = usePortalData();
   const [resetMessage, setResetMessage] = React.useState(false);
 
   const handleReset = React.useCallback(() => {
+    resetPortalData();
     resetDemoSession();
     setTheme("light");
     setLocale(DEFAULT_LOCALE);
     setResetMessage(true);
     window.setTimeout(() => setResetMessage(false), 3000);
-  }, [resetDemoSession, setLocale, setTheme]);
+  }, [resetDemoSession, resetPortalData, setLocale, setTheme]);
 
   const handleSignOut = React.useCallback(() => {
     signOut();

@@ -23,6 +23,7 @@ import { PUBLIC_NAV_ITEMS } from "@/config/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import { ROLE_HOME_ROUTES } from "@/data/demo-accounts";
 import { useDemoSession } from "@/features/auth/demo-session-provider";
+import { usePortalData } from "@/features/portal/portal-data-provider";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { useLocale } from "@/i18n/use-locale";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const { setTheme } = useTheme();
   const { setLocale, t } = useLocale();
   const { session, signOut, resetDemoSession } = useDemoSession();
+  const { resetPortalData } = usePortalData();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [resetToast, setResetToast] = React.useState(false);
 
@@ -48,12 +50,13 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   }, [mobileMenuOpen]);
 
   const handleReset = React.useCallback(() => {
+    resetPortalData();
     resetDemoSession();
     setTheme("light");
     setLocale(DEFAULT_LOCALE);
     setResetToast(true);
     window.setTimeout(() => setResetToast(false), 3000);
-  }, [resetDemoSession, setLocale, setTheme]);
+  }, [resetDemoSession, resetPortalData, setLocale, setTheme]);
 
   const handleSignOut = React.useCallback(() => {
     signOut();
