@@ -37,6 +37,8 @@ export const INITIAL_PORTAL_DEMO_STATE: PortalDemoState = {
     verificationLabel: "demo_verified",
     isFictional: true,
   },
+  // Faculty demo persona is assigned strictly to these pilot classes.
+  assignedFacultySubjectIds: ["sub-401", "sub-402", "sub-405"],
   subjects: [
     {
       id: "sub-401",
@@ -421,5 +423,43 @@ export const INITIAL_PORTAL_DEMO_STATE: PortalDemoState = {
       text: "Hello! I am the AI Campus OS Demo Study Assistant (sample canned replies only — no live AI model, RAG, or real PDF retrieval is connected in Milestone 4). Ask me about your attendance summary, pending assignments, or upcoming demo exams!",
       timestamp: "Sample Session",
     },
+  ],
+  facultyAssistantMessages: [
+    {
+      id: "fai-welcome",
+      sender: "assistant",
+      text: "Hello! I am the Faculty AI Teaching Assistant (Demo Only — canned browser responses, no live AI or RAG). Ask me for a summary of your assigned classes, attendance status, or pending assignment grading!",
+      timestamp: "Demo Session",
+    },
+  ],
+  adminUsers: [
+    { id: "usr-01", displayName: "Demo Student", email: "student@demo.edu", role: "student", departmentCode: "PILOT-EE", status: "active_demo", isFictional: true },
+    { id: "usr-02", displayName: "Demo Parent", email: "parent@demo.edu", role: "parent", departmentCode: "PILOT-EE", status: "active_demo", isFictional: true },
+    { id: "usr-03", displayName: "Demo Faculty", email: "faculty@demo.edu", role: "faculty", departmentCode: "PILOT-EE", status: "active_demo", isFictional: true },
+    { id: "usr-04", displayName: "Demo Admin", email: "admin@demo.edu", role: "admin", departmentCode: "PILOT-EE", status: "active_demo", isFictional: true },
+  ],
+  studentRoster: [
+    { id: "demo-student-01", displayName: "Demo Student", registerCode: "DEMO-EE-001", email: "student@demo.edu", semesterLabel: "S4 · Demo", departmentCode: "PILOT-EE", status: "active_demo", isPrimaryDemoStudent: true },
+    { id: "demo-student-02", displayName: "Fictional Student B", registerCode: "DEMO-EE-002", email: "student.b@demo.edu", semesterLabel: "S4 · Demo", departmentCode: "PILOT-EE", status: "active_demo", isPrimaryDemoStudent: false },
+    { id: "demo-student-03", displayName: "Fictional Student C", registerCode: "DEMO-EE-003", email: "student.c@demo.edu", semesterLabel: "S4 · Demo", departmentCode: "PILOT-EE", status: "active_demo", isPrimaryDemoStudent: false },
+  ],
+  facultyRoster: [
+    { id: "fac-01", displayName: "Faculty Persona A (Fictional)", designation: "Pilot Coordinator", email: "faculty@demo.edu", departmentCode: "PILOT-EE", specialization: "Power Systems", isFictional: true },
+    { id: "fac-02", displayName: "Faculty Persona B (Fictional)", designation: "Course Mentor", email: "faculty.b@demo.edu", departmentCode: "PILOT-EE", specialization: "Circuit Theory", isFictional: true },
+    { id: "fac-03", displayName: "Faculty Persona C (Fictional)", designation: "Lab Supervisor", email: "faculty.c@demo.edu", departmentCode: "PILOT-EE", specialization: "Control Systems", isFictional: true },
+  ],
+  departments: [
+    { id: "dept-pilot-ee", name: INSTITUTION_CONFIG.pilotDepartment.name, code: INSTITUTION_CONFIG.pilotDepartment.code, status: "pilot", description: "Active Phase 1 configurable pilot department." },
+    { id: "dept-future-ec", name: "Electronics & Communication", code: "FUTURE-EC", status: "planned", description: "Reserved template for future multi-department expansion." },
+    { id: "dept-future-cs", name: "Computer Science & Engineering", code: "FUTURE-CS", status: "planned", description: "Reserved template for future multi-department expansion." },
+  ],
+  libraryMetadata: [
+    { id: "libm-1", title: "Circuit Theorems Reference Pack (Sample)", subjectCode: "EE-DEMO-401", resourceType: "pdf", authorLabel: "Demo Faculty B", status: "catalogued_demo" },
+    { id: "libm-2", title: "DC Machines Study Notes (Sample)", subjectCode: "EE-DEMO-402", resourceType: "notes", authorLabel: "Demo Faculty D", status: "catalogued_demo" },
+    { id: "libm-3", title: "Bridge Measurements Guide (Draft)", subjectCode: "EE-DEMO-403", resourceType: "reference", authorLabel: "Demo Faculty F", status: "draft_demo" },
+  ],
+  virtualLabMetadata: [
+    { id: "vlab-1", title: "Ohm's Law Interactive Simulator", subjectCode: "EE-DEMO-405", category: "Circuits", formulaLabel: "I = V / R", status: "planned_m7" },
+    { id: "vlab-2", title: "DC Shunt Motor Load Concept", subjectCode: "EE-DEMO-402", category: "Machines", formulaLabel: "Placeholder", status: "draft_demo" },
   ],
 };

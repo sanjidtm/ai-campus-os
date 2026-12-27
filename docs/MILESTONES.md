@@ -12,25 +12,25 @@ Strict milestone workflow: implement **one milestone at a time**, verify with ru
 **Status:** Completed (approved)
 
 ## Milestone 4: Student Portal (12 Screens) & Parent Portal (6 Screens)
-**Status:** Completed (awaiting review & approval before Milestone 5)
+**Status:** Completed (approved)
+
+## Milestone 5: Faculty Portal (9 Screens) & Central Admin Portal (12 Screens) with Demo CRUD
+**Status:** Completed (awaiting review & approval before Milestone 6)
 
 - [x] Pull latest `origin/main` and re-read documentation
-- [x] Build single shared fictional dataset (`src/types/portal.ts`, `src/data/portal-demo-data.ts`, `src/lib/portal-calculations.ts`)
-- [x] Build `PortalDataProvider` persisting only non-sensitive fictional mutations in `localStorage` with `Reset Demo Data`
-- [x] Build accessible CSS/SVG bar chart (`src/components/shared/mini-bar-chart.tsx`)
-- [x] Update role-aware sidebar/mobile navigation & EN/ML labels for all 12 Student and 6 Parent screens
-- [x] Build all 12 Student Portal routes: `/student`, `/student/profile`, `/student/attendance`, `/student/timetable`, `/student/subjects`, `/student/assignments`, `/student/materials`, `/student/examinations`, `/student/results`, `/student/leave`, `/student/notifications`, `/student/ai-assistant`
-- [x] Build all 6 Parent Portal routes (strictly linked to `DEMO-EE-001`): `/parent`, `/parent/attendance`, `/parent/performance`, `/parent/fees`, `/parent/notices`, `/parent/messages`
-- [x] Verify consistent live attendance formula (`Present / Conducted × 100`) across Student and Parent portals (`84%`, `21 / 25`)
-- [x] Verify interactive demo actions (profile preferences, assignment submit, materials inline preview, leave validation/submit, notification read, AI canned demo replies, parent message compose, disabled fees payment button, Reset Demo Data)
-- [x] Fix QA cosmetic findings (removed literal markdown asterisks in AI assistant greeting; improved mobile wrapping on Parent link alert)
-- [x] Preserve Faculty, Admin, AI Library, and Virtual Lab as protected route shells only
-- [x] Run type-check, lint, production build, and interactive browser QA across all 19 checks
+- [x] Extend shared `PortalDataProvider` with typed CRUD overrides, Faculty assigned class scoping (`sub-401`, `sub-402`, `sub-405`), live attendance marking, and full `Reset Demo Data`
+- [x] Add reusable accessible inline delete confirmation component (`src/components/shared/confirm-delete-button.tsx`)
+- [x] Update role-aware sidebar/mobile navigation & EN/ML labels for all 9 Faculty and 12 Admin screens
+- [x] Build all 9 Faculty Portal screens: `/faculty`, `/faculty/classes`, `/faculty/attendance`, `/faculty/timetable`, `/faculty/students`, `/faculty/assignments`, `/faculty/materials`, `/faculty/marks-exams`, `/faculty/ai-assistant`
+- [x] Build all 12 Central Admin Portal screens: `/admin`, `/admin/users`, `/admin/students`, `/admin/faculty`, `/admin/departments`, `/admin/courses-subjects`, `/admin/attendance`, `/admin/timetable`, `/admin/examinations`, `/admin/library` (metadata demo only), `/admin/virtual-lab` (metadata demo only), `/admin/settings-reports`
+- [x] Preserve AI Library (`/library`) and Virtual Lab (`/virtual-lab`) user routes as protected Milestone 2 shells only
+- [x] Verify live attendance calculation propagation (`84%` → `84.6%`, `22/26`) and Faculty CRUD reflection in Student & Parent portals
+- [x] Verify inline validation, inline delete confirmation (`Cancel` & `Confirm`), `Reset Demo Data`, cross-role guards, EN/ML toggle, dark/light toggle, mobile layout (`390×844`)
+- [x] Run type-check, lint, clean production build (59 static routes), and interactive browser QA
 - [x] Update documentation, commit, and push to `main`
 
 ## Remaining Milestones (Do Not Start Until Approved)
 
-- [ ] **Milestone 5:** Faculty portal (9 screens) and central admin portal (12 screens) with demo CRUD
 - [ ] **Milestone 6:** AI Digital Library interface (6 screens), sample PDF viewer, and clearly labelled sample AI chat with sample citations
 - [ ] **Milestone 7:** AI Virtual Lab (7 screens) and working Ohm's Law simulator (`I = V / R`) with validation
 - [ ] **Milestone 8:** Full English/Malayalam localization coverage and mobile/tablet refinement

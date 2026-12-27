@@ -175,9 +175,67 @@ export interface AssistantDemoMessage {
   timestamp: string;
 }
 
+export interface AdminUserRecord {
+  id: string;
+  displayName: string;
+  email: string;
+  role: "student" | "parent" | "faculty" | "admin";
+  departmentCode: string;
+  status: "active_demo" | "inactive_demo";
+  isFictional: true;
+}
+
+export interface StudentRosterRecord {
+  id: string;
+  displayName: string;
+  registerCode: string;
+  email: string;
+  semesterLabel: string;
+  departmentCode: string;
+  status: "active_demo" | "inactive_demo";
+  isPrimaryDemoStudent: boolean;
+}
+
+export interface FacultyRosterRecord {
+  id: string;
+  displayName: string;
+  designation: string;
+  email: string;
+  departmentCode: string;
+  specialization: string;
+  isFictional: true;
+}
+
+export interface AdminDepartmentRecord {
+  id: string;
+  name: string;
+  code: string;
+  status: "pilot" | "planned";
+  description: string;
+}
+
+export interface LibraryMetadataRecord {
+  id: string;
+  title: string;
+  subjectCode: string;
+  resourceType: "pdf" | "notes" | "reference";
+  authorLabel: string;
+  status: "catalogued_demo" | "draft_demo";
+}
+
+export interface VirtualLabMetadataRecord {
+  id: string;
+  title: string;
+  subjectCode: string;
+  category: string;
+  formulaLabel: string;
+  status: "planned_m7" | "draft_demo";
+}
+
 export interface PortalDemoState {
   studentProfile: PortalStudentProfile;
   parentProfile: PortalParentProfile;
+  assignedFacultySubjectIds: string[];
   subjects: PortalSubject[];
   attendanceRecords: PortalAttendanceRecord[];
   timetable: TimetableSlot[];
@@ -190,6 +248,13 @@ export interface PortalDemoState {
   fees: FeeLineItem[];
   parentMessages: ParentMessageItem[];
   assistantMessages: AssistantDemoMessage[];
+  facultyAssistantMessages: AssistantDemoMessage[];
+  adminUsers: AdminUserRecord[];
+  studentRoster: StudentRosterRecord[];
+  facultyRoster: FacultyRosterRecord[];
+  departments: AdminDepartmentRecord[];
+  libraryMetadata: LibraryMetadataRecord[];
+  virtualLabMetadata: VirtualLabMetadataRecord[];
 }
 
 /**
@@ -209,4 +274,19 @@ export interface PersistedPortalMutations {
   readNotificationIds: string[];
   addedParentMessages: ParentMessageItem[];
   assistantMessages: AssistantDemoMessage[];
+  facultyAssistantMessages: AssistantDemoMessage[];
+  /** Full CRUD overrides (null means keep seed data) */
+  subjectsOverride: PortalSubject[] | null;
+  attendanceOverride: PortalAttendanceRecord[] | null;
+  timetableOverride: TimetableSlot[] | null;
+  assignmentsOverride: PortalAssignment[] | null;
+  materialsOverride: StudyMaterialItem[] | null;
+  examinationsOverride: ExaminationItem[] | null;
+  resultsOverride: ResultItem[] | null;
+  adminUsersOverride: AdminUserRecord[] | null;
+  studentRosterOverride: StudentRosterRecord[] | null;
+  facultyRosterOverride: FacultyRosterRecord[] | null;
+  departmentsOverride: AdminDepartmentRecord[] | null;
+  libraryMetadataOverride: LibraryMetadataRecord[] | null;
+  virtualLabMetadataOverride: VirtualLabMetadataRecord[] | null;
 }

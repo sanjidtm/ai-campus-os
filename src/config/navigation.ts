@@ -117,19 +117,42 @@ const PARENT_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "pr-msg", labelKey: "parentNav.messages", href: "/parent/messages", icon: "MessageSquare", status: "completed", milestone: 4 },
 ];
 
+const FACULTY_PORTAL_ITEMS: readonly NavItem[] = [
+  { id: "fc-dash", labelKey: "facultyNav.dashboard", href: "/faculty", icon: "LayoutDashboard", status: "completed", milestone: 5, exactMatch: true },
+  { id: "fc-cls", labelKey: "facultyNav.classes", href: "/faculty/classes", icon: "BookOpen", status: "completed", milestone: 5 },
+  { id: "fc-att", labelKey: "facultyNav.attendance", href: "/faculty/attendance", icon: "CalendarCheck", status: "completed", milestone: 5 },
+  { id: "fc-tt", labelKey: "facultyNav.timetable", href: "/faculty/timetable", icon: "CalendarDays", status: "completed", milestone: 5 },
+  { id: "fc-stu", labelKey: "facultyNav.students", href: "/faculty/students", icon: "Users", status: "completed", milestone: 5 },
+  { id: "fc-asg", labelKey: "facultyNav.assignments", href: "/faculty/assignments", icon: "ClipboardList", status: "completed", milestone: 5 },
+  { id: "fc-mat", labelKey: "facultyNav.materials", href: "/faculty/materials", icon: "FileText", status: "completed", milestone: 5 },
+  { id: "fc-me", labelKey: "facultyNav.marksExams", href: "/faculty/marks-exams", icon: "Award", status: "completed", milestone: 5 },
+  { id: "fc-ai", labelKey: "facultyNav.aiAssistant", href: "/faculty/ai-assistant", icon: "Bot", status: "completed", milestone: 5, badge: "Demo" },
+  { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+];
+
+const ADMIN_PORTAL_ITEMS: readonly NavItem[] = [
+  { id: "ad-dash", labelKey: "adminNav.dashboard", href: "/admin", icon: "LayoutDashboard", status: "completed", milestone: 5, exactMatch: true },
+  { id: "ad-usr", labelKey: "adminNav.users", href: "/admin/users", icon: "ShieldCheck", status: "completed", milestone: 5 },
+  { id: "ad-stu", labelKey: "adminNav.students", href: "/admin/students", icon: "GraduationCap", status: "completed", milestone: 5 },
+  { id: "ad-fac", labelKey: "adminNav.faculty", href: "/admin/faculty", icon: "Users", status: "completed", milestone: 5 },
+  { id: "ad-dep", labelKey: "adminNav.departments", href: "/admin/departments", icon: "Building2", status: "completed", milestone: 5 },
+  { id: "ad-sub", labelKey: "adminNav.coursesSubjects", href: "/admin/courses-subjects", icon: "BookOpen", status: "completed", milestone: 5 },
+  { id: "ad-att", labelKey: "adminNav.attendance", href: "/admin/attendance", icon: "CalendarCheck", status: "completed", milestone: 5 },
+  { id: "ad-tt", labelKey: "adminNav.timetable", href: "/admin/timetable", icon: "CalendarDays", status: "completed", milestone: 5 },
+  { id: "ad-ex", labelKey: "adminNav.examinations", href: "/admin/examinations", icon: "BookOpenCheck", status: "completed", milestone: 5 },
+  { id: "ad-lib", labelKey: "adminNav.library", href: "/admin/library", icon: "Library", status: "completed", milestone: 5, badge: "Meta" },
+  { id: "ad-lab", labelKey: "adminNav.virtualLab", href: "/admin/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 5, badge: "Meta" },
+  { id: "ad-set", labelKey: "adminNav.settingsReports", href: "/admin/settings-reports", icon: "Settings", status: "completed", milestone: 5 },
+  { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+];
+
 const PORTAL_NAV_BY_ROLE: Record<DemoRole, readonly NavItem[]> = {
   student: STUDENT_PORTAL_ITEMS,
   parent: PARENT_PORTAL_ITEMS,
-  faculty: [
-    { id: "faculty-shell", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 2, badge: "Shell" },
-    { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
-    { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
-  ],
-  admin: [
-    { id: "admin-shell", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 2, badge: "Shell" },
-    { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
-    { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
-  ],
+  faculty: FACULTY_PORTAL_ITEMS,
+  admin: ADMIN_PORTAL_ITEMS,
 };
 
 export function getRoleNavItems(role: DemoRole): readonly NavItem[] {
@@ -139,8 +162,8 @@ export function getRoleNavItems(role: DemoRole): readonly NavItem[] {
 export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
   { id: "student-portal", labelKey: "nav.studentPortal", href: "/student", icon: "GraduationCap", status: "completed", milestone: 4, badge: "M4" },
   { id: "parent-portal", labelKey: "nav.parentPortal", href: "/parent", icon: "Users", status: "completed", milestone: 4, badge: "M4" },
-  { id: "faculty-portal", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 2, badge: "Shell" },
-  { id: "admin-portal", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "faculty-portal", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 5, badge: "M5" },
+  { id: "admin-portal", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 5, badge: "M5" },
   { id: "ai-library", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
   { id: "virtual-lab", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
 ];
@@ -188,8 +211,8 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     routePrefix: "/faculty/*",
     milestone: 5,
     screenCount: 9,
-    status: "planned",
-    description: "Protected shell active in M2. Assigned classes, attendance marking, assignments, marks & AI demo in M5.",
+    status: "completed",
+    description: "Assigned classes, attendance marking, timetable, students, assignments, materials, marks/exams CRUD & teaching AI demo.",
   },
   {
     id: "area-admin",
@@ -197,8 +220,8 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     routePrefix: "/admin/*",
     milestone: 5,
     screenCount: 12,
-    status: "planned",
-    description: "Protected shell active in M2. Pilot department, users, courses, attendance, exams, library & lab CRUD in M5.",
+    status: "completed",
+    description: "Demo CRUD for users, students, faculty, departments, courses/subjects, attendance overview, timetable, exams, library/lab metadata & reports.",
   },
   {
     id: "area-library",
@@ -225,7 +248,7 @@ export const MILESTONES: readonly MilestoneSummary[] = [
   { id: 2, title: "Demo Auth & Role Navigation", scope: "Demo login, role selector, forgot/reset password, non-sensitive session context, role-aware nav, protected shells.", status: "completed", screensCount: 4 },
   { id: 3, title: "Public Website", scope: "7 public pages covering home, about, pilot department, academics, fictional faculty directory, events, and contact.", status: "completed", screensCount: 7 },
   { id: 4, title: "Student & Parent Portals", scope: "12 student screens and 6 parent screens backed by one shared fictional dataset and Reset Demo Data.", status: "completed", screensCount: 18 },
-  { id: 5, title: "Faculty & Admin Portals", scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.", status: "planned", screensCount: 21 },
+  { id: 5, title: "Faculty & Admin Portals", scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.", status: "completed", screensCount: 21 },
   { id: 6, title: "AI Digital Library", scope: "6 screens including resource browser, sample PDF viewer, and clearly labelled sample AI chat.", status: "planned", screensCount: 6 },
   { id: 7, title: "AI Virtual Lab", scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation.", status: "planned", screensCount: 7 },
   { id: 8, title: "Localization & Mobile Refinement", scope: "Full English/Malayalam coverage on key screens and responsive tablet/mobile polish.", status: "planned" },

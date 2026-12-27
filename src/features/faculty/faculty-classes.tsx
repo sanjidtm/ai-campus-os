@@ -1,0 +1,71 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { buttonClasses } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
+import { PageHeader } from "@/components/shared/page-header";
+import { RouteGuard } from "@/features/auth/route-guard";
+import { usePortalData } from "@/features/portal/portal-data-provider";
+
+export function FacultyClassesView() {
+  return (
+    <RouteGuard route="/faculty/classes" routeTitle="My Classes" allowedRoles={["faculty"]}>
+      <FacultyClassesContent />
+    </RouteGuard>
+  );
+}
+
+function FacultyClassesContent() {
+  const { facultySubjects, subjectAttendance, data } = usePortalData();
+
+  return (
+    <div className="flex flex-col gap-6">
+      <DemoModeBanner />
+      <PageHeader
+        eyebrow="Assigned Pilot Scope Only"
+        title="My Assigned Classes"
+        description="Faculty demo persona only views and manages classes explicitly assigned to it."
+      />
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {facultySubjects.map((subject) => {
+          const stat = subjectAttendance.find((s) => s.subjectId === subject.id);
+          const taskCount = data.assignments.filter((a) => a.subjectId === subject.id).length;
+          return (
+            <Card key={subject.id} className="flex flex-col justify-between">
+              <CardHeader>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-secondary">
+                    {subject.code}
+                  </span>
+                  <Badge variant={subject.category === "lab" ? "gold" : "teal"} className="capitalize">
+                    {subject.category}
+                  </Badge>
+                </div>
+                <CardTitle className="mt-1">{subject.title}</CardTitle>
+                <CardDescription>{subject.summary}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3 text-xs">
+                <div className="flex justify-between rounded-lg border border-border bg-background/60 px-3 py-2">
+                  <span className="text-muted-foreground">Attendance</span>
+                  <span className="font-mono font-semibold text-foreground">
+                    {stat ? `${stat.percentage}% (${stat.presentClasses}/${stat.totalConductedClasses})` : "0%"}
+                  </span>
+                </div>
+                <div className="flex justify-between rounded-lg border border-border bg-background/60 px-3 py-2">
+                  <span className="text-muted-foreground">Assignments</span>
+                  <span className="font-semibold text-foreground">{taskCount}</span>
+                </div>
+                <Link href="/faculty/attendance" className={buttonClasses({ variant: "secondary", size: "sm", className: "w-full" })}>
+                  Mark Attendance <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

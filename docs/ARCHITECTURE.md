@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 4 (Student & Parent Portals) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 5 (Faculty & Admin Portals) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -43,8 +43,8 @@ src/
 │   ├── reset-password/       # Simulated demo reset (/reset-password)
 │   ├── student/              # 12 Student Portal screens (/student/*)
 │   ├── parent/               # 6 Parent Portal screens (/parent/* — linked DEMO-EE-001 only)
-│   ├── faculty/              # Protected route shell (faculty)
-│   ├── admin/                # Protected route shell (admin)
+│   ├── faculty/              # 9 Faculty Portal screens (/faculty/* — assigned classes only)
+│   ├── admin/                # 12 Central Admin Portal screens (/admin/* — demo CRUD)
 │   ├── library/              # Protected workspace shell (student, faculty, admin)
 │   ├── virtual-lab/          # Protected workspace shell (student, faculty, admin)
 │   └── not-found.tsx         # Branded 404 page
@@ -60,7 +60,9 @@ src/
 │   ├── public/               # Milestone 3 Public Website views (7 screens)
 │   ├── portal/               # Milestone 4 shared PortalDataProvider & demo state store
 │   ├── student/              # Milestone 4 Student Portal views (12 screens)
-│   └── parent/               # Milestone 4 Parent Portal views (6 screens)
+│   ├── parent/               # Milestone 4 Parent Portal views (6 screens)
+│   ├── faculty/              # Milestone 5 Faculty Portal views (9 screens)
+│   └── admin/                # Milestone 5 Central Admin Portal views (12 screens)
 ├── i18n/                     # English (`en`) and Malayalam (`ml`) dictionaries & locale provider
 ├── lib/                      # Pure helpers (`cn`, attendance & portal calculations)
 ├── services/                 # Typed service interfaces (Supabase-ready), demo auth service & safe storage

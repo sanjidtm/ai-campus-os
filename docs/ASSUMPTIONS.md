@@ -27,13 +27,13 @@ These fields must be supplied and verified by the institution before replacing t
 | Fees & Compliance | Fee structure, payment provider approval, data retention policy, privacy/consent notices, institutional hosting & DPDP/security review |
 | Library & Virtual Lab | Licensed/faculty-approved study materials for RAG indexing, approved syllabus-aligned lab experiments and validation criteria |
 
-## Known Limitations at Milestone 4
+## Known Limitations at Milestone 5
 
-- **Single Shared Fictional Student & Parent Link:** All 18 Milestone 4 screens read from `src/data/portal-demo-data.ts` (`demo-student-01` / `DEMO-EE-001` linked to `demo-parent-01`). Subjects, codes (`EE-DEMO-401`–`405`), credits, timetable slots, exam dates, diagnostic scores, demo bands, leave entries, and notices are strictly fictional placeholders.
-- **No Real Payments:** `/parent/fees` shows demo statuses only (`paid_demo`, `due_demo`, `upcoming_demo`) with no official amounts, no card/bank inputs, and visibly disabled payment buttons (`Demo Only — Payments Disabled`).
-- **Sample AI Assistant Only:** `/student/ai-assistant` returns deterministic canned template replies derived from the browser demo store — no live AI model, PDF retrieval, RAG, or external API calls.
-- **Non-Sensitive Local Persistence:** Only fictional demo mutations (`studyGoalNote`, `preferredStudySlot`, `reminderEnabled`, assignment notes/statuses, leave requests, read notification IDs, parent demo messages, and assistant chat log) are stored under `ai-campus-os.portal-state`. **Reset Demo Data** restores the seed dataset cleanly.
-- **Client-side demo auth only:** Route guards and session checks remain client-side UX simulations — **not** production authorization (Phase 2 requires Supabase Auth + PostgreSQL RLS).
-- **Faculty, Admin, AI Library & Virtual Lab remain shells:** Protected routes for Milestones 5–7 intentionally remain Milestone 2 shells.
-- **Partial Malayalam coverage:** Portal navigation, headers, role badges, and shared chrome translate cleanly between EN and ML; detailed body copy across all 63 screens lands in Milestone 8.
+- **Client-side demo CRUD only:** All Faculty and Admin create/edit/delete operations persist non-sensitive fictional overrides in `localStorage` (`ai-campus-os.portal-state`) — not production database operations or server-side authorization (Phase 2 requires Supabase + PostgreSQL + RLS).
+- **Assigned Faculty Scope:** Demo Faculty (`faculty@demo.edu`) is scoped strictly to `EE-DEMO-401`, `EE-DEMO-402`, and `EE-DEMO-405` (`assignedFacultySubjectIds`).
+- **Admin Library & Virtual Lab are Metadata-Only Demos:** `/admin/library` and `/admin/virtual-lab` manage placeholder metadata rows only. The AI Digital Library UX/PDF viewer/sample AI chat (Milestone 6) and Virtual Lab catalogue/Ohm's Law simulator (Milestone 7) have not been built yet, and `/library` & `/virtual-lab` remain Milestone 2 protected shells.
+- **Sample Faculty AI Assistant Only:** `/faculty/ai-assistant` returns deterministic browser-generated template replies derived from live assigned class counts — no live AI or RAG.
+- **Fictional demo data only:** All roster names, codes, credits, subjects, rooms, marks, bands, and dates are configurable placeholders.
+- **Partial Malayalam copy:** Sidebar/header/navigation labels translate cleanly between EN and ML; detailed form/table body copy across all 63 screens lands in Milestone 8.
+- **Minor console observation to revisit in M9 QA:** Browser QA noted one intermittent React hydration warning (`Minified React error #418`) when visiting `/login?next=%2Ffaculty%2Fattendance` signed out; zero console errors occurred across all 21 Milestone 5 Faculty and Admin screens, Student, and Parent screens.
 - **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without premature caching.

@@ -39,7 +39,28 @@ export type NavLabelKey =
   | "parentNav.performance"
   | "parentNav.fees"
   | "parentNav.notices"
-  | "parentNav.messages";
+  | "parentNav.messages"
+  | "facultyNav.dashboard"
+  | "facultyNav.classes"
+  | "facultyNav.attendance"
+  | "facultyNav.timetable"
+  | "facultyNav.students"
+  | "facultyNav.assignments"
+  | "facultyNav.materials"
+  | "facultyNav.marksExams"
+  | "facultyNav.aiAssistant"
+  | "adminNav.dashboard"
+  | "adminNav.users"
+  | "adminNav.students"
+  | "adminNav.faculty"
+  | "adminNav.departments"
+  | "adminNav.coursesSubjects"
+  | "adminNav.attendance"
+  | "adminNav.timetable"
+  | "adminNav.examinations"
+  | "adminNav.library"
+  | "adminNav.virtualLab"
+  | "adminNav.settingsReports";
 
 export type NavIconName =
   | "LayoutDashboard"
@@ -69,7 +90,8 @@ export type NavIconName =
   | "Bot"
   | "Wallet"
   | "MessageSquare"
-  | "BarChart3";
+  | "BarChart3"
+  | "Settings";
 
 export interface NavItem {
   id: string;

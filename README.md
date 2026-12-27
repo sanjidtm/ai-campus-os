@@ -6,16 +6,16 @@ AI Campus OS is a Phase 1 interactive frontend prototype of an AI-powered smart 
 
 > **DEMO MODE:** This prototype uses fictional demo data only. It must not contain real student, parent, faculty, credential, payment, or production data. All authentication and route guards in Phase 1 are **demo-only client-side routing**, not production authorization.
 
-## Current Status — Milestone 4 Complete (40 Static Routes)
+## Current Status — Milestone 5 Complete (59 Static Routes)
 
-- **Milestone 1 (Foundation):** Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, brand tokens (`#102A43`, `#236B61`, `#F4F7FA`, `#D6A84F`), light/dark themes, `Inter` & `Noto Sans Malayalam` fonts, responsive layout shell, reusable UI primitives, EN/ML localization foundation, configurable pilot settings, and PWA manifest.
-- **Milestone 2 (Demo Auth & Role Shells):** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, fictional `@demo.edu` identities, non-sensitive `DemoSessionProvider`, role-aware navigation, and protected route shells for Faculty, Admin, AI Library, and Virtual Lab.
-- **Milestone 3 (Public Website — 7 Main Screens):** `/`, `/about`, `/departments`, `/academics`, `/faculty-directory`, `/events`, `/contact` with dedicated `PublicShell`, abstract SVG hero visual, filters/search, and validated demo enquiry form.
-- **Milestone 4 (Student & Parent Portals — 18 Main Screens):**
-  - Single shared fictional dataset (`src/data/portal-demo-data.ts`) and `PortalDataProvider` storing only non-sensitive fictional mutations in `localStorage` (`ai-campus-os.portal-state`), restored cleanly via **Reset Demo Data**
-  - Attendance percentages derived consistently in BOTH portals using `Attendance % = (Present Classes / Total Conducted Classes) × 100` (zero-conducted-class safe)
-  - **Student Portal (12 screens):** `/student`, `/student/profile`, `/student/attendance`, `/student/timetable`, `/student/subjects`, `/student/assignments`, `/student/materials`, `/student/examinations`, `/student/results`, `/student/leave`, `/student/notifications`, `/student/ai-assistant` (sample canned demo only — no live AI/RAG)
-  - **Parent Portal (6 screens, linked fictional student `DEMO-EE-001` only):** `/parent`, `/parent/attendance`, `/parent/performance`, `/parent/fees` (demo status only — no payments), `/parent/notices`, `/parent/messages`
+- **Milestone 1 (Foundation):** Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, brand tokens (`#102A43`, `#236B61`, `#F4F7FA`, `#D6A84F`), light/dark themes, `Inter` & `Noto Sans Malayalam` fonts, responsive layout shell, reusable UI primitives, EN/ML foundation, configurable pilot settings, and PWA manifest.
+- **Milestone 2 (Demo Auth & Role Shells):** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, fictional `@demo.edu` identities, non-sensitive `DemoSessionProvider`, role-aware navigation, and protected route shells for AI Library and Virtual Lab.
+- **Milestone 3 (Public Website — 7 Screens):** `/`, `/about`, `/departments`, `/academics`, `/faculty-directory`, `/events`, `/contact` with dedicated `PublicShell`, abstract SVG hero visual, filters/search, and validated demo enquiry form.
+- **Milestone 4 (Student & Parent Portals — 18 Screens):** 12 Student screens (`/student/*`) and 6 Parent screens (`/parent/*`, strictly linked to `DEMO-EE-001`) sharing one live dataset, formula-derived attendance, and disabled demo fees.
+- **Milestone 5 (Faculty & Central Admin Portals — 21 Screens with Demo CRUD):**
+  - Extended shared `PortalDataProvider` so Faculty attendance/assignment/material/mark changes and Admin department/subject/timetable/exam/user updates propagate **live** across portals and clear cleanly via **Reset Demo Data**
+  - **Faculty Portal (9 screens, scoped to assigned pilot subjects `EE-DEMO-401`, `402`, `405`):** `/faculty`, `/faculty/classes`, `/faculty/attendance`, `/faculty/timetable`, `/faculty/students`, `/faculty/assignments` (CRUD), `/faculty/materials` (CRUD), `/faculty/marks-exams` (CRUD), `/faculty/ai-assistant` (canned demo only)
+  - **Central Admin Portal (12 screens, demo CRUD with inline delete confirmation):** `/admin`, `/admin/users`, `/admin/students`, `/admin/faculty`, `/admin/departments`, `/admin/courses-subjects`, `/admin/attendance`, `/admin/timetable`, `/admin/examinations`, `/admin/library` (metadata demo only), `/admin/virtual-lab` (metadata demo only), `/admin/settings-reports`
 
 ## Running Locally
 
@@ -43,7 +43,7 @@ npm run build      # Production build
 - [x] Milestone 2: Demo authentication, role selection, role-aware navigation, route shells
 - [x] Milestone 3: Public website (7 main screens)
 - [x] Milestone 4: Student portal (12 screens) and parent portal (6 screens)
-- [ ] Milestone 5: Faculty and admin portals with demo CRUD
+- [x] Milestone 5: Faculty portal (9 screens) and central admin portal (12 screens) with demo CRUD
 - [ ] Milestone 6: AI Library interface and sample chat
 - [ ] Milestone 7: Virtual Lab and working Ohm's Law simulator
 - [ ] Milestone 8: English/Malayalam localization and mobile refinement

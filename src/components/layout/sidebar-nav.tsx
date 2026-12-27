@@ -27,6 +27,7 @@ import {
   Network,
   Palette,
   RefreshCcw,
+  Settings,
   ShieldCheck,
   User,
   UserCog,
@@ -75,6 +76,7 @@ const NAV_ICONS: Record<NavIconName, React.ComponentType<{ className?: string }>
   Wallet,
   MessageSquare,
   BarChart3,
+  Settings,
 };
 
 interface SidebarNavProps {
