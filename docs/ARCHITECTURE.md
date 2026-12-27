@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 5 (Faculty & Admin Portals) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 6 (AI Digital Library) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -45,7 +45,7 @@ src/
 │   ├── parent/               # 6 Parent Portal screens (/parent/* — linked DEMO-EE-001 only)
 │   ├── faculty/              # 9 Faculty Portal screens (/faculty/* — assigned classes only)
 │   ├── admin/                # 12 Central Admin Portal screens (/admin/* — demo CRUD)
-│   ├── library/              # Protected workspace shell (student, faculty, admin)
+│   ├── library/              # 6 AI Digital Library screens (/library/* — Student/Faculty/Admin)
 │   ├── virtual-lab/          # Protected workspace shell (student, faculty, admin)
 │   └── not-found.tsx         # Branded 404 page
 ├── components/
@@ -62,7 +62,8 @@ src/
 │   ├── student/              # Milestone 4 Student Portal views (12 screens)
 │   ├── parent/               # Milestone 4 Parent Portal views (6 screens)
 │   ├── faculty/              # Milestone 5 Faculty Portal views (9 screens)
-│   └── admin/                # Milestone 5 Central Admin Portal views (12 screens)
+│   ├── admin/                # Milestone 5 Central Admin Portal views (12 screens)
+│   └── library/              # Milestone 6 AI Digital Library store & views (6 screens)
 ├── i18n/                     # English (`en`) and Malayalam (`ml`) dictionaries & locale provider
 ├── lib/                      # Pure helpers (`cn`, attendance & portal calculations)
 ├── services/                 # Typed service interfaces (Supabase-ready), demo auth service & safe storage

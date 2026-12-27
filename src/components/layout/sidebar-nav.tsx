@@ -7,6 +7,7 @@ import {
   Award,
   BarChart3,
   Bell,
+  Bookmark,
   BookOpen,
   BookOpenCheck,
   Bot,
@@ -77,6 +78,7 @@ const NAV_ICONS: Record<NavIconName, React.ComponentType<{ className?: string }>
   MessageSquare,
   BarChart3,
   Settings,
+  Bookmark,
 };
 
 interface SidebarNavProps {

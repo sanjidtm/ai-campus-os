@@ -146,6 +146,7 @@ export function resetDemoPreferences(): void {
     window.localStorage.removeItem(SITE_CONFIG.localeStorageKey);
     window.localStorage.removeItem(SITE_CONFIG.sessionStorageKey);
     window.localStorage.removeItem(SITE_CONFIG.portalStateStorageKey);
+    window.localStorage.removeItem(SITE_CONFIG.libraryStateStorageKey);
   } catch {
     // Ignore storage errors
   }

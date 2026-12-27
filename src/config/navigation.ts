@@ -91,6 +91,14 @@ export const AUTH_NAV_ITEMS: readonly NavItem[] = [
   },
 ];
 
+const LIBRARY_NAV_ITEMS: readonly NavItem[] = [
+  { id: "lib-home", labelKey: "libraryNav.home", href: "/library", icon: "Library", status: "completed", milestone: 6, exactMatch: true },
+  { id: "lib-cat", labelKey: "libraryNav.catalogue", href: "/library/catalogue", icon: "BookOpen", status: "completed", milestone: 6 },
+  { id: "lib-pdf", labelKey: "libraryNav.pdfViewer", href: "/library/pdf-viewer", icon: "FileText", status: "completed", milestone: 6 },
+  { id: "lib-chat", labelKey: "libraryNav.aiChat", href: "/library/ai-chat", icon: "Bot", status: "completed", milestone: 6, badge: "Demo" },
+  { id: "lib-my", labelKey: "libraryNav.myLibrary", href: "/library/my-library", icon: "Bookmark", status: "completed", milestone: 6 },
+];
+
 const STUDENT_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "st-dash", labelKey: "studentNav.dashboard", href: "/student", icon: "LayoutDashboard", status: "completed", milestone: 4, exactMatch: true },
   { id: "st-profile", labelKey: "studentNav.profile", href: "/student/profile", icon: "User", status: "completed", milestone: 4 },
@@ -104,7 +112,7 @@ const STUDENT_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "st-lv", labelKey: "studentNav.leave", href: "/student/leave", icon: "CalendarOff", status: "completed", milestone: 4 },
   { id: "st-ntf", labelKey: "studentNav.notifications", href: "/student/notifications", icon: "Bell", status: "completed", milestone: 4 },
   { id: "st-ai", labelKey: "studentNav.aiAssistant", href: "/student/ai-assistant", icon: "Bot", status: "completed", milestone: 4, badge: "Demo" },
-  { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  ...LIBRARY_NAV_ITEMS,
   { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
 ];
 
@@ -127,7 +135,7 @@ const FACULTY_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "fc-mat", labelKey: "facultyNav.materials", href: "/faculty/materials", icon: "FileText", status: "completed", milestone: 5 },
   { id: "fc-me", labelKey: "facultyNav.marksExams", href: "/faculty/marks-exams", icon: "Award", status: "completed", milestone: 5 },
   { id: "fc-ai", labelKey: "facultyNav.aiAssistant", href: "/faculty/ai-assistant", icon: "Bot", status: "completed", milestone: 5, badge: "Demo" },
-  { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  ...LIBRARY_NAV_ITEMS,
   { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
 ];
 
@@ -144,7 +152,7 @@ const ADMIN_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "ad-lib", labelKey: "adminNav.library", href: "/admin/library", icon: "Library", status: "completed", milestone: 5, badge: "Meta" },
   { id: "ad-lab", labelKey: "adminNav.virtualLab", href: "/admin/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 5, badge: "Meta" },
   { id: "ad-set", labelKey: "adminNav.settingsReports", href: "/admin/settings-reports", icon: "Settings", status: "completed", milestone: 5 },
-  { id: "library-shell", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  ...LIBRARY_NAV_ITEMS,
   { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
 ];
 
@@ -164,7 +172,7 @@ export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
   { id: "parent-portal", labelKey: "nav.parentPortal", href: "/parent", icon: "Users", status: "completed", milestone: 4, badge: "M4" },
   { id: "faculty-portal", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 5, badge: "M5" },
   { id: "admin-portal", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 5, badge: "M5" },
-  { id: "ai-library", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "ai-library", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 6, badge: "M6" },
   { id: "virtual-lab", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
 ];
 
@@ -226,11 +234,11 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
   {
     id: "area-library",
     name: "AI Digital Library",
-    routePrefix: "/library/*",
+    routePrefix: "/library, /library/catalogue, /library/book/[id], /library/pdf-viewer, /library/ai-chat, /library/my-library",
     milestone: 6,
     screenCount: 6,
-    status: "planned",
-    description: "Protected shell active in M2. Resource browser, sample PDF viewer, saved items & sample AI chat in M6.",
+    status: "completed",
+    description: "Catalogue search/filters, resource details, original sample PDF viewer, canned sample AI chat with citations, and My Library persistence.",
   },
   {
     id: "area-lab",
@@ -249,7 +257,7 @@ export const MILESTONES: readonly MilestoneSummary[] = [
   { id: 3, title: "Public Website", scope: "7 public pages covering home, about, pilot department, academics, fictional faculty directory, events, and contact.", status: "completed", screensCount: 7 },
   { id: 4, title: "Student & Parent Portals", scope: "12 student screens and 6 parent screens backed by one shared fictional dataset and Reset Demo Data.", status: "completed", screensCount: 18 },
   { id: 5, title: "Faculty & Admin Portals", scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.", status: "completed", screensCount: 21 },
-  { id: 6, title: "AI Digital Library", scope: "6 screens including resource browser, sample PDF viewer, and clearly labelled sample AI chat.", status: "planned", screensCount: 6 },
+  { id: 6, title: "AI Digital Library", scope: "6 screens including catalogue filters, original sample PDF viewer, canned sample AI chat with citations, and My Library.", status: "completed", screensCount: 6 },
   { id: 7, title: "AI Virtual Lab", scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation.", status: "planned", screensCount: 7 },
   { id: 8, title: "Localization & Mobile Refinement", scope: "Full English/Malayalam coverage on key screens and responsive tablet/mobile polish.", status: "planned" },
   { id: 9, title: "QA, Docs & Preview Deployment", scope: "Final QA pass, bug fixes, documentation, and preview deployment readiness.", status: "planned" },

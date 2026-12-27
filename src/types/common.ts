@@ -60,7 +60,12 @@ export type NavLabelKey =
   | "adminNav.examinations"
   | "adminNav.library"
   | "adminNav.virtualLab"
-  | "adminNav.settingsReports";
+  | "adminNav.settingsReports"
+  | "libraryNav.home"
+  | "libraryNav.catalogue"
+  | "libraryNav.pdfViewer"
+  | "libraryNav.aiChat"
+  | "libraryNav.myLibrary";
 
 export type NavIconName =
   | "LayoutDashboard"
@@ -91,7 +96,8 @@ export type NavIconName =
   | "Wallet"
   | "MessageSquare"
   | "BarChart3"
-  | "Settings";
+  | "Settings"
+  | "Bookmark";
 
 export interface NavItem {
   id: string;

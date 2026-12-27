@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Malayalam } from "next/font/google";
-import { AppShell } from "@/components/layout/app-shell";
-import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/shared/theme-provider";
+import { AppProviders } from "@/components/shared/app-providers";
+import { THEME_INIT_SCRIPT } from "@/components/shared/theme-provider";
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { SITE_CONFIG } from "@/config/site";
-import { DemoSessionProvider } from "@/features/auth/demo-session-provider";
-import { PortalDataProvider } from "@/features/portal/portal-data-provider";
-import { LocaleProvider } from "@/i18n/use-locale";
 import "./globals.css";
 
 const inter = Inter({
@@ -60,15 +57,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <ThemeProvider>
-          <LocaleProvider>
-            <DemoSessionProvider>
-              <PortalDataProvider>
-                <AppShell>{children}</AppShell>
-              </PortalDataProvider>
-            </DemoSessionProvider>
-          </LocaleProvider>
-        </ThemeProvider>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

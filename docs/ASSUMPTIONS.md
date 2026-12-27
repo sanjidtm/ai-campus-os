@@ -27,13 +27,12 @@ These fields must be supplied and verified by the institution before replacing t
 | Fees & Compliance | Fee structure, payment provider approval, data retention policy, privacy/consent notices, institutional hosting & DPDP/security review |
 | Library & Virtual Lab | Licensed/faculty-approved study materials for RAG indexing, approved syllabus-aligned lab experiments and validation criteria |
 
-## Known Limitations at Milestone 5
+## Known Limitations at Milestone 6
 
-- **Client-side demo CRUD only:** All Faculty and Admin create/edit/delete operations persist non-sensitive fictional overrides in `localStorage` (`ai-campus-os.portal-state`) — not production database operations or server-side authorization (Phase 2 requires Supabase + PostgreSQL + RLS).
-- **Assigned Faculty Scope:** Demo Faculty (`faculty@demo.edu`) is scoped strictly to `EE-DEMO-401`, `EE-DEMO-402`, and `EE-DEMO-405` (`assignedFacultySubjectIds`).
-- **Admin Library & Virtual Lab are Metadata-Only Demos:** `/admin/library` and `/admin/virtual-lab` manage placeholder metadata rows only. The AI Digital Library UX/PDF viewer/sample AI chat (Milestone 6) and Virtual Lab catalogue/Ohm's Law simulator (Milestone 7) have not been built yet, and `/library` & `/virtual-lab` remain Milestone 2 protected shells.
-- **Sample Faculty AI Assistant Only:** `/faculty/ai-assistant` returns deterministic browser-generated template replies derived from live assigned class counts — no live AI or RAG.
-- **Fictional demo data only:** All roster names, codes, credits, subjects, rooms, marks, bands, and dates are configurable placeholders.
-- **Partial Malayalam copy:** Sidebar/header/navigation labels translate cleanly between EN and ML; detailed form/table body copy across all 63 screens lands in Milestone 8.
-- **Minor console observation to revisit in M9 QA:** Browser QA noted one intermittent React hydration warning (`Minified React error #418`) when visiting `/login?next=%2Ffaculty%2Fattendance` signed out; zero console errors occurred across all 21 Milestone 5 Faculty and Admin screens, Student, and Parent screens.
+- **Original Sample Documents Only:** All 5 rich library resources (`lib-sample-01`–`05`) contain original prototype text written for demonstration only — zero copyrighted textbook text, external PDFs, or real book claims. Admin metadata items added via `/admin/library` render with an auto-generated placeholder viewer page.
+- **No Live AI, RAG, or Vector Search:** `/library/ai-chat` performs deterministic client-side keyword matching over original sample pages with clickable sample citations and honest fallback for unknown queries.
+- **Non-Sensitive Local Persistence:** Bookmarks, reading list, bookmarked viewer pages, page notes, reading history, and sample chat log persist under `ai-campus-os.library-state` and reset cleanly via **Reset Library Demo** or global **Reset Demo**.
+- **Virtual Lab remains a Milestone 2 shell:** `/virtual-lab` intentionally has no catalogue, experiments, or Ohm's Law simulator yet (Milestone 7).
+- **Client-side demo auth only:** Route guards remain UX simulations — Phase 2 must enforce server-side auth + Supabase/PostgreSQL RLS.
+- **Partial Malayalam copy:** Library sidebar/header/navigation labels translate cleanly between EN and ML; detailed screen body copy lands in Milestone 8.
 - **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without premature caching.
