@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #102A43;
+  --primary-foreground: #FFFFFF;
+  --secondary: #236B61;
+  --secondary-foreground: #FFFFFF;
+  --accent: #D6A84F;
+  --accent-foreground: #102A43;
+  --background: #F4F7FA;
+  --foreground: #0F172A;
+  --surface: #FFFFFF;
+  --surface-foreground: #0F172A;
+  --muted: #E9EEF4;
+  --muted-foreground: #475569;
+  --border: #D8E2EC;
+  --danger: #B42318;
+  --danger-foreground: #FFFFFF;
+  --sidebar: #102A43;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-muted: #9FB3C8;
+  --sidebar-active: #236B61;
+}
+
+.dark {
+  --primary: #3B82A6;
+  --primary-foreground: #F8FAFC;
+  --secondary: #2F8F81;
+  --secondary-foreground: #FFFFFF;
+  --accent: #D6A84F;
+  --accent-foreground: #0B1929;
+  --background: #0B1622;
+  --foreground: #F1F5F9;
+  --surface: #112233;
+  --surface-foreground: #F1F5F9;
+  --muted: #1B3046;
+  --muted-foreground: #A6B8CA;
+  --border: #243B53;
+  --danger: #F04438;
+  --danger-foreground: #FFFFFF;
+  --sidebar: #09131E;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-muted: #8FA6BC;
+  --sidebar-active: #236B61;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --font-sans: var(--font-inter), var(--font-noto-sans-malayalam), system-ui, -apple-system, sans-serif;
+  --font-malayalam: var(--font-noto-sans-malayalam), var(--font-inter), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="ml"] body {
+  font-family: var(--font-noto-sans-malayalam), var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), var(--font-noto-sans-malayalam), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
