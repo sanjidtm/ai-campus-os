@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { AssignmentStatus, PortalAssignment } from "@/types";
 
 export function FacultyAssignmentsView() {
@@ -26,6 +27,7 @@ export function FacultyAssignmentsView() {
 }
 
 function FacultyAssignmentsContent() {
+  const { t, tf } = useLocale();
   const { data, facultySubjects, getSubjectLabel, saveAssignment, deleteAssignment } =
     usePortalData();
   const [editingId, setEditingId] = React.useState<string | null>(null);
@@ -73,7 +75,7 @@ function FacultyAssignmentsContent() {
     setFeedback(null);
     const pts = Number(maxPoints);
     if (title.trim().length < 4 || Number.isNaN(pts) || pts <= 0) {
-      setError("Enter a title (4+ chars) and positive max points.");
+      setError(t("faculty.asgErr"));
       return;
     }
     saveAssignment({
@@ -86,7 +88,7 @@ function FacultyAssignmentsContent() {
       maxPoints: pts,
       description: description.trim() || "Sample assignment description.",
     });
-    setFeedback(editingId ? "Assignment updated (live in Student Portal)." : "Assignment created (live in Student Portal).");
+    setFeedback(editingId ? t("faculty.asgUpdated") : t("faculty.asgCreated"));
     resetForm();
   };
 
@@ -94,17 +96,17 @@ function FacultyAssignmentsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Faculty Demo CRUD"
-        title="Manage Assignments"
-        description="Create, edit, or delete fictional assignments for your assigned classes. Changes appear live in Student & Parent views."
+        eyebrow={t("faculty.asgEyebrow")}
+        title={t("faculty.asgTitle")}
+        description={t("faculty.asgDesc")}
       />
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title={editingId ? "Edit Assignment" : "New Assignment"} className="lg:col-span-5">
+        <SectionCard title={editingId ? t("faculty.asgEditTitle") : t("faculty.asgNewTitle")} className="lg:col-span-5">
           <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             {error ? <Alert variant="destructive">{error}</Alert> : null}
             {feedback ? <Alert variant="success">{feedback}</Alert> : null}
             <div className="space-y-1">
-              <Label htmlFor="fas-sub">Subject</Label>
+              <Label htmlFor="fas-sub">{t("common.subject")}</Label>
               <Select id="fas-sub" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
                 {facultySubjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.code} · {s.title}</option>
@@ -112,50 +114,50 @@ function FacultyAssignmentsContent() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fas-title">Title</Label>
-              <Input id="fas-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Assignment title..." />
+              <Label htmlFor="fas-title">{t("common.title")}</Label>
+              <Input id="fas-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("faculty.asgTitlePlaceholder")} />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor="fas-due">Due Label</Label>
+                <Label htmlFor="fas-due">{t("faculty.asgDueLabel")}</Label>
                 <Input id="fas-due" value={dueLabel} onChange={(e) => setDueLabel(e.target.value)} />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="fas-pts">Max Points</Label>
+                <Label htmlFor="fas-pts">{t("faculty.asgMaxPoints")}</Label>
                 <Input id="fas-pts" type="number" value={maxPoints} onChange={(e) => setMaxPoints(e.target.value)} />
               </div>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fas-st">Status</Label>
+              <Label htmlFor="fas-st">{t("common.status")}</Label>
               <Select id="fas-st" value={status} onChange={(e) => setStatus(e.target.value as AssignmentStatus)}>
-                <option value="pending">Pending</option>
-                <option value="submitted">Submitted</option>
-                <option value="graded">Graded</option>
+                <option value="pending">{t("status.pending")}</option>
+                <option value="submitted">{t("status.submitted")}</option>
+                <option value="graded">{t("status.graded")}</option>
               </Select>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fas-desc">Description</Label>
+              <Label htmlFor="fas-desc">{t("common.description")}</Label>
               <Textarea id="fas-desc" value={description} onChange={(e) => setDescription(e.target.value)} />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button type="submit" variant="secondary">
                 {editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                {editingId ? "Update" : "Create"}
+                {editingId ? t("common.update") : t("common.create")}
               </Button>
               {editingId ? (
-                <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button>
+                <Button type="button" variant="outline" onClick={resetForm}>{t("common.cancel")}</Button>
               ) : null}
             </div>
           </form>
         </SectionCard>
 
         <SectionCard
-          title={`Assigned Assignments (${items.length})`}
+          title={tf("faculty.asgListTitle", { count: items.length })}
           className="lg:col-span-7"
           action={
-            <div className="relative w-44">
+            <div className="relative w-full sm:w-44">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input type="search" placeholder="Search..." value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9 h-9 text-xs" />
+              <Input type="search" aria-label={t("common.search")} placeholder={t("common.search")} value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9 h-9 text-xs" />
             </div>
           }
         >
@@ -164,21 +166,23 @@ function FacultyAssignmentsContent() {
               <div key={item.id} className="rounded-xl border border-border bg-background/60 p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-secondary">{getSubjectLabel(item.subjectId)}</span>
-                  <Badge variant={item.status === "graded" ? "success" : item.status === "submitted" ? "teal" : "gold"} className="capitalize">
-                    {item.status}
+                  <Badge variant={item.status === "graded" ? "success" : item.status === "submitted" ? "teal" : "gold"}>
+                    {t(`status.${item.status}`)}
                   </Badge>
                 </div>
                 <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                <p className="text-xs text-muted-foreground">{item.dueLabel} · {item.maxPoints} pts</p>
-                <div className="flex items-center gap-2 pt-1">
-                  <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEdit(item)}>
-                    <Pencil className="h-3.5 w-3.5" /> Edit
+                <p className="text-xs text-muted-foreground">
+                  {item.dueLabel} · {tf("student.asgMaxPoints", { max: item.maxPoints })}
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Button type="button" variant="outline" size="sm" className="h-9 sm:h-8 text-xs" onClick={() => handleEdit(item)}>
+                    <Pencil className="h-3.5 w-3.5" /> {t("common.edit")}
                   </Button>
                   <ConfirmDeleteButton
                     itemLabel={item.title}
                     onConfirm={() => {
                       deleteAssignment(item.id);
-                      setFeedback(`Deleted "${item.title}".`);
+                      setFeedback(tf("faculty.asgDeleted", { title: item.title }));
                     }}
                   />
                 </div>

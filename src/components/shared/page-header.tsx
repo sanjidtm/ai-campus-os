@@ -24,13 +24,13 @@ export function PageHeader({
         className
       )}
     >
-      <div className="space-y-1.5 max-w-3xl">
+      <div className="min-w-0 space-y-1.5 max-w-3xl">
         {eyebrow ? (
-          <Badge variant="teal" className="mb-1">
+          <Badge variant="teal" className="mb-1 whitespace-normal text-left leading-snug">
             {eyebrow}
           </Badge>
         ) : null}
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl break-words">
           {title}
         </h1>
         {description ? (
@@ -40,7 +40,7 @@ export function PageHeader({
         ) : null}
       </div>
       {actions ? (
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">{actions}</div>
+        <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">{actions}</div>
       ) : null}
     </div>
   );

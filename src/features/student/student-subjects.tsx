@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function StudentSubjectsView() {
   return (
@@ -21,6 +22,7 @@ export function StudentSubjectsView() {
 }
 
 function StudentSubjectsContent() {
+  const { t } = useLocale();
   const { data, subjectAttendance } = usePortalData();
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<"all" | "core" | "lab" | "elective">("all");
@@ -38,14 +40,21 @@ function StudentSubjectsContent() {
     });
   }, [category, data.subjects, query]);
 
+  const catLabel = (cat: "all" | "core" | "lab" | "elective") => {
+    if (cat === "all") return t("common.all");
+    if (cat === "core") return t("student.catCore");
+    if (cat === "lab") return t("student.catLab");
+    return t("student.catElective");
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Configurable Pilot Subjects"
-        title="Enrolled Subjects (Demo)"
-        description="Placeholder course codes and credits — official curriculum codes will be configured in Phase 2."
+        eyebrow={t("student.subEyebrow")}
+        title={t("student.subTitle")}
+        description={t("student.subDesc")}
       />
 
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 md:flex-row md:items-center md:justify-between">
@@ -55,10 +64,9 @@ function StudentSubjectsContent() {
               key={cat}
               size="sm"
               variant={category === cat ? "default" : "outline"}
-              className="capitalize"
               onClick={() => setCategory(cat)}
             >
-              {cat}
+              {catLabel(cat)}
             </Button>
           ))}
         </div>
@@ -66,8 +74,8 @@ function StudentSubjectsContent() {
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
-            aria-label="Search subjects"
-            placeholder="Search code or subject..."
+            aria-label={t("student.subSearchAria")}
+            placeholder={t("student.subSearchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="pl-9"
@@ -78,11 +86,11 @@ function StudentSubjectsContent() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<BookOpen className="h-5 w-5" />}
-          title="No matching subjects"
-          description="Clear search or change the category filter."
+          title={t("student.subEmptyTitle")}
+          description={t("student.subEmptyDesc")}
           action={
             <Button variant="outline" size="sm" onClick={() => { setQuery(""); setCategory("all"); }}>
-              Reset Filters
+              {t("common.resetFilters")}
             </Button>
           }
         />
@@ -93,12 +101,12 @@ function StudentSubjectsContent() {
             return (
               <Card key={subject.id} className="flex flex-col justify-between">
                 <CardHeader>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold text-secondary">
                       {subject.code}
                     </span>
-                    <Badge variant={subject.category === "lab" ? "gold" : "teal"} className="capitalize">
-                      {subject.category}
+                    <Badge variant={subject.category === "lab" ? "gold" : "teal"}>
+                      {catLabel(subject.category)}
                     </Badge>
                   </div>
                   <CardTitle className="mt-1">{subject.title}</CardTitle>
@@ -106,18 +114,18 @@ function StudentSubjectsContent() {
                 </CardHeader>
                 <CardContent className="space-y-2 text-xs text-muted-foreground">
                   <div className="flex justify-between rounded-lg border border-border bg-background/60 px-3 py-2">
-                    <span>Demo Credits</span>
+                    <span>{t("student.demoCredits")}</span>
                     <span className="font-semibold text-foreground">{subject.placeholderCredits}</span>
                   </div>
                   <div className="flex justify-between rounded-lg border border-border bg-background/60 px-3 py-2">
-                    <span>Attendance</span>
+                    <span>{t("student.attTitle")}</span>
                     <span className="font-mono font-semibold text-secondary">
                       {stat ? `${stat.percentage}% (${stat.presentClasses}/${stat.totalConductedClasses})` : "0%"}
                     </span>
                   </div>
                   <p className="pt-1 font-medium text-foreground">{subject.facultyLabel}</p>
-                  <p className="flex items-center gap-1 font-mono text-secondary">
-                    <Mail className="h-3 w-3" />
+                  <p className="flex items-center gap-1 font-mono text-secondary break-all">
+                    <Mail className="h-3 w-3 shrink-0" />
                     {subject.facultyEmail}
                   </p>
                 </CardContent>

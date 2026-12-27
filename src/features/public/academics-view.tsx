@@ -14,7 +14,7 @@ import { useLocale } from "@/i18n/use-locale";
 import { calculateAttendancePercentage } from "@/lib/attendance";
 
 export function AcademicsView() {
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
   const samplePresent = 34;
   const sampleConducted = 40;
   const samplePercent = calculateAttendancePercentage(samplePresent, sampleConducted);
@@ -22,20 +22,18 @@ export function AcademicsView() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
       <PageHeader
-        eyebrow="Academics · Configurable Templates"
+        eyebrow={t("academics.eyebrow")}
         title={t("academics.title")}
         description={t("academics.subtitle")}
         actions={
           <Link href="/select-role" className={buttonClasses({ variant: "default" })}>
-            Preview Role Portals <ArrowRight className="h-4 w-4" />
+            {t("academics.previewPortals")} <ArrowRight className="h-4 w-4" />
           </Link>
         }
       />
 
-      <Alert variant="warning" title="No Official Regulations Asserted">
-        Credit structures, subject codes, syllabus PDFs, minimum attendance rules, and
-        GPA/CGPA formulas must be supplied and verified by the institution before Phase 2.
-        Everything below is a configurable demo outline.
+      <Alert variant="warning" title={t("academics.noticeTitle")}>
+        {t("academics.noticeBody")}
       </Alert>
 
       <section className="grid gap-5 lg:grid-cols-3">
@@ -44,9 +42,7 @@ export function AcademicsView() {
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
                 <Badge
-                  variant={
-                    programme.status === "pilot_placeholder" ? "teal" : "default"
-                  }
+                  variant={programme.status === "pilot_placeholder" ? "teal" : "default"}
                 >
                   {programme.level}
                 </Badge>
@@ -74,9 +70,9 @@ export function AcademicsView() {
       </section>
 
       <SectionCard
-        title="Configurable 8-Semester Pilot Outline (Sample)"
-        description="Illustrative topic buckets for the Electrical Department pilot template. Replaceable with verified syllabi in Phase 2."
-        action={<Badge variant="gold">Demo Outline</Badge>}
+        title={t("academics.semTitle")}
+        description={t("academics.semDesc")}
+        action={<Badge variant="gold">{t("academics.demoOutline")}</Badge>}
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {DEMO_SEMESTER_OUTLINE.map((sem) => (
@@ -88,7 +84,7 @@ export function AcademicsView() {
                 <span className="font-mono text-xs font-bold text-primary dark:text-sky-200">
                   {sem.label}
                 </span>
-                <GraduationCap className="h-4 w-4 text-secondary" />
+                <GraduationCap className="h-4 w-4 shrink-0 text-secondary" />
               </div>
               <p className="text-sm font-semibold text-foreground">{sem.theme}</p>
               <ul className="space-y-1 text-xs text-muted-foreground">
@@ -102,31 +98,31 @@ export function AcademicsView() {
       </SectionCard>
 
       <SectionCard
-        title="Shared Attendance Formula Standard"
-        description="Every portal (Student, Parent, Faculty, Admin) will derive attendance from the same conducted-class dataset."
+        title={t("academics.formulaTitle")}
+        description={t("academics.formulaDesc")}
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
               <Calculator className="h-5 w-5" />
             </div>
-            <div className="space-y-1">
-              <p className="font-mono text-sm font-semibold text-foreground">
+            <div className="min-w-0 space-y-1">
+              <p className="font-mono text-sm font-semibold text-foreground break-words">
                 Attendance % = (Present Classes / Total Conducted Classes) × 100
               </p>
-              <p className="text-xs text-muted-foreground">
-                Computed via pure helper <code>src/lib/attendance.ts</code> with zero-division
-                protection. Official minimum threshold rules remain configurable.
-              </p>
+              <p className="text-xs text-muted-foreground">{t("academics.formulaNote")}</p>
             </div>
           </div>
           <div className="rounded-xl border border-secondary/30 bg-secondary/10 px-4 py-3 text-center shrink-0">
             <p className="text-[11px] font-medium uppercase tracking-wide text-secondary">
-              Sample Example
+              {t("academics.sampleExample")}
             </p>
             <p className="text-xl font-bold text-foreground">{samplePercent}%</p>
             <p className="text-[11px] text-muted-foreground">
-              {samplePresent} / {sampleConducted} classes
+              {tf("academics.sampleClasses", {
+                present: samplePresent,
+                conducted: sampleConducted,
+              })}
             </p>
           </div>
         </div>

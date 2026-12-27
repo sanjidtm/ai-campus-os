@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useLibraryData } from "@/features/library/library-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LIBRARY_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -22,6 +23,7 @@ export function LibraryMyLibraryView() {
 }
 
 function LibraryMyLibraryContent() {
+  const { t, tf } = useLocale();
   const {
     state,
     getResourceById,
@@ -37,24 +39,24 @@ function LibraryMyLibraryContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Saved Demo Library State"
-        title="My Library"
-        description="Bookmarks, bookmarked viewer pages, reading history, reading list, and page notes persisted non-sensitively in localStorage."
+        eyebrow={t("library.myEyebrow")}
+        title={t("library.myTitle")}
+        description={t("library.myDesc")}
         actions={
           <Button variant="outline" size="sm" onClick={resetLibraryData}>
-            <RotateCcw className="h-3.5 w-3.5" /> Reset Library Demo
+            <RotateCcw className="h-3.5 w-3.5" /> {t("library.resetBtn")}
           </Button>
         }
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <SectionCard title={`Bookmarked Resources (${state.bookmarkedResourceIds.length})`}>
+        <SectionCard title={tf("library.myBookmarksTitle", { count: state.bookmarkedResourceIds.length })}>
           {state.bookmarkedResourceIds.length === 0 ? (
             <EmptyState
               icon={<Bookmark className="h-5 w-5" />}
-              title="No bookmarked resources"
-              description="Bookmark any item from the Catalogue or Resource Detail page."
-              action={<Link href="/library/catalogue" className={buttonClasses({ variant: "outline", size: "sm" })}>Browse Catalogue</Link>}
+              title={t("library.myNoBookmarksTitle")}
+              description={t("library.myNoBookmarksDesc")}
+              action={<Link href="/library/catalogue" className={buttonClasses({ variant: "outline", size: "sm" })}>{t("library.browseCatalogueBtn")}</Link>}
             />
           ) : (
             <div className="space-y-2.5">
@@ -67,7 +69,12 @@ function LibraryMyLibraryContent() {
                       <p className="text-sm font-semibold text-foreground truncate">{r.title}</p>
                       <p className="font-mono text-xs text-secondary">{r.subjectCode}</p>
                     </Link>
-                    <Button variant="ghost" size="icon" aria-label={`Remove bookmark ${r.title}`} onClick={() => toggleBookmarkResource(id)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={tf("library.removeBookmarkAria", { title: r.title })}
+                      onClick={() => toggleBookmarkResource(id)}
+                    >
                       <Trash2 className="h-4 w-4 text-danger" />
                     </Button>
                   </div>
@@ -77,12 +84,12 @@ function LibraryMyLibraryContent() {
           )}
         </SectionCard>
 
-        <SectionCard title={`Reading List (${state.readingListIds.length})`}>
+        <SectionCard title={tf("library.myReadingListTitle", { count: state.readingListIds.length })}>
           {state.readingListIds.length === 0 ? (
             <EmptyState
               icon={<ListChecks className="h-5 w-5" />}
-              title="Reading list is empty"
-              description="Add any resource from its detail page to track it here."
+              title={t("library.myNoListTitle")}
+              description={t("library.myNoListDesc")}
             />
           ) : (
             <div className="space-y-2.5">
@@ -95,7 +102,12 @@ function LibraryMyLibraryContent() {
                       <p className="text-sm font-semibold text-foreground truncate">{r.title}</p>
                       <p className="text-xs text-muted-foreground">{r.authorLabel}</p>
                     </Link>
-                    <Button variant="ghost" size="icon" aria-label={`Remove ${r.title} from reading list`} onClick={() => toggleReadingList(id)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={tf("common.deleteItemAria", { item: r.title })}
+                      onClick={() => toggleReadingList(id)}
+                    >
                       <Trash2 className="h-4 w-4 text-danger" />
                     </Button>
                   </div>
@@ -107,9 +119,9 @@ function LibraryMyLibraryContent() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <SectionCard title={`Bookmarked Pages (${state.bookmarkedPages.length})`}>
+        <SectionCard title={tf("library.myPagesTitle", { count: state.bookmarkedPages.length })}>
           {state.bookmarkedPages.length === 0 ? (
-            <p className="text-xs text-muted-foreground">No viewer pages bookmarked yet.</p>
+            <p className="text-xs text-muted-foreground">{t("library.myNoPages")}</p>
           ) : (
             <div className="space-y-2.5">
               {state.bookmarkedPages.map((bp) => {
@@ -119,13 +131,13 @@ function LibraryMyLibraryContent() {
                     <Link href={`/library/pdf-viewer?id=${bp.resourceId}&page=${bp.pageNumber}`} className="min-w-0 hover:underline">
                       <p className="text-sm font-medium text-foreground truncate">{bp.sectionHeading}</p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {r?.title ?? bp.resourceId} · Page {bp.pageNumber}
+                        {r?.title ?? bp.resourceId} · {tf("library.pageNumberLabel", { page: bp.pageNumber })}
                       </p>
                     </Link>
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label={`Remove saved page ${bp.pageNumber}`}
+                      aria-label={tf("common.deleteItemAria", { item: tf("library.pageNumberLabel", { page: bp.pageNumber }) })}
                       onClick={() => toggleBookmarkPage(bp.resourceId, bp.pageNumber, bp.sectionHeading)}
                     >
                       <Trash2 className="h-4 w-4 text-danger" />
@@ -137,9 +149,9 @@ function LibraryMyLibraryContent() {
           )}
         </SectionCard>
 
-        <SectionCard title={`Reading History (${state.readingHistory.length})`}>
+        <SectionCard title={tf("library.myHistoryTitle", { count: state.readingHistory.length })}>
           {state.readingHistory.length === 0 ? (
-            <p className="text-xs text-muted-foreground">Open any resource in the Sample PDF Viewer to track history.</p>
+            <p className="text-xs text-muted-foreground">{t("library.myNoHistory")}</p>
           ) : (
             <div className="space-y-3">
               {state.readingHistory.map((h) => {
@@ -151,10 +163,10 @@ function LibraryMyLibraryContent() {
                     href={`/library/pdf-viewer?id=${h.resourceId}&page=${h.lastPage}`}
                     className="block rounded-lg border border-border bg-background/60 p-3 hover:border-secondary"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground truncate">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-foreground">
                         <Clock className="h-3.5 w-3.5 text-secondary shrink-0" />
-                        {r?.title ?? h.resourceId}
+                        <span className="truncate">{r?.title ?? h.resourceId}</span>
                       </span>
                       <Badge variant="teal" className="font-mono text-[10px] shrink-0">
                         p. {h.lastPage}/{h.totalPages} ({pct}%)
@@ -171,24 +183,32 @@ function LibraryMyLibraryContent() {
         </SectionCard>
       </div>
 
-      <SectionCard title={`Saved Page Notes (${state.pageNotes.length})`}>
+      <SectionCard title={tf("library.myNotesTitle", { count: state.pageNotes.length })}>
         {state.pageNotes.length === 0 ? (
-          <p className="text-xs text-muted-foreground">Save a personal demo note inside the Sample PDF Viewer to see it listed here.</p>
+          <p className="text-xs text-muted-foreground">{t("library.myNoNotes")}</p>
         ) : (
           <div className="space-y-2.5">
             {state.pageNotes.map((note) => {
               const r = getResourceById(note.resourceId);
               return (
                 <div key={`${note.resourceId}-${note.pageNumber}`} className="flex items-start justify-between gap-3 rounded-lg border border-border bg-background/60 p-3.5">
-                  <div className="space-y-1">
-                    <Link href={`/library/pdf-viewer?id=${note.resourceId}&page=${note.pageNumber}`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:underline">
-                      <FileText className="h-3.5 w-3.5" />
-                      {r?.title ?? note.resourceId} · Page {note.pageNumber}
+                  <div className="min-w-0 space-y-1">
+                    <Link href={`/library/pdf-viewer?id=${note.resourceId}&page=${note.pageNumber}`} className="inline-flex flex-wrap items-center gap-1.5 text-xs font-semibold text-secondary hover:underline">
+                      <FileText className="h-3.5 w-3.5 shrink-0" />
+                      <span>
+                        {r?.title ?? note.resourceId} · {tf("library.pageNumberLabel", { page: note.pageNumber })}
+                      </span>
                     </Link>
-                    <p className="text-sm text-foreground">{note.note}</p>
+                    <p className="text-sm text-foreground break-words">{note.note}</p>
                     <p className="text-[11px] text-muted-foreground">{note.updatedAt}</p>
                   </div>
-                  <Button variant="ghost" size="icon" aria-label="Delete note" onClick={() => savePageNote(note.resourceId, note.pageNumber, "")}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={t("library.deleteNoteAria")}
+                    onClick={() => savePageNote(note.resourceId, note.pageNumber, "")}
+                    className="shrink-0"
+                  >
                     <Trash2 className="h-4 w-4 text-danger" />
                   </Button>
                 </div>

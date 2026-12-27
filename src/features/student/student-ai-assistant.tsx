@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const SAMPLE_PROMPTS = [
   "Summarize my attendance",
@@ -26,6 +27,7 @@ export function StudentAiAssistantView() {
 }
 
 function StudentAiAssistantContent() {
+  const { t } = useLocale();
   const { data, sendAssistantPrompt } = usePortalData();
   const [input, setInput] = React.useState("");
 
@@ -41,20 +43,18 @@ function StudentAiAssistantContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Sample / Demo Replies Only"
-        title="AI Assistant (Demo)"
-        description="Interactive canned demo assistant reading the shared fictional dataset. No live AI model, PDF retrieval, or RAG is connected."
+        eyebrow={t("student.aiEyebrow")}
+        title={t("student.aiTitle")}
+        description={t("student.aiDesc")}
       />
 
-      <Alert variant="warning" title="Not Connected to Live AI or RAG">
-        Responses below are deterministic sample templates generated in the browser from
-        the fictional Milestone 4 demo store. Production AI APIs and live RAG belong to a
-        later phase.
+      <Alert variant="warning" title={t("student.aiAlertTitle")}>
+        {t("student.aiAlertBody")}
       </Alert>
 
       <SectionCard
-        title="Sample Chat Workspace"
-        description="Pick a suggested prompt or type your own question below."
+        title={t("student.aiChatTitle")}
+        description={t("student.aiChatDesc")}
       >
         <div className="mb-4 flex flex-wrap gap-2">
           {SAMPLE_PROMPTS.map((prompt) => (
@@ -62,10 +62,11 @@ function StudentAiAssistantContent() {
               key={prompt}
               size="sm"
               variant="outline"
+              className="h-auto py-1.5 text-left whitespace-normal"
               onClick={() => sendAssistantPrompt(prompt)}
             >
-              <Sparkles className="h-3.5 w-3.5 text-accent" />
-              {prompt}
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" />
+              <span>{prompt}</span>
             </Button>
           ))}
         </div>
@@ -79,29 +80,29 @@ function StudentAiAssistantContent() {
               key={msg.id}
               className={
                 msg.sender === "user"
-                  ? "ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-2.5 text-sm text-white"
-                  : "mr-auto max-w-[85%] rounded-2xl rounded-tl-sm border border-border bg-surface px-4 py-2.5 text-sm text-foreground"
+                  ? "ml-auto max-w-[90%] sm:max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-2.5 text-sm text-white break-words"
+                  : "mr-auto max-w-[90%] sm:max-w-[85%] rounded-2xl rounded-tl-sm border border-border bg-surface px-4 py-2.5 text-sm text-foreground break-words"
               }
             >
               <p className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide opacity-75">
-                {msg.sender === "assistant" ? <Bot className="h-3 w-3 text-secondary" /> : null}
-                {msg.sender === "assistant" ? "Demo Assistant" : "Demo Student"} · {msg.timestamp}
+                {msg.sender === "assistant" ? <Bot className="h-3 w-3 shrink-0 text-secondary" /> : null}
+                {msg.sender === "assistant" ? t("student.aiBotLabel") : t("student.aiUserLabel")} · {msg.timestamp}
               </p>
               <p className="leading-relaxed">{msg.text}</p>
             </div>
           ))}
         </div>
 
-        <form onSubmit={handleSend} className="flex gap-2">
+        <form onSubmit={handleSend} className="flex flex-col gap-2 sm:flex-row">
           <Input
-            aria-label="Ask demo assistant"
-            placeholder="Ask about attendance, pending assignments, or exams..."
+            aria-label={t("student.aiInputAria")}
+            placeholder={t("student.aiInputPlaceholder")}
             value={input}
             onChange={(event) => setInput(event.target.value)}
           />
-          <Button type="submit" variant="secondary">
+          <Button type="submit" variant="secondary" className="shrink-0">
             <Send className="h-4 w-4" />
-            Send
+            {t("student.aiSend")}
           </Button>
         </form>
       </SectionCard>

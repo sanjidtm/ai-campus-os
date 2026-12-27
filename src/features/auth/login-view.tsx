@@ -23,7 +23,7 @@ export function LoginView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { session, signInWithEmail, signOut } = useDemoSession();
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
 
   const [email, setEmail] = React.useState("");
   const [passphrase, setPassphrase] = React.useState("");
@@ -54,29 +54,25 @@ export function LoginView() {
     let hasError = false;
 
     if (!trimmedEmail) {
-      setEmailError("Please enter one of the fictional @demo.edu accounts.");
+      setEmailError(t("auth.errEmailRequired"));
       hasError = true;
     } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      setEmailError("Please enter a valid email address.");
+      setEmailError(t("auth.errEmailInvalid"));
       hasError = true;
     } else if (!findDemoAccountByEmail(trimmedEmail)) {
-      setEmailError(
-        "Unrecognized demo email. Use student@demo.edu, parent@demo.edu, faculty@demo.edu, or admin@demo.edu."
-      );
+      setEmailError(t("auth.errEmailUnknown"));
       hasError = true;
     }
 
     if (passphrase.trim().length < 4) {
-      setPassphraseError(
-        "Enter any sample passphrase of at least 4 characters (never saved or transmitted)."
-      );
+      setPassphraseError(t("auth.errPassphraseShort"));
       hasError = true;
     }
 
     if (hasError) {
       setFormFeedback({
         type: "error",
-        message: "Please fix the highlighted fields before continuing.",
+        message: t("common.fixHighlightedFields"),
       });
       return;
     }
@@ -85,7 +81,7 @@ export function LoginView() {
     if (!created) {
       setFormFeedback({
         type: "error",
-        message: "Unable to start demo session for that account.",
+        message: t("auth.errStartSession"),
       });
       return;
     }
@@ -96,7 +92,11 @@ export function LoginView() {
     const destination = nextParam ?? ROLE_HOME_ROUTES[created.role];
     setFormFeedback({
       type: "success",
-      message: `Signed in as ${created.displayName} (${created.email}). Redirecting to ${destination}...`,
+      message: tf("auth.successRedirect", {
+        name: created.displayName,
+        email: created.email,
+        dest: destination,
+      }),
     });
     router.push(destination);
   };
@@ -106,9 +106,9 @@ export function LoginView() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Milestone 2 · Authentication (Demo)"
-        title="Demo Sign In"
-        description="Select a fictional campus persona or sign in with one of the reserved @demo.edu demo accounts to explore role-aware navigation and protected route shells."
+        eyebrow={t("auth.loginEyebrow")}
+        title={t("auth.loginTitle")}
+        description={t("auth.loginDesc")}
         actions={
           <Link href="/select-role" className={buttonClasses({ variant: "outline" })}>
             <UserCog className="h-4 w-4" />
@@ -117,31 +117,31 @@ export function LoginView() {
         }
       />
 
-      <Alert variant="warning" title="Client-Side Demo Only">
+      <Alert variant="warning" title={t("auth.clientSideOnlyTitle")}>
         {t("auth.demoGuardNotice")} {t("auth.noPasswordStored")}
       </Alert>
 
       {nextParam ? (
-        <Alert variant="info" title="Sign in required">
-          After signing in, you will be routed back to{" "}
-          <span className="font-mono font-semibold text-foreground">{nextParam}</span>{" "}
-          (where role access rules apply).
+        <Alert variant="info" title={t("auth.signInRequiredAlert")}>
+          {tf("auth.redirectNotice", { next: nextParam })}
         </Alert>
       ) : null}
 
       {session ? (
-        <Alert variant="success" title="Active Demo Session">
+        <Alert variant="success" title={t("auth.activeSessionTitle")}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
-              Currently signed in as <strong>{session.displayName}</strong> (
-              <span className="font-mono">{session.email}</span>).
+              {tf("auth.activeSessionBody", {
+                name: session.displayName,
+                email: session.email,
+              })}
             </span>
             <div className="flex flex-wrap gap-2">
               <Link
                 href={ROLE_HOME_ROUTES[session.role]}
                 className={buttonClasses({ variant: "secondary", size: "sm" })}
               >
-                Open {session.role} shell <ArrowRight className="h-3.5 w-3.5" />
+                {tf("auth.openRoleShell", { role: t(`role.${session.role}`) })} <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Button variant="outline" size="sm" onClick={signOut}>
                 {t("common.signOut")}
@@ -155,26 +155,24 @@ export function LoginView() {
         <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <LogIn className="h-5 w-5 text-secondary" />
-              Sign in with a fictional demo account
+              <LogIn className="h-5 w-5 text-secondary shrink-0" />
+              {t("auth.formTitle")}
             </CardTitle>
-            <CardDescription>
-              Any 4+ character sample passphrase is accepted in DEMO MODE and is never stored.
-            </CardDescription>
+            <CardDescription>{t("auth.formDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {formFeedback ? (
                 <Alert
                   variant={formFeedback.type === "success" ? "success" : "destructive"}
-                  title={formFeedback.type === "success" ? "Demo Sign-In Successful" : "Validation Error"}
+                  title={formFeedback.type === "success" ? t("auth.successTitle") : t("common.validationError")}
                 >
                   {formFeedback.message}
                 </Alert>
               ) : null}
 
               <div className="space-y-1.5">
-                <Label htmlFor="login-email">Demo Account Email</Label>
+                <Label htmlFor="login-email">{t("auth.emailLabel")}</Label>
                 <Input
                   id="login-email"
                   type="email"
@@ -194,27 +192,27 @@ export function LoginView() {
                   </p>
                 ) : (
                   <p id="login-email-hint" className="text-xs text-muted-foreground">
-                    Use one of the four fictional accounts listed alongside.
+                    {t("auth.emailHint")}
                   </p>
                 )}
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor="login-passphrase">Sample Demo Passphrase</Label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label htmlFor="login-passphrase">{t("auth.passphraseLabel")}</Label>
                   <Link
                     href="/forgot-password"
                     className={buttonClasses({ variant: "link", size: "sm" })}
                   >
                     <KeyRound className="h-3.5 w-3.5" />
-                    Forgot password?
+                    {t("auth.forgotLink")}
                   </Link>
                 </div>
                 <Input
                   id="login-passphrase"
                   type="password"
                   autoComplete="off"
-                  placeholder="Enter any 4+ character sample value"
+                  placeholder={t("auth.passphrasePlaceholder")}
                   value={passphrase}
                   hasError={Boolean(passphraseError)}
                   aria-describedby={
@@ -231,7 +229,7 @@ export function LoginView() {
                   </p>
                 ) : (
                   <p id="login-pass-hint" className="text-xs text-muted-foreground">
-                    Not checked against a backend and never saved to localStorage.
+                    {t("auth.passphraseHint")}
                   </p>
                 )}
               </div>
@@ -239,13 +237,13 @@ export function LoginView() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Button type="submit" variant="default">
                   <LogIn className="h-4 w-4" />
-                  Continue to Demo Portal
+                  {t("auth.continueBtn")}
                 </Button>
                 <Link
                   href="/select-role"
                   className={buttonClasses({ variant: "outline" })}
                 >
-                  Choose Role Instead
+                  {t("auth.chooseRoleBtn")}
                 </Link>
               </div>
             </form>
@@ -255,12 +253,10 @@ export function LoginView() {
         <Card className="lg:col-span-5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5 text-accent" />
-              Quick-fill Demo Accounts
+              <ShieldAlert className="h-5 w-5 text-accent shrink-0" />
+              {t("auth.quickFillTitle")}
             </CardTitle>
-            <CardDescription>
-              Click any fictional identity below to fill the login form.
-            </CardDescription>
+            <CardDescription>{t("auth.quickFillDesc")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {DEMO_ACCOUNTS.map((account) => (
@@ -269,13 +265,15 @@ export function LoginView() {
                 className="flex flex-col gap-2 rounded-xl border border-border bg-background/60 p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-semibold text-foreground">
                       {account.displayName}
                     </p>
-                    <p className="font-mono text-xs text-secondary">{account.email}</p>
+                    <p className="font-mono text-xs text-secondary break-all">{account.email}</p>
                   </div>
-                  <Badge variant={account.accentTone}>{account.shortLabel}</Badge>
+                  <Badge variant={account.accentTone} className="shrink-0">
+                    {t(`role.${account.role}`)}
+                  </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {account.scopeNote}
@@ -287,13 +285,13 @@ export function LoginView() {
                     size="sm"
                     onClick={() => handleQuickFill(account.email)}
                   >
-                    Use in form
+                    {t("auth.useInForm")}
                   </Button>
                   <Link
                     href="/select-role"
                     className={buttonClasses({ variant: "ghost", size: "sm" })}
                   >
-                    Instant switch
+                    {t("auth.instantSwitch")}
                   </Link>
                 </div>
               </div>

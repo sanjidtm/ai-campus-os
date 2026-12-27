@@ -12,6 +12,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function StudentMaterialsView() {
   return (
@@ -22,6 +23,7 @@ export function StudentMaterialsView() {
 }
 
 function StudentMaterialsContent() {
+  const { t, tf } = useLocale();
   const { data, getSubjectLabel } = usePortalData();
   const [query, setQuery] = React.useState("");
   const [subjectFilter, setSubjectFilter] = React.useState("all");
@@ -45,9 +47,9 @@ function StudentMaterialsContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Student Portal · Placeholder Resources"
-        title="Study Materials"
-        description="Search and preview sample notes, slide summaries, PDF placeholders, and lab guides. Full AI Library PDF viewing ships in Milestone 6."
+        eyebrow={t("student.matEyebrow")}
+        title={t("student.matTitle")}
+        description={t("student.matDesc")}
       />
 
       <div className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-12">
@@ -55,8 +57,8 @@ function StudentMaterialsContent() {
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
-            aria-label="Search study materials"
-            placeholder="Search notes, PDF, lab guide..."
+            aria-label={t("student.matSearchAria")}
+            placeholder={t("student.matSearchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="pl-9"
@@ -64,11 +66,11 @@ function StudentMaterialsContent() {
         </div>
         <div className="sm:col-span-5">
           <Select
-            aria-label="Filter materials by subject"
+            aria-label={t("student.matFilterAria")}
             value={subjectFilter}
             onChange={(event) => setSubjectFilter(event.target.value)}
           >
-            <option value="all">All Subjects</option>
+            <option value="all">{t("student.allSubjects")}</option>
             {data.subjects.map((sub) => (
               <option key={sub.id} value={sub.id}>
                 {sub.code} · {sub.title}
@@ -81,8 +83,8 @@ function StudentMaterialsContent() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<FileText className="h-5 w-5" />}
-          title="No matching materials"
-          description="Try clearing your search or selecting All Subjects."
+          title={t("student.matEmptyTitle")}
+          description={t("student.matEmptyDesc")}
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
@@ -101,7 +103,7 @@ function StudentMaterialsContent() {
                   </div>
                   <CardTitle className="mt-1">{item.title}</CardTitle>
                   <CardDescription>
-                    {item.moduleLabel} · Updated {item.updatedLabel}
+                    {item.moduleLabel} · {tf("student.matUpdated", { date: item.updatedLabel })}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
@@ -119,12 +121,12 @@ function StudentMaterialsContent() {
                     {isOpen ? (
                       <>
                         <EyeOff className="h-3.5 w-3.5" />
-                        Hide Preview
+                        {t("student.matHidePreview")}
                       </>
                     ) : (
                       <>
                         <Eye className="h-3.5 w-3.5" />
-                        Open Inline Preview
+                        {t("student.matOpenPreview")}
                       </>
                     )}
                   </Button>

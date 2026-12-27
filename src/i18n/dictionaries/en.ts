@@ -1,4 +1,23 @@
+import { sharedEn } from "./modules/shared";
+import { authEn } from "./modules/auth";
+import { publicEn } from "./modules/public";
+import { studentEn } from "./modules/student";
+import { parentEn } from "./modules/parent";
+import { facultyEn } from "./modules/faculty";
+import { adminEn } from "./modules/admin";
+import { libraryEn } from "./modules/library";
+import { virtualLabEn } from "./modules/virtual-lab";
+
 export const enDictionary = {
+  ...sharedEn,
+  ...authEn,
+  ...publicEn,
+  ...studentEn,
+  ...parentEn,
+  ...facultyEn,
+  ...adminEn,
+  ...libraryEn,
+  ...virtualLabEn,
   "common.demoMode": "DEMO MODE",
   "common.demoNotice":
     "Fictional demo environment only — no real student, staff, payment, or official university records.",
@@ -15,7 +34,7 @@ export const enDictionary = {
   "common.completed": "Completed",
   "common.inProgress": "In Progress",
   "common.planned": "Planned",
-  "common.milestoneLabel": "Milestone 7 · AI Virtual Lab",
+  "common.milestoneLabel": "Milestone 8 · Localization & Mobile Polish",
   "common.activeSection": "Foundation & Public",
   "common.authSection": "Demo Authentication",
   "common.rolePortalSection": "Your Demo Portals",

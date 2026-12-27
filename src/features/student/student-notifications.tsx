@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function StudentNotificationsView() {
   return (
@@ -19,6 +20,7 @@ export function StudentNotificationsView() {
 }
 
 function StudentNotificationsContent() {
+  const { t, tf } = useLocale();
   const { data, markNotificationRead, markAllNotificationsRead } = usePortalData();
   const [filter, setFilter] = React.useState<"all" | "unread">("all");
 
@@ -41,9 +43,9 @@ function StudentNotificationsContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Shared Demo Alerts"
-        title="Notifications"
-        description={`${unreadCount} unread notification(s). Mark-as-read actions persist in localStorage.`}
+        eyebrow={t("student.ntfEyebrow")}
+        title={t("student.ntfTitle")}
+        description={tf("student.ntfDesc", { count: unreadCount })}
         actions={
           <Button
             variant="outline"
@@ -52,25 +54,25 @@ function StudentNotificationsContent() {
             onClick={() => markAllNotificationsRead("student")}
           >
             <CheckCheck className="h-4 w-4" />
-            Mark All Read
+            {t("student.ntfMarkAllRead")}
           </Button>
         }
       />
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button size="sm" variant={filter === "all" ? "default" : "outline"} onClick={() => setFilter("all")}>
-          All
+          {t("common.all")}
         </Button>
         <Button size="sm" variant={filter === "unread" ? "default" : "outline"} onClick={() => setFilter("unread")}>
-          Unread ({unreadCount})
+          {tf("student.ntfUnreadCount", { count: unreadCount })}
         </Button>
       </div>
 
       {items.length === 0 ? (
         <EmptyState
           icon={<Bell className="h-5 w-5" />}
-          title="All caught up"
-          description="No unread demo notifications remain."
+          title={t("student.ntfEmptyTitle")}
+          description={t("student.ntfEmptyDesc")}
         />
       ) : (
         <div className="space-y-3">
@@ -83,7 +85,7 @@ function StudentNotificationsContent() {
                   : "flex flex-col justify-between gap-3 rounded-xl border border-secondary/40 bg-secondary/5 p-4 sm:flex-row sm:items-center"
               }
             >
-              <div className="space-y-1">
+              <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={item.isRead ? "outline" : "gold"} className="capitalize">
                     {item.category}
@@ -95,7 +97,7 @@ function StudentNotificationsContent() {
               </div>
               {item.isRead ? (
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 shrink-0">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Read
+                  <CheckCircle2 className="h-3.5 w-3.5" /> {t("student.ntfRead")}
                 </span>
               ) : (
                 <Button
@@ -104,7 +106,7 @@ function StudentNotificationsContent() {
                   onClick={() => markNotificationRead(item.id)}
                   className="shrink-0"
                 >
-                  Mark as Read
+                  {t("student.ntfMarkRead")}
                 </Button>
               )}
             </div>

@@ -30,7 +30,7 @@ export function RouteGuard({
 }: RouteGuardProps) {
   const router = useRouter();
   const { session, isHydrated, signOut } = useDemoSession();
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
 
   React.useEffect(() => {
     if (isHydrated && !session) {
@@ -41,7 +41,7 @@ export function RouteGuard({
 
   if (!isHydrated) {
     return (
-      <div className="space-y-4 py-4" aria-busy="true" aria-label="Checking demo session">
+      <div className="space-y-4 py-4" aria-busy="true" aria-label={t("auth.checkingSession")}>
         <Skeleton className="h-10 w-64" />
         <Skeleton className="h-32 w-full rounded-xl" />
         <div className="grid gap-4 md:grid-cols-2">
@@ -74,14 +74,14 @@ export function RouteGuard({
                 className={buttonClasses({ variant: "default" })}
               >
                 <LogIn className="h-4 w-4" />
-                Go to Demo Login
+                {t("auth.goToDemoLogin")}
               </Link>
               <Link
                 href="/select-role"
                 className={buttonClasses({ variant: "outline" })}
               >
                 <UserCog className="h-4 w-4" />
-                Select Demo Role
+                {t("auth.selectDemoRole")}
               </Link>
             </div>
           </CardContent>
@@ -111,20 +111,20 @@ export function RouteGuard({
             <div className="grid gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm sm:grid-cols-2">
               <div>
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Requested Route Shell
+                  {t("auth.requestedRoute")}
                 </p>
                 <p className="mt-1 font-semibold text-foreground">{routeTitle}</p>
-                <p className="font-mono text-xs text-secondary">{route}</p>
+                <p className="font-mono text-xs text-secondary break-all">{route}</p>
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Your Active Fictional Role
+                  {t("auth.activeFictionalRole")}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   <Badge variant="gold" className="capitalize">
-                    {session.role}
+                    {t(`role.${session.role}`)}
                   </Badge>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground break-all">
                     {session.email}
                   </span>
                 </div>
@@ -133,18 +133,18 @@ export function RouteGuard({
 
             <div className="space-y-1.5">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Allowed Demo Roles for {route}
+                {tf("auth.allowedRolesFor", { route })}
               </p>
               <div className="flex flex-wrap gap-2">
                 {allowedRoles.map((role) => (
                   <Badge key={role} variant="navy" className="capitalize">
-                    {role}
+                    {t(`role.${role}`)}
                   </Badge>
                 ))}
               </div>
             </div>
 
-            <Alert variant="warning" title="Client-Side Demo Guard">
+            <Alert variant="warning" title={t("auth.clientSideGuardTitle")}>
               {t("auth.demoGuardNotice")}
             </Alert>
 

@@ -8,9 +8,11 @@ import { Button, buttonClasses } from "@/components/ui/button";
 import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { ResponsiveTableRegion } from "@/components/shared/responsive-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LAB_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -23,6 +25,7 @@ export function VirtualLabReportsView() {
 }
 
 function VirtualLabReportsContent() {
+  const { t, tf } = useLocale();
   const { state, getExperimentById, markReportGenerated } = useVirtualLab();
   const [statusMsg, setStatusMsg] = React.useState<string | null>(null);
   const exp = getExperimentById("exp-ohms-law");
@@ -71,12 +74,12 @@ function VirtualLabReportsContent() {
     link.remove();
     URL.revokeObjectURL(url);
     markReportGenerated();
-    setStatusMsg("Demo report downloaded (.txt) and Progress updated!");
+    setStatusMsg(t("lab.repDownloadedMsg"));
   };
 
   const handlePrint = () => {
     markReportGenerated();
-    setStatusMsg("Report print dialog triggered and Progress updated!");
+    setStatusMsg(t("lab.repPrintedMsg"));
     if (typeof window !== "undefined") {
       window.print();
     }
@@ -86,17 +89,17 @@ function VirtualLabReportsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Auto-Generated Demo Report"
-        title="Lab Report Demo"
-        description="Compiles Aim, Theory, Procedure, live recorded observations, calculated summary, and conclusion from your actual simulator runs."
+        eyebrow={t("lab.repEyebrow")}
+        title={t("lab.repTitle")}
+        description={t("lab.repDesc")}
         actions={
           observations.length > 0 ? (
             <>
               <Button variant="default" size="sm" onClick={handleDownloadReport}>
-                <Download className="h-4 w-4" /> Download .TXT Report
+                <Download className="h-4 w-4" /> {t("lab.repDownloadTxt")}
               </Button>
               <Button variant="outline" size="sm" onClick={handlePrint}>
-                <Printer className="h-4 w-4" /> Print Report
+                <Printer className="h-4 w-4" /> {t("lab.repPrint")}
               </Button>
             </>
           ) : undefined
@@ -104,10 +107,10 @@ function VirtualLabReportsContent() {
       />
 
       {statusMsg ? (
-        <Alert variant="success" title="Report Action Recorded">
+        <Alert variant="success" title={t("lab.repStatusTitle")}>
           <p className="flex items-center gap-1.5 text-xs">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
-            {statusMsg}
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+            <span>{statusMsg}</span>
           </p>
         </Alert>
       ) : null}
@@ -115,28 +118,28 @@ function VirtualLabReportsContent() {
       {observations.length === 0 ? (
         <EmptyState
           icon={<FileText className="h-6 w-6 text-secondary" />}
-          title="Record observations first to generate a report"
-          description="Your Ohm's Law demo report compiles directly from recorded simulator observations. Run the simulator and save at least one row first."
+          title={t("lab.repEmptyTitle")}
+          description={t("lab.repEmptyDesc")}
           action={
             <Link href="/virtual-lab/simulator/ohms-law" className={buttonClasses({ variant: "secondary", size: "sm" })}>
-              <Play className="h-4 w-4" /> Launch Ohm&apos;s Law Sim
+              <Play className="h-4 w-4" /> {t("lab.launchSimBtn")}
             </Link>
           }
         />
       ) : (
-        <SectionCard title={exp?.title ?? "Ohm's Law Report"} description="Educational prototype report — not official graded lab documentation.">
+        <SectionCard title={exp?.title ?? "Ohm's Law Report"} description={t("lab.repCardDesc")}>
           <div className="space-y-5 text-sm">
             <div>
-              <h3 className="font-semibold text-foreground">1. Aim</h3>
+              <h3 className="font-semibold text-foreground">{t("lab.repSec1")}</h3>
               <p className="text-muted-foreground mt-1">{exp?.aim}</p>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground">2. Theory Summary</h3>
+              <h3 className="font-semibold text-foreground">{t("lab.repSec2")}</h3>
               <p className="text-muted-foreground mt-1">{exp?.theorySummary}</p>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground">3. Observations & Calculated Results ({observations.length} row(s))</h3>
-              <div className="mt-2 overflow-x-auto">
+              <h3 className="font-semibold text-foreground">{tf("lab.repSec3", { count: observations.length })}</h3>
+              <ResponsiveTableRegion label={tf("common.tableScrollRegionAria", { label: t("lab.repTitle") })} className="mt-2">
                 <table className="w-full min-w-[480px] border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-border text-muted-foreground uppercase">
@@ -144,7 +147,7 @@ function VirtualLabReportsContent() {
                       <th className="py-2 px-3">R (Ω)</th>
                       <th className="py-2 px-3">I (A)</th>
                       <th className="py-2 px-3">P (W)</th>
-                      <th className="py-2 pl-3">Note</th>
+                      <th className="py-2 pl-3">{t("common.notes")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border font-mono">
@@ -159,19 +162,20 @@ function VirtualLabReportsContent() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ResponsiveTableRegion>
             </div>
             <div className="rounded-lg border border-secondary/30 bg-secondary/10 p-3.5 text-xs space-y-1">
-              <p className="font-semibold text-foreground">4. Graph & Calculation Summary</p>
+              <p className="font-semibold text-foreground">{t("lab.repSec4")}</p>
               <p className="text-foreground">
-                Average Current: <span className="font-mono font-bold">{avgCurrent.toFixed(4)} A</span> · Peak Power: <span className="font-mono font-bold">{maxPower.toFixed(4)} W</span>
+                {tf("lab.repSummaryStats", {
+                  avg: avgCurrent.toFixed(4),
+                  max: maxPower.toFixed(4),
+                })}
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-foreground">5. Conclusion</h3>
-              <p className="text-muted-foreground mt-1">
-                Calculated readings confirm that current obeys <code>I = V / R</code> and power obeys <code>P = V × I</code> within the safe browser model. Always follow certified safety supervision in real physical labs.
-              </p>
+              <h3 className="font-semibold text-foreground">{t("lab.repSec5")}</h3>
+              <p className="text-muted-foreground mt-1">{t("lab.repConclusion")}</p>
             </div>
           </div>
         </SectionCard>

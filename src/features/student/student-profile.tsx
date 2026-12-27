@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function StudentProfileView() {
   return (
@@ -24,6 +25,7 @@ export function StudentProfileView() {
 }
 
 function StudentProfileContent() {
+  const { t } = useLocale();
   const { data, updateProfilePreferences, resetPortalData } = usePortalData();
   const profile = data.studentProfile;
 
@@ -56,83 +58,83 @@ function StudentProfileContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Student Portal · Fictional Identity"
-        title="Student Profile & Demo Preferences"
-        description="Read-only fictional enrollment details and editable non-sensitive study preferences persisted in browser localStorage."
+        eyebrow={t("student.profileEyebrow")}
+        title={t("student.profileTitle")}
+        description={t("student.profileDesc")}
         actions={
           <Button variant="outline" size="sm" onClick={resetPortalData}>
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset Demo Data
+            {t("student.resetDemoData")}
           </Button>
         }
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
         <SectionCard
-          title="Fictional Enrollment Record"
-          description="Official institutional identity details are never stored in Phase 1."
+          title={t("student.enrollmentTitle")}
+          description={t("student.enrollmentDesc")}
           className="lg:col-span-5"
-          action={<Badge variant="gold">Demo Only</Badge>}
+          action={<Badge variant="gold">{t("common.demoOnly")}</Badge>}
         >
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white">
               <User className="h-6 w-6" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold text-foreground">{profile.displayName}</p>
-              <p className="font-mono text-xs text-secondary">{profile.email}</p>
+              <p className="font-mono text-xs text-secondary break-all">{profile.email}</p>
             </div>
           </div>
 
           <dl className="divide-y divide-border rounded-lg border border-border bg-background/60 text-sm">
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Register Code</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("student.registerCode")}</dt>
               <dd className="font-mono text-xs font-semibold text-foreground">{profile.registerCode}</dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Department</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("common.department")}</dt>
               <dd className="text-right font-medium text-foreground">{profile.departmentName}</dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Semester / Section</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("student.semSection")}</dt>
               <dd className="text-right text-foreground">
                 {profile.semesterLabel} · {profile.sectionLabel}
               </dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Faculty Advisor</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("student.facultyAdvisor")}</dt>
               <dd className="text-right text-xs text-foreground">{profile.advisorLabel}</dd>
             </div>
           </dl>
         </SectionCard>
 
         <SectionCard
-          title="Editable Non-Sensitive Study Preferences"
-          description="Changes persist locally for this demo session and clear cleanly with Reset Demo Data."
+          title={t("student.prefsTitle")}
+          description={t("student.prefsDesc")}
           className="lg:col-span-7"
         >
           <form onSubmit={handleSave} className="space-y-4">
             {savedFeedback ? (
-              <Alert variant="success" title="Preferences Saved">
+              <Alert variant="success" title={t("student.prefsSavedTitle")}>
                 <p className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
-                  Non-sensitive demo preferences updated in localStorage.
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                  {t("student.prefsSavedBody")}
                 </p>
               </Alert>
             ) : null}
 
             <div className="space-y-1.5">
-              <Label htmlFor="pref-goal">Personal Study Goal Note (Demo)</Label>
+              <Label htmlFor="pref-goal">{t("student.goalLabel")}</Label>
               <Input
                 id="pref-goal"
                 value={studyGoalNote}
                 onChange={(event) => setStudyGoalNote(event.target.value)}
-                placeholder="Write a non-sensitive study goal note..."
+                placeholder={t("student.goalPlaceholder")}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="pref-slot">Preferred Study Window</Label>
+              <Label htmlFor="pref-slot">{t("student.slotLabel")}</Label>
               <Select
                 id="pref-slot"
                 value={preferredStudySlot}
@@ -142,29 +144,29 @@ function StudentProfileContent() {
                   )
                 }
               >
-                <option value="morning">Morning (Sample)</option>
-                <option value="afternoon">Afternoon (Sample)</option>
-                <option value="evening">Evening (Sample)</option>
+                <option value="morning">{t("student.slotMorning")}</option>
+                <option value="afternoon">{t("student.slotAfternoon")}</option>
+                <option value="evening">{t("student.slotEvening")}</option>
               </Select>
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-border bg-background/60 p-3.5">
-              <div>
-                <p className="text-sm font-medium text-foreground">Study Reminder Toggle (Demo)</p>
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background/60 p-3.5">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-foreground">{t("student.reminderTitle")}</p>
                 <p className="text-xs text-muted-foreground">
-                  Currently {reminderEnabled ? "enabled" : "disabled"} (no real emails/push sent).
+                  {reminderEnabled ? t("student.reminderEnabled") : t("student.reminderDisabled")}
                 </p>
               </div>
               <Switch
                 checked={reminderEnabled}
                 onCheckedChange={setReminderEnabled}
-                label="Toggle study reminders"
+                label={t("student.reminderAria")}
               />
             </div>
 
             <Button type="submit" variant="default">
               <Save className="h-4 w-4" />
-              Save Demo Preferences
+              {t("student.savePrefsBtn")}
             </Button>
           </form>
         </SectionCard>

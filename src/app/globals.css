@@ -72,10 +72,19 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 html[lang="ml"] body {
   font-family: var(--font-noto-sans-malayalam), var(--font-inter), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+html[lang="ml"] h1,
+html[lang="ml"] h2,
+html[lang="ml"] h3,
+html[lang="ml"] h4 {
+  line-height: 1.35;
 }
 
 body {
@@ -84,4 +93,5 @@ body {
   font-family: var(--font-inter), var(--font-noto-sans-malayalam), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }

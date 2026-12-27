@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function ParentMessagesView() {
   return (
@@ -24,6 +25,7 @@ export function ParentMessagesView() {
 }
 
 function ParentMessagesContent() {
+  const { t, tf } = useLocale();
   const { data, sendParentMessage } = usePortalData();
   const [recipientLabel, setRecipientLabel] = React.useState(
     data.studentProfile.advisorLabel
@@ -39,11 +41,11 @@ function ParentMessagesContent() {
     setSentSuccess(false);
 
     if (subject.trim().length < 4) {
-      setError("Please enter a subject (at least 4 characters).");
+      setError(t("parent.msgErrSubject"));
       return;
     }
     if (body.trim().length < 12) {
-      setError("Please enter a demo message (at least 12 characters).");
+      setError(t("parent.msgErrBody"));
       return;
     }
 
@@ -58,37 +60,37 @@ function ParentMessagesContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Demo Communication Log Only"
-        title="Faculty Communication Demo"
-        description="Compose a fictional message to an assigned faculty persona. No emails or real messages are transmitted."
+        eyebrow={t("parent.msgEyebrow")}
+        title={t("parent.msgTitle")}
+        description={t("parent.msgDesc")}
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title="Compose Demo Message" className="lg:col-span-5">
+        <SectionCard title={t("parent.msgComposeTitle")} className="lg:col-span-5">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             {error ? (
-              <Alert variant="destructive" title="Validation Error">
+              <Alert variant="destructive" title={t("common.validationError")}>
                 {error}
               </Alert>
             ) : null}
             {sentSuccess ? (
-              <Alert variant="success" title="Demo Message Logged">
+              <Alert variant="success" title={t("parent.msgSuccessTitle")}>
                 <p className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
-                  Saved locally in DEMO MODE — no real message was sent.
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                  {t("parent.msgSuccessBody")}
                 </p>
               </Alert>
             ) : null}
 
             <div className="space-y-1.5">
-              <Label htmlFor="pm-recipient">Fictional Faculty Recipient</Label>
+              <Label htmlFor="pm-recipient">{t("parent.msgRecipient")}</Label>
               <Select
                 id="pm-recipient"
                 value={recipientLabel}
                 onChange={(event) => setRecipientLabel(event.target.value)}
               >
                 <option value={data.studentProfile.advisorLabel}>
-                  {data.studentProfile.advisorLabel} (Advisor)
+                  {data.studentProfile.advisorLabel} {t("parent.msgAdvisorSuffix")}
                 </option>
                 {data.subjects.map((sub) => (
                   <option key={sub.id} value={`${sub.facultyLabel} (${sub.code})`}>
@@ -99,20 +101,20 @@ function ParentMessagesContent() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="pm-subject">Subject</Label>
+              <Label htmlFor="pm-subject">{t("common.subject")}</Label>
               <Input
                 id="pm-subject"
-                placeholder="e.g., Question about S4 sample schedule"
+                placeholder={t("parent.msgSubjectPlaceholder")}
                 value={subject}
                 onChange={(event) => setSubject(event.target.value)}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="pm-body">Message (Fictional Only)</Label>
+              <Label htmlFor="pm-body">{t("parent.msgBodyLabel")}</Label>
               <Textarea
                 id="pm-body"
-                placeholder="Write a sample message (do not include real personal info)..."
+                placeholder={t("parent.msgBodyPlaceholder")}
                 value={body}
                 onChange={(event) => setBody(event.target.value)}
               />
@@ -120,13 +122,13 @@ function ParentMessagesContent() {
 
             <Button type="submit" variant="secondary">
               <Send className="h-4 w-4" />
-              Log Demo Message
+              {t("parent.msgSubmitBtn")}
             </Button>
           </form>
         </SectionCard>
 
         <SectionCard
-          title={`Sent Demo Log (${data.parentMessages.length})`}
+          title={tf("parent.msgLogTitle", { count: data.parentMessages.length })}
           className="lg:col-span-7"
         >
           <div className="space-y-3">
@@ -136,14 +138,14 @@ function ParentMessagesContent() {
                 className="rounded-xl border border-border bg-background/60 p-4 space-y-1.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                    <MessageSquare className="h-4 w-4 text-secondary" />
-                    {msg.subject}
+                  <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <MessageSquare className="h-4 w-4 shrink-0 text-secondary" />
+                    <span className="break-words">{msg.subject}</span>
                   </span>
-                  <Badge variant="gold">Demo Logged</Badge>
+                  <Badge variant="gold">{t("parent.msgLoggedBadge")}</Badge>
                 </div>
                 <p className="text-xs font-medium text-secondary">
-                  To: {msg.recipientLabel} · {msg.sentAt}
+                  {tf("parent.msgToPrefix", { recipient: msg.recipientLabel, time: msg.sentAt })}
                 </p>
                 <p className="text-sm text-muted-foreground">{msg.body}</p>
               </div>

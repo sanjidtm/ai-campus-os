@@ -15,7 +15,7 @@ import { useLocale } from "@/i18n/use-locale";
 type DeptFilter = "all" | "pilot" | "planned";
 
 export function DepartmentsView() {
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
   const [filter, setFilter] = React.useState<DeptFilter>("all");
 
   const filtered = PUBLIC_DEPARTMENTS.filter((dept) =>
@@ -25,16 +25,16 @@ export function DepartmentsView() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
       <PageHeader
-        eyebrow={`Pilot Context · ${INSTITUTION_CONFIG.pilotDepartment.code}`}
+        eyebrow={`${t("common.pilotContext")} · ${INSTITUTION_CONFIG.pilotDepartment.code}`}
         title={t("departments.title")}
         description={t("departments.subtitle")}
         actions={
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter departments">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("departments.filterAria")}>
             {(
               [
-                { id: "all", label: "All" },
-                { id: "pilot", label: "Active Pilot" },
-                { id: "planned", label: "Future Expansion" },
+                { id: "all", label: t("departments.filterAll") },
+                { id: "pilot", label: t("departments.filterPilot") },
+                { id: "planned", label: t("departments.filterPlanned") },
               ] as const
             ).map((option) => (
               <Button
@@ -50,11 +50,8 @@ export function DepartmentsView() {
         }
       />
 
-      <Alert variant="info" title="Configurable Placeholder Codes">
-        Department codes (including <code>{INSTITUTION_CONFIG.pilotDepartment.code}</code>)
-        and focus areas are editable prototype placeholders loaded from{" "}
-        <code>src/config/institution.ts</code> and <code>src/data/public-demo-data.ts</code>{" "}
-        — not official university department codes or intake claims.
+      <Alert variant="info" title={t("departments.noticeTitle")}>
+        {tf("departments.noticeBody", { code: INSTITUTION_CONFIG.pilotDepartment.code })}
       </Alert>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -71,27 +68,23 @@ export function DepartmentsView() {
             >
               <CardHeader>
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
                     <div
                       className={
                         isPilot
-                          ? "flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-white"
-                          : "flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-muted-foreground"
+                          ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-white"
+                          : "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"
                       }
                     >
-                      {isPilot ? (
-                        <Cpu className="h-5 w-5" />
-                      ) : (
-                        <Building2 className="h-5 w-5" />
-                      )}
+                      {isPilot ? <Cpu className="h-5 w-5" /> : <Building2 className="h-5 w-5" />}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <CardTitle>{dept.name}</CardTitle>
                       <p className="font-mono text-xs text-secondary">{dept.code}</p>
                     </div>
                   </div>
                   <Badge variant={isPilot ? "gold" : "default"}>
-                    {isPilot ? "Active Pilot" : "Future Phase"}
+                    {isPilot ? t("status.pilot") : t("status.planned")}
                   </Badge>
                 </div>
                 <CardDescription className="mt-3 text-sm leading-relaxed">
@@ -101,7 +94,7 @@ export function DepartmentsView() {
 
               <CardContent>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Sample Focus Areas (Placeholder)
+                  {t("departments.sampleFocusAreas")}
                 </p>
                 <ul className="space-y-1.5">
                   {dept.focusAreas.map((area) => (
@@ -129,18 +122,18 @@ export function DepartmentsView() {
                       href="/academics"
                       className={buttonClasses({ variant: "secondary", size: "sm" })}
                     >
-                      Academics Outline <ArrowRight className="h-3.5 w-3.5" />
+                      {t("departments.academicsOutline")} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <Link
                       href="/faculty-directory"
                       className={buttonClasses({ variant: "outline", size: "sm" })}
                     >
-                      Demo Faculty
+                      {t("departments.demoFaculty")}
                     </Link>
                   </div>
                 ) : (
                   <span className="text-xs text-muted-foreground">
-                    Template ready for multi-department rollout after pilot approval.
+                    {t("departments.futureNote")}
                   </span>
                 )}
               </CardFooter>

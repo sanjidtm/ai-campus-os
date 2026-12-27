@@ -24,6 +24,7 @@ import { SectionCard } from "@/components/shared/section-card";
 import { StatCard } from "@/components/shared/stat-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useLibraryData } from "@/features/library/library-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LIBRARY_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -36,6 +37,7 @@ export function LibraryHomeView() {
 }
 
 function LibraryHomeContent() {
+  const { t, tf } = useLocale();
   const router = useRouter();
   const { resources, state, resetLibraryData } = useLibraryData();
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -51,82 +53,82 @@ function LibraryHomeContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Milestone 6 · AI Digital Library (Demo)"
-        title="AI Digital Library"
-        description="Browse original sample study guides, inspect the prototype PDF viewer, and try canned keyword-matched AI Q&A with clickable sample citations."
+        eyebrow={t("library.eyebrow")}
+        title={t("library.title")}
+        description={t("library.desc")}
         actions={
           <>
             <Link href="/library/ai-chat" className={buttonClasses({ variant: "secondary", size: "sm" })}>
-              <Bot className="h-4 w-4" /> Sample AI Chat
+              <Bot className="h-4 w-4" /> {t("library.sampleChatBtn")}
             </Link>
             <Button variant="outline" size="sm" onClick={resetLibraryData}>
-              <RotateCcw className="h-3.5 w-3.5" /> Reset Library Demo
+              <RotateCcw className="h-3.5 w-3.5" /> {t("library.resetBtn")}
             </Button>
           </>
         }
       />
 
-      <Alert variant="warning" title="Original Prototype Content Only">
-        This library contains <strong>original fictional sample pages only</strong> — no copyrighted textbooks, external PDFs, live AI, vector search, or RAG backend.
+      <Alert variant="warning" title={t("library.alertTitle")}>
+        {t("library.alertBody")}
       </Alert>
 
       <form
         onSubmit={handleSearch}
-        className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary p-5 text-white shadow-md sm:flex-row sm:items-center sm:p-6"
+        className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary p-4 text-white shadow-md sm:flex-row sm:items-center sm:p-6"
       >
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <Input
             type="search"
-            aria-label="Search demo library catalogue"
-            placeholder="Search sample resources (e.g. Thevenin, DC Machines, Wheatstone)..."
+            aria-label={t("library.searchAria")}
+            placeholder={t("library.searchPlaceholder")}
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             className="h-11 border-white/20 bg-white text-slate-900 pl-10 placeholder:text-slate-500"
           />
         </div>
-        <Button type="submit" variant="accent" size="lg" className="font-semibold text-[#102A43]">
-          Search Catalogue
+        <Button type="submit" variant="accent" size="lg" className="font-semibold text-[#102A43] shrink-0">
+          {t("library.searchBtn")}
         </Button>
       </form>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Catalogue Items"
+          label={t("library.kpiCatalogue")}
           value={String(resources.length)}
-          caption="Includes live Admin metadata rows"
+          caption={t("library.kpiCatalogueCaption")}
           icon={<Library className="h-5 w-5" />}
           tone="navy"
         />
         <StatCard
-          label="Bookmarked"
+          label={t("library.kpiBookmarked")}
           value={String(state.bookmarkedResourceIds.length)}
-          caption={`${state.bookmarkedPages.length} saved viewer page(s)`}
+          caption={tf("library.kpiBookmarkedCaption", { count: state.bookmarkedPages.length })}
           icon={<Bookmark className="h-5 w-5" />}
           tone="teal"
         />
         <StatCard
-          label="Reading List"
+          label={t("library.kpiReadingList")}
           value={String(state.readingListIds.length)}
-          caption="Stored locally in demo state"
+          caption={t("library.kpiReadingListCaption")}
           icon={<BookOpen className="h-5 w-5" />}
           tone="gold"
         />
         <StatCard
-          label="Viewer Notes"
+          label={t("library.kpiNotes")}
           value={String(state.pageNotes.length)}
-          caption={`${state.readingHistory.length} recently opened`}
+          caption={tf("library.kpiNotesCaption", { count: state.readingHistory.length })}
           icon={<FileText className="h-5 w-5" />}
           tone="navy"
         />
       </section>
 
       <SectionCard
-        title="Featured Original Sample Resources"
-        description="Synced with Central Admin Library Metadata (/admin/library)."
+        title={t("library.featuredTitle")}
+        description={t("library.featuredDesc")}
         action={
           <Link href="/library/catalogue" className={buttonClasses({ variant: "link", size: "sm" })}>
-            Browse all <ArrowRight className="h-3.5 w-3.5" />
+            {t("library.browseAll")} <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         }
       >
@@ -139,7 +141,7 @@ function LibraryHomeContent() {
                     {resource.subjectCode}
                   </span>
                   <Badge variant={resource.sourceOrigin === "admin_metadata" ? "gold" : "teal"} className="text-[10px]">
-                    {resource.sourceOrigin === "admin_metadata" ? "Admin Synced" : resource.language}
+                    {resource.sourceOrigin === "admin_metadata" ? t("library.adminSynced") : resource.language}
                   </Badge>
                 </div>
                 <CardTitle className="mt-1 text-base leading-snug">{resource.title}</CardTitle>
@@ -149,10 +151,10 @@ function LibraryHomeContent() {
                 <p className="text-xs text-muted-foreground leading-relaxed">{resource.summary}</p>
                 <div className="flex flex-wrap gap-2">
                   <Link href={`/library/book/${resource.id}`} className={buttonClasses({ variant: "default", size: "sm" })}>
-                    View Details
+                    {t("library.viewDetails")}
                   </Link>
                   <Link href={`/library/pdf-viewer?id=${resource.id}&page=1`} className={buttonClasses({ variant: "outline", size: "sm" })}>
-                    Open Sample Viewer
+                    {t("library.openViewer")}
                   </Link>
                 </div>
               </CardContent>

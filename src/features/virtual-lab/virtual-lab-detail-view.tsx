@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LAB_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -24,6 +25,7 @@ export function VirtualLabDetailView({ experimentId }: { experimentId: string })
 }
 
 function VirtualLabDetailContent({ experimentId }: { experimentId: string }) {
+  const { t } = useLocale();
   const { getExperimentById, markExperimentVisited } = useVirtualLab();
   const exp = getExperimentById(experimentId);
 
@@ -39,51 +41,57 @@ function VirtualLabDetailContent({ experimentId }: { experimentId: string }) {
         <DemoModeBanner />
         <EmptyState
           icon={<FlaskConical className="h-6 w-6 text-secondary" />}
-          title="Experiment template not found"
-          description="This experiment ID does not exist in the current demo catalogue."
-          action={<Link href="/virtual-lab/experiments" className={buttonClasses({ variant: "default", size: "sm" })}>Back to Catalogue</Link>}
+          title={t("lab.detNotFoundTitle")}
+          description={t("lab.detNotFoundDesc")}
+          action={<Link href="/virtual-lab/experiments" className={buttonClasses({ variant: "default", size: "sm" })}>{t("library.backToCatalogue")}</Link>}
         />
       </div>
     );
   }
 
   const isLive = exp.availability === "simulator_ready" && exp.simulatorRoute;
+  const diffLabel =
+    exp.difficulty === "beginner"
+      ? t("status.beginner")
+      : exp.difficulty === "intermediate"
+        ? t("status.intermediate")
+        : t("status.advanced");
 
   return (
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <Link href="/virtual-lab/experiments" className={buttonClasses({ variant: "ghost", size: "sm", className: "w-fit" })}>
-        <ArrowLeft className="h-4 w-4" /> Back to Catalogue
+        <ArrowLeft className="h-4 w-4" /> {t("library.backToCatalogue")}
       </Link>
 
       <PageHeader
-        eyebrow={`${exp.subjectCode} · ${exp.category} · ${exp.difficulty}`}
+        eyebrow={`${exp.subjectCode} · ${exp.category} · ${diffLabel}`}
         title={exp.title}
         description={exp.aim}
         actions={
           isLive ? (
             <Link href={exp.simulatorRoute!} className={buttonClasses({ variant: "secondary" })}>
-              <Play className="h-4 w-4" /> Launch Ohm&apos;s Law Simulator
+              <Play className="h-4 w-4" /> {t("lab.openSimBtn")}
             </Link>
           ) : (
-            <Button disabled variant="outline" title="Interactive simulator is deferred beyond Phase 1">
-              <Lock className="h-4 w-4" /> Simulator Unavailable (Preview Only)
+            <Button disabled variant="outline" title={t("lab.catUnavailableTitle")}>
+              <Lock className="h-4 w-4" /> {t("lab.detSimUnavailable")}
             </Button>
           )
         }
       />
 
       {!isLive ? (
-        <Alert variant="warning" title="Preview & Instructions Only">
-          Only Ohm&apos;s Law Verification includes a working browser simulator in Phase 1. No calculations are simulated or faked for this experiment template.
+        <Alert variant="warning" title={t("lab.detPreviewAlertTitle")}>
+          {t("lab.detPreviewAlertBody")}
         </Alert>
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <SectionCard title="Theory Summary" action={exp.formulaLabel ? <Badge variant="teal" className="font-mono text-[10px]">{exp.formulaLabel}</Badge> : undefined}>
+        <SectionCard title={t("lab.detTheoryTitle")} action={exp.formulaLabel ? <Badge variant="teal" className="font-mono text-[10px]">{exp.formulaLabel}</Badge> : undefined}>
           <p className="text-sm text-muted-foreground leading-relaxed">{exp.theorySummary}</p>
         </SectionCard>
-        <SectionCard title="Apparatus List (Configurable Template)">
+        <SectionCard title={t("lab.detApparatusTitle")}>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-foreground">
             {exp.apparatus.map((item) => <li key={item}>{item}</li>)}
           </ul>
@@ -91,12 +99,12 @@ function VirtualLabDetailContent({ experimentId }: { experimentId: string }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <SectionCard title="Procedure">
+        <SectionCard title={t("lab.detProcedureTitle")}>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-foreground">
             {exp.procedure.map((step) => <li key={step}>{step}</li>)}
           </ol>
         </SectionCard>
-        <SectionCard title="Safety Notes & Expected Outcome">
+        <SectionCard title={t("lab.detSafetyTitle")}>
           <div className="space-y-3">
             <ul className="space-y-1.5 text-xs text-muted-foreground">
               {exp.safetyNotes.map((note) => (
@@ -107,13 +115,13 @@ function VirtualLabDetailContent({ experimentId }: { experimentId: string }) {
               ))}
             </ul>
             <div className="rounded-lg border border-secondary/25 bg-secondary/10 p-3 text-sm text-foreground">
-              <strong>Expected Outcome:</strong> {exp.expectedOutcome}
+              <strong>{t("lab.detExpectedOutcome")}</strong> {exp.expectedOutcome}
             </div>
           </div>
         </SectionCard>
       </div>
 
-      <SectionCard title="Sample Viva Questions">
+      <SectionCard title={t("lab.detVivaTitle")}>
         <ul className="list-disc pl-5 space-y-1.5 text-sm text-foreground">
           {exp.vivaQuestions.map((q) => <li key={q}>{q}</li>)}
         </ul>

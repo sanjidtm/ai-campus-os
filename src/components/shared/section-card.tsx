@@ -27,12 +27,12 @@ export function SectionCard({
 }: SectionCardProps) {
   return (
     <Card className={className}>
-      <CardHeader className="flex flex-row items-start justify-between gap-4">
-        <div className="space-y-1">
-          <CardTitle>{title}</CardTitle>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 space-y-1">
+          <CardTitle className="break-words">{title}</CardTitle>
           {description ? <CardDescription>{description}</CardDescription> : null}
         </div>
-        {action ? <div className="shrink-0">{action}</div> : null}
+        {action ? <div className="w-full sm:w-auto sm:shrink-0">{action}</div> : null}
       </CardHeader>
       <CardContent className={cn(contentClassName)}>{children}</CardContent>
     </Card>

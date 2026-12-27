@@ -39,7 +39,7 @@ export function MiniBarChart({
           <div key={item.id} className="space-y-1">
             <div className="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
               <div className="min-w-0">
-                <span className="font-medium text-foreground truncate block">
+                <span className="font-medium text-foreground break-words block leading-snug">
                   {item.label}
                 </span>
                 {item.sublabel ? (

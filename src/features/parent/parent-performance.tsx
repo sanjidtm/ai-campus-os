@@ -6,10 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { MiniBarChart } from "@/components/shared/mini-bar-chart";
 import { PageHeader } from "@/components/shared/page-header";
+import { ResponsiveTableRegion } from "@/components/shared/responsive-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { StatCard } from "@/components/shared/stat-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function ParentPerformanceView() {
   return (
@@ -20,6 +22,7 @@ export function ParentPerformanceView() {
 }
 
 function ParentPerformanceContent() {
+  const { t, tf } = useLocale();
   const { data, averageResultPercentage, getSubjectLabel } = usePortalData();
   const submittedAssignments = data.assignments.filter((a) => a.status !== "pending").length;
 
@@ -28,36 +31,35 @@ function ParentPerformanceContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow={`Linked Student · ${data.studentProfile.registerCode}`}
-        title="Performance & Results"
-        description="Derived from the exact same fictional results and assignments shown in the Student Portal."
+        eyebrow={tf("parent.attEyebrow", { code: data.studentProfile.registerCode })}
+        title={t("parent.perfTitle")}
+        description={t("parent.perfDesc")}
       />
 
-      <Alert variant="warning" title="Demo Grading Placeholder">
-        All marks and demo bands are fictional placeholders — official grading policies
-        will be configured in Phase 2.
+      <Alert variant="warning" title={t("parent.perfAlertTitle")}>
+        {t("parent.perfAlertBody")}
       </Alert>
 
       <section className="grid gap-4 sm:grid-cols-2">
         <StatCard
-          label="Average Demo Score"
+          label={t("parent.kpiAvg")}
           value={`${averageResultPercentage}%`}
-          caption={`Across ${data.results.length} assessments`}
+          caption={tf("parent.kpiAvgCaption", { count: data.results.length })}
           icon={<Award className="h-5 w-5" />}
           tone="teal"
         />
         <StatCard
-          label="Assignments Completed"
+          label={t("parent.perfCompleted")}
           value={`${submittedAssignments} / ${data.assignments.length}`}
-          caption="Updates live when student submits demo tasks"
+          caption={t("parent.perfCompletedCaption")}
           icon={<Award className="h-5 w-5" />}
           tone="navy"
         />
       </section>
 
-      <SectionCard title="Assessment Scores">
+      <SectionCard title={t("parent.perfChartTitle")}>
         <MiniBarChart
-          ariaLabel="Linked student score chart"
+          ariaLabel={t("parent.perfChartAria")}
           data={data.results.map((item) => ({
             id: item.id,
             label: getSubjectLabel(item.subjectId),
@@ -70,15 +72,15 @@ function ParentPerformanceContent() {
         />
       </SectionCard>
 
-      <SectionCard title="Published Demo Results">
-        <div className="overflow-x-auto">
+      <SectionCard title={t("parent.perfPublishedTitle")}>
+        <ResponsiveTableRegion label={tf("common.tableScrollRegionAria", { label: t("parent.perfPublishedTitle") })}>
           <table className="w-full min-w-[540px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-2.5 pr-4 font-semibold">Subject</th>
-                <th className="py-2.5 px-4 font-semibold">Assessment</th>
-                <th className="py-2.5 px-4 font-semibold">Score</th>
-                <th className="py-2.5 pl-4 font-semibold">Demo Band</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("common.subject")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("student.colAssessment")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("student.colScore")}</th>
+                <th className="py-2.5 pl-4 font-semibold">{t("student.colDemoBand")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -98,7 +100,7 @@ function ParentPerformanceContent() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ResponsiveTableRegion>
       </SectionCard>
     </div>
   );

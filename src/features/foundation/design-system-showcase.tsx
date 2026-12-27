@@ -48,7 +48,7 @@ const COLOR_SWATCHES = [
 
 export function DesignSystemShowcase() {
   const { theme, toggleTheme } = useTheme();
-  const { locale, toggleLocale } = useLocale();
+  const { locale, toggleLocale, t, tf } = useLocale();
   const [sampleName, setSampleName] = React.useState("");
   const [showError, setShowError] = React.useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = React.useState(true);
@@ -59,25 +59,24 @@ export function DesignSystemShowcase() {
       <DemoModeBanner compact />
 
       <PageHeader
-        eyebrow="Milestone 1 · Component Library"
-        title="Design System & Reusable Components"
-        description="Accessible UI primitives, campus brand tokens, bilingual typography (Inter + Noto Sans Malayalam), and light/dark theme controls."
+        eyebrow={t("ds.eyebrow")}
+        title={t("ds.title")}
+        description={t("ds.desc")}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={toggleLocale}>
-              Locale: {locale.toUpperCase()}
+              {tf("ds.localeLabel", { locale: locale.toUpperCase() })}
             </Button>
             <Button variant="outline" size="sm" onClick={toggleTheme}>
-              Theme: {theme === "dark" ? "Dark" : "Light"}
+              {tf("ds.themeLabel", {
+                theme: theme === "dark" ? t("ds.themeDark") : t("ds.themeLight"),
+              })}
             </Button>
           </>
         }
       />
 
-      <SectionCard
-        title="Brand Color Tokens"
-        description="WCAG-conscious palette defined in src/app/globals.css as CSS custom properties and Tailwind v4 theme variables."
-      >
+      <SectionCard title={t("ds.colorsTitle")} description={t("ds.colorsDesc")}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {COLOR_SWATCHES.map((swatch) => (
             <div
@@ -97,10 +96,7 @@ export function DesignSystemShowcase() {
       </SectionCard>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <SectionCard
-          title="Typography (Inter & Noto Sans Malayalam)"
-          description="Both fonts are self-hosted via next/font/google with clean fallback stacks."
-        >
+        <SectionCard title={t("ds.typoTitle")} description={t("ds.typoDesc")}>
           <div className="space-y-4">
             <div>
               <p className="text-xs font-mono uppercase text-muted-foreground mb-1">
@@ -128,10 +124,7 @@ export function DesignSystemShowcase() {
           </div>
         </SectionCard>
 
-        <SectionCard
-          title="Buttons & Badges"
-          description="Consistent focus rings, hover transitions, and accessible contrast in both themes."
-        >
+        <SectionCard title={t("ds.buttonsTitle")} description={t("ds.buttonsDesc")}>
           <div className="space-y-5">
             <div className="flex flex-wrap gap-2.5">
               <Button variant="default">Primary</Button>
@@ -157,13 +150,10 @@ export function DesignSystemShowcase() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <SectionCard
-          title="Form Controls & Validation Preview"
-          description="Reusable Input, Select, Textarea, Label, and Switch primitives with aria-invalid feedback."
-        >
+        <SectionCard title={t("ds.formsTitle")} description={t("ds.formsDesc")}>
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="demo-name">Sample Label</Label>
+              <Label htmlFor="demo-name">{t("ds.sampleLabel")}</Label>
               <Input
                 id="demo-name"
                 value={sampleName}
@@ -173,22 +163,18 @@ export function DesignSystemShowcase() {
                     setShowError(false);
                   }
                 }}
-                placeholder="Type a fictional demo label..."
+                placeholder={t("ds.samplePlaceholder")}
                 hasError={showError}
               />
               {showError ? (
-                <p className="text-xs font-medium text-danger">
-                  Field is required in this validation preview.
-                </p>
+                <p className="text-xs font-medium text-danger">{t("ds.sampleRequired")}</p>
               ) : (
-                <p className="text-xs text-muted-foreground">
-                  Keyboard-accessible focus ring and error state support.
-                </p>
+                <p className="text-xs text-muted-foreground">{t("ds.sampleHint")}</p>
               )}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="demo-select">Pilot Department Scope</Label>
+              <Label htmlFor="demo-select">{t("ds.pilotScopeLabel")}</Label>
               <Select id="demo-select" defaultValue="pilot-ee">
                 <option value="pilot-ee">Electrical Department (Configurable Pilot)</option>
                 <option value="future" disabled>
@@ -198,26 +184,21 @@ export function DesignSystemShowcase() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="demo-notes">Notes</Label>
-              <Textarea
-                id="demo-notes"
-                placeholder="Optional non-sensitive UI note..."
-              />
+              <Label htmlFor="demo-notes">{t("ds.notesLabel")}</Label>
+              <Textarea id="demo-notes" placeholder={t("ds.notesPlaceholder")} />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-border bg-background/60 p-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background/60 p-3">
               <div>
-                <p className="text-sm font-medium text-foreground">
-                  Preview Switch State
-                </p>
+                <p className="text-sm font-medium text-foreground">{t("ds.switchTitle")}</p>
                 <p className="text-xs text-muted-foreground">
-                  Currently {notificationsEnabled ? "enabled" : "disabled"}
+                  {notificationsEnabled ? t("ds.switchEnabled") : t("ds.switchDisabled")}
                 </p>
               </div>
               <Switch
                 checked={notificationsEnabled}
                 onCheckedChange={setNotificationsEnabled}
-                label="Toggle preview switch"
+                label={t("ds.switchAria")}
               />
             </div>
 
@@ -226,28 +207,25 @@ export function DesignSystemShowcase() {
               size="sm"
               onClick={() => setShowError(sampleName.trim().length === 0)}
             >
-              Test Validation Feedback
+              {t("ds.testValidation")}
             </Button>
           </div>
         </SectionCard>
 
-        <SectionCard
-          title="Alerts, Skeletons & Empty States"
-          description="Feedback components prepared for future portals, library search, and virtual lab flows."
-        >
+        <SectionCard title={t("ds.feedbackTitle")} description={t("ds.feedbackDesc")}>
           <div className="space-y-3">
-            <Alert variant="info" title="Architecture Note">
-              Thin route pages delegate all logic to feature modules and typed service interfaces.
+            <Alert variant="info" title={t("ds.alertArchTitle")}>
+              {t("ds.alertArchBody")}
             </Alert>
-            <Alert variant="warning" title="Prototype Boundary">
-              Demo screens must never imply live AI/RAG, real payments, or production auth.
+            <Alert variant="warning" title={t("ds.alertBoundaryTitle")}>
+              {t("ds.alertBoundaryBody")}
             </Alert>
-            <Alert variant="success" title="Accessible Defaults">
-              Supports keyboard Escape closing, focus-visible rings, and dark-mode contrast tokens.
+            <Alert variant="success" title={t("ds.alertAccessTitle")}>
+              {t("ds.alertAccessBody")}
             </Alert>
 
             <div className="space-y-2 rounded-lg border border-border bg-background/60 p-3.5">
-              <p className="text-xs font-medium text-muted-foreground">Loading Skeleton</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("ds.skeletonLabel")}</p>
               <Skeleton className="h-4 w-2/3" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-1/2" />
@@ -255,8 +233,8 @@ export function DesignSystemShowcase() {
 
             <EmptyState
               icon={<Inbox className="h-5 w-5" />}
-              title="No demo records yet"
-              description="Portal datasets are intentionally deferred to Milestones 2–7."
+              title={t("ds.emptyTitle")}
+              description={t("ds.emptyDesc")}
               action={
                 <Button
                   variant="outline"
@@ -264,7 +242,7 @@ export function DesignSystemShowcase() {
                   onClick={() => setEmptyActionClicked((prev) => !prev)}
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  {emptyActionClicked ? "Interaction Verified" : "Test Empty Action"}
+                  {emptyActionClicked ? t("ds.emptyActionDone") : t("ds.emptyAction")}
                 </Button>
               }
             />

@@ -268,6 +268,6 @@ export const MILESTONES: readonly MilestoneSummary[] = [
   { id: 5, title: "Faculty & Admin Portals", scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.", status: "completed", screensCount: 21 },
   { id: 6, title: "AI Digital Library", scope: "6 screens including catalogue filters, original sample PDF viewer, canned sample AI chat with citations, and My Library.", status: "completed", screensCount: 6 },
   { id: 7, title: "AI Virtual Lab", scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation, CSV observations & reports.", status: "completed", screensCount: 7 },
-  { id: 8, title: "Localization & Mobile Refinement", scope: "Full English/Malayalam coverage on key screens and responsive tablet/mobile polish.", status: "planned" },
+  { id: 8, title: "Localization & Mobile Refinement", scope: "Full English/Malayalam coverage across all 8 modules and responsive tablet/mobile polish.", status: "completed" },
   { id: 9, title: "QA, Docs & Preview Deployment", scope: "Final QA pass, bug fixes, documentation, and preview deployment readiness.", status: "planned" },
 ];

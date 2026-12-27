@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/i18n/use-locale";
 
 export function ConfirmDeleteButton({
   itemLabel,
@@ -11,31 +12,32 @@ export function ConfirmDeleteButton({
   itemLabel: string;
   onConfirm: () => void;
 }) {
+  const { t, tf } = useLocale();
   const [confirming, setConfirming] = React.useState(false);
 
   if (confirming) {
     return (
-      <div className="inline-flex items-center gap-1.5">
+      <div className="inline-flex flex-wrap items-center gap-1.5">
         <Button
           type="button"
           variant="destructive"
           size="sm"
-          className="h-8 px-2.5 text-xs"
+          className="h-9 sm:h-8 px-2.5 text-xs"
           onClick={() => {
             onConfirm();
             setConfirming(false);
           }}
         >
-          Confirm
+          {t("common.confirm")}
         </Button>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="h-8 px-2.5 text-xs"
+          className="h-9 sm:h-8 px-2.5 text-xs"
           onClick={() => setConfirming(false)}
         >
-          Cancel
+          {t("common.cancel")}
         </Button>
       </div>
     );
@@ -46,12 +48,12 @@ export function ConfirmDeleteButton({
       type="button"
       variant="ghost"
       size="sm"
-      className="h-8 px-2.5 text-xs text-danger hover:bg-danger/10 hover:text-danger"
-      aria-label={`Delete ${itemLabel}`}
+      className="h-9 sm:h-8 px-2.5 text-xs text-danger hover:bg-danger/10 hover:text-danger"
+      aria-label={tf("common.deleteItemAria", { item: itemLabel })}
       onClick={() => setConfirming(true)}
     >
       <Trash2 className="h-3.5 w-3.5" />
-      Delete
+      {t("common.delete")}
     </Button>
   );
 }

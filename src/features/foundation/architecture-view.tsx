@@ -1,12 +1,16 @@
+"use client";
+
 import { Database, Layers, ShieldCheck, Wrench } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { PageHeader } from "@/components/shared/page-header";
+import { ResponsiveTableRegion } from "@/components/shared/responsive-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { StatusPill } from "@/components/shared/status-pill";
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { BLUEPRINT_AREAS } from "@/config/navigation";
+import { useLocale } from "@/i18n/use-locale";
 
 const ARCHITECTURE_LAYERS = [
   {
@@ -45,6 +49,7 @@ const UNRESOLVED_DATA_POINTS = [
 ];
 
 export function ArchitectureView() {
+  const { t, tf } = useLocale();
   const totalScreens = BLUEPRINT_AREAS.reduce((acc, area) => acc + area.screenCount, 0);
 
   return (
@@ -52,14 +57,14 @@ export function ArchitectureView() {
       <DemoModeBanner compact />
 
       <PageHeader
-        eyebrow="Blueprint Architecture"
-        title="Modular Architecture & 63-Screen Plan"
-        description="Single Next.js application organized around clean boundaries, configurable pilot data, and strict milestone delivery."
+        eyebrow={t("arch.eyebrow")}
+        title={t("arch.title")}
+        description={t("arch.desc")}
       />
 
       <SectionCard
-        title="Application Layering"
-        description="Each concern has a dedicated directory so future milestones scale without coupling UI to mock storage."
+        title={t("arch.layerTitle")}
+        description={t("arch.layerDesc")}
       >
         <div className="grid gap-4 md:grid-cols-2">
           {ARCHITECTURE_LAYERS.map((layer) => {
@@ -74,7 +79,7 @@ export function ArchitectureView() {
                 </div>
                 <div className="min-w-0 space-y-1">
                   <p className="text-sm font-semibold text-foreground">{layer.title}</p>
-                  <p className="font-mono text-[11px] text-secondary">{layer.path}</p>
+                  <p className="font-mono text-[11px] text-secondary break-all">{layer.path}</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {layer.detail}
                   </p>
@@ -86,19 +91,19 @@ export function ArchitectureView() {
       </SectionCard>
 
       <SectionCard
-        title={`Planned Route Map (${totalScreens} Main Screens)`}
-        description="Navigation entries in the sidebar jump directly to their section below until their respective milestones are approved."
-        action={<Badge variant="teal">M2–M7 Planned</Badge>}
+        title={tf("arch.mapTitle", { count: totalScreens })}
+        description={t("arch.mapDesc")}
+        action={<Badge variant="teal">{t("arch.mapBadge")}</Badge>}
       >
-        <div className="overflow-x-auto">
+        <ResponsiveTableRegion label={tf("common.tableScrollRegionAria", { label: t("arch.title") })}>
           <table className="w-full min-w-[680px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-3 pr-4 font-semibold">Area</th>
-                <th className="py-3 px-4 font-semibold">Milestone</th>
-                <th className="py-3 px-4 font-semibold text-right">Screens</th>
-                <th className="py-3 px-4 font-semibold">Planned Routes</th>
-                <th className="py-3 pl-4 font-semibold">Status</th>
+                <th className="py-3 pr-4 font-semibold">{t("arch.colArea")}</th>
+                <th className="py-3 px-4 font-semibold">{t("arch.colMilestone")}</th>
+                <th className="py-3 px-4 font-semibold text-right">{t("arch.colScreens")}</th>
+                <th className="py-3 px-4 font-semibold">{t("arch.colRoutes")}</th>
+                <th className="py-3 pl-4 font-semibold">{t("arch.colStatus")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -126,13 +131,13 @@ export function ArchitectureView() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ResponsiveTableRegion>
       </SectionCard>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionCard
-          title="Fictional Demo Identities (Milestone 2 Active)"
-          description="Client-side demo role identities only — never production authentication or real accounts."
+          title={t("arch.demoIdsTitle")}
+          description={t("arch.demoIdsDesc")}
         >
           <ul className="space-y-2.5">
             {INSTITUTION_CONFIG.demoAccounts.map((account) => (
@@ -140,14 +145,14 @@ export function ArchitectureView() {
                 key={account.email}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/60 px-3.5 py-2.5 text-sm"
               >
-                <div>
-                  <p className="font-mono text-xs font-semibold text-foreground">
+                <div className="min-w-0">
+                  <p className="font-mono text-xs font-semibold text-foreground break-all">
                     {account.email}
                   </p>
                   <p className="text-xs text-muted-foreground">{account.scopeNote}</p>
                 </div>
                 <Badge variant="outline" className="capitalize">
-                  {account.role}
+                  {t(`role.${account.role}`)}
                 </Badge>
               </li>
             ))}
@@ -155,11 +160,11 @@ export function ArchitectureView() {
         </SectionCard>
 
         <SectionCard
-          title="Unresolved Institution-Specific Data"
-          description="Tracked in docs/ASSUMPTIONS.md so no official facts are invented during prototyping."
+          title={t("arch.unresolvedTitle")}
+          description={t("arch.unresolvedDesc")}
         >
-          <Alert variant="warning" title="Verification Required Before Phase 2">
-            No real student records, staff names, logos, policies, or regulations are hardcoded.
+          <Alert variant="warning" title={t("arch.unresolvedAlertTitle")}>
+            {t("arch.unresolvedAlertBody")}
           </Alert>
           <ul className="mt-3.5 space-y-2 text-xs text-muted-foreground list-disc pl-5 leading-relaxed">
             {UNRESOLVED_DATA_POINTS.map((point) => (

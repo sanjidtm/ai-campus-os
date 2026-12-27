@@ -15,7 +15,8 @@ import { RouteGuard } from "@/features/auth/route-guard";
 import { OhmsLawCircuitSvg } from "@/features/virtual-lab/ohms-law-circuit-svg";
 import { ViCurveChart } from "@/features/virtual-lab/vi-curve-chart";
 import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
-import { evaluateOhmsLaw, OHMS_LAW_LIMITS } from "@/lib/ohms-law";
+import { useLocale } from "@/i18n/use-locale";
+import { evaluateOhmsLaw, OHMS_LAW_LIMITS, type OhmsLawErrorCode } from "@/lib/ohms-law";
 
 const LAB_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -32,6 +33,7 @@ export function OhmsLawSimulatorView() {
 }
 
 function OhmsLawSimulatorContent() {
+  const { t, tf } = useLocale();
   const { state, markSimulatorVisited, recordObservation } = useVirtualLab();
 
   const [voltageInput, setVoltageInput] = React.useState(String(OHMS_LAW_LIMITS.defaultVoltageV));
@@ -47,6 +49,28 @@ function OhmsLawSimulatorContent() {
     () => evaluateOhmsLaw(voltageInput, resistanceInput),
     [voltageInput, resistanceInput]
   );
+
+  const translateErr = (code: OhmsLawErrorCode | null): string | null => {
+    switch (code) {
+      case "v_invalid":
+        return t("lab.simErrVInvalid");
+      case "v_range":
+        return t("lab.simErrVRange");
+      case "r_invalid":
+        return t("lab.simErrRInvalid");
+      case "r_zero":
+        return t("lab.simErrRZero");
+      case "r_negative":
+        return t("lab.simErrRNegative");
+      case "r_range":
+        return t("lab.simErrRRange");
+      default:
+        return null;
+    }
+  };
+
+  const localizedVoltageErr = translateErr(result.voltageErrorCode);
+  const localizedResistanceErr = translateErr(result.resistanceErrorCode);
 
   const sliderV =
     result.voltageV !== null
@@ -84,7 +108,12 @@ function OhmsLawSimulatorContent() {
       note: obsNote.trim() || `V=${result.voltageV}V, R=${result.resistanceOhm}Ω demo reading`,
     });
     setRecordedMsg(
-      `Recorded observation: ${result.voltageV} V / ${result.resistanceOhm} Ω = ${result.currentA.toFixed(4)} A (${result.powerW.toFixed(4)} W).`
+      tf("lab.simRecordedMsg", {
+        v: result.voltageV,
+        r: result.resistanceOhm,
+        i: result.currentA.toFixed(4),
+        p: result.powerW.toFixed(4),
+      })
     );
     setObsNote("");
   };
@@ -94,52 +123,52 @@ function OhmsLawSimulatorContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Live Calculated Simulator · I = V / R"
-        title="Ohm's Law Simulator"
-        description="Synchronized sliders and numeric inputs calculate live current (I = V / R) and power (P = V × I) with safe range validation."
+        eyebrow={t("lab.simEyebrow")}
+        title={t("lab.simTitle")}
+        description={t("lab.simDesc")}
         actions={
           <>
             <Link href="/virtual-lab/observations" className={buttonClasses({ variant: "outline", size: "sm" })}>
-              Observations ({state.observations.length}) <ArrowRight className="h-3.5 w-3.5" />
+              {tf("lab.simObsBtn", { count: state.observations.length })} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Button variant="outline" size="sm" onClick={handleReset}>
-              <RotateCcw className="h-3.5 w-3.5" /> Reset Simulator
+              <RotateCcw className="h-3.5 w-3.5" /> {t("lab.simResetBtn")}
             </Button>
           </>
         }
       />
 
-      <Alert variant="warning" title="Educational Prototype — Not Certified Lab Equipment">
-        Safe demo bounds: Voltage <strong>0–24 V</strong>, Resistance <strong>1–1000 Ω</strong> (strictly &gt; 0). Not a substitute for supervised physical lab safety procedures.
+      <Alert variant="warning" title={t("lab.simBoundsTitle")}>
+        {t("lab.simBoundsBody")}
       </Alert>
 
       {/* Live Meter Readouts */}
-      <section aria-label="Live simulated meter readouts" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label={t("lab.simMetersAria")} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Voltmeter (V)"
-          value={result.isValid && result.voltageV !== null ? `${result.voltageV} V` : "ERR"}
-          caption="Range: 0–24 V"
+          label={t("lab.simVoltmeter")}
+          value={result.isValid && result.voltageV !== null ? `${result.voltageV} V` : t("lab.simErrValue")}
+          caption={t("lab.simVoltageRange")}
           icon={<Zap className="h-5 w-5" />}
           tone="gold"
         />
         <StatCard
-          label="Resistance (R)"
-          value={result.isValid && result.resistanceOhm !== null ? `${result.resistanceOhm} Ω` : "ERR"}
-          caption="Range: 1–1000 Ω (> 0)"
+          label={t("lab.simResistance")}
+          value={result.isValid && result.resistanceOhm !== null ? `${result.resistanceOhm} Ω` : t("lab.simErrValue")}
+          caption={t("lab.simResRange")}
           icon={<Zap className="h-5 w-5" />}
           tone="navy"
         />
         <StatCard
-          label="Ammeter Current (I)"
-          value={result.isValid && result.currentA !== null ? `${result.currentA.toFixed(4)} A` : "Invalid"}
-          caption={result.isValid && result.currentMa !== null ? `${result.currentMa.toFixed(2)} mA` : "Fix input errors"}
+          label={t("lab.simAmmeter")}
+          value={result.isValid && result.currentA !== null ? `${result.currentA.toFixed(4)} A` : t("lab.simInvalid")}
+          caption={result.isValid && result.currentMa !== null ? `${result.currentMa.toFixed(2)} mA` : t("lab.simFixErrors")}
           icon={<Zap className="h-5 w-5" />}
           tone="teal"
         />
         <StatCard
-          label="Power (P = V × I)"
-          value={result.isValid && result.powerW !== null ? `${result.powerW.toFixed(4)} W` : "Invalid"}
-          caption={result.isValid && result.powerMw !== null ? `${result.powerMw.toFixed(2)} mW` : "Fix input errors"}
+          label={t("lab.simPower")}
+          value={result.isValid && result.powerW !== null ? `${result.powerW.toFixed(4)} W` : t("lab.simInvalid")}
+          caption={result.isValid && result.powerMw !== null ? `${result.powerMw.toFixed(2)} mW` : t("lab.simFixErrors")}
           icon={<Zap className="h-5 w-5" />}
           tone="navy"
         />
@@ -147,16 +176,16 @@ function OhmsLawSimulatorContent() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Controls */}
-        <SectionCard title="Parameter Controls" description="Use keyboard sliders or exact numeric entry." className="lg:col-span-5">
+        <SectionCard title={t("lab.simControlsTitle")} description={t("lab.simControlsDesc")} className="lg:col-span-5">
           <div className="space-y-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="ohm-v-num">Voltage V (0–24 V)</Label>
+                <Label htmlFor="ohm-v-num">{t("lab.simVoltageLabel")}</Label>
                 <span className="font-mono text-xs text-secondary">{voltageInput || "—"} V</span>
               </div>
               <input
                 type="range"
-                aria-label="Voltage slider in volts"
+                aria-label={t("lab.simVoltageSliderAria")}
                 min={OHMS_LAW_LIMITS.minVoltageV}
                 max={OHMS_LAW_LIMITS.maxVoltageV}
                 step={0.5}
@@ -165,35 +194,35 @@ function OhmsLawSimulatorContent() {
                   setVoltageInput(e.target.value);
                   setRecordedMsg(null);
                 }}
-                className="w-full accent-secondary cursor-pointer"
+                className="h-6 w-full accent-secondary cursor-pointer touch-pan-y"
               />
               <Input
                 id="ohm-v-num"
                 type="number"
                 step="any"
                 value={voltageInput}
-                hasError={Boolean(result.voltageError)}
-                aria-describedby={result.voltageError ? "ohm-v-err" : undefined}
+                hasError={Boolean(localizedVoltageErr)}
+                aria-describedby={localizedVoltageErr ? "ohm-v-err" : undefined}
                 onChange={(e) => {
                   setVoltageInput(e.target.value);
                   setRecordedMsg(null);
                 }}
               />
-              {result.voltageError ? (
+              {localizedVoltageErr ? (
                 <p id="ohm-v-err" role="alert" className="text-xs font-medium text-danger">
-                  {result.voltageError}
+                  {localizedVoltageErr}
                 </p>
               ) : null}
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="ohm-r-num">Resistance R (1–1000 Ω)</Label>
+                <Label htmlFor="ohm-r-num">{t("lab.simResLabel")}</Label>
                 <span className="font-mono text-xs text-secondary">{resistanceInput || "—"} Ω</span>
               </div>
               <input
                 type="range"
-                aria-label="Resistance slider in ohms"
+                aria-label={t("lab.simResSliderAria")}
                 min={OHMS_LAW_LIMITS.minResistanceOhm}
                 max={OHMS_LAW_LIMITS.maxResistanceOhm}
                 step={1}
@@ -202,32 +231,32 @@ function OhmsLawSimulatorContent() {
                   setResistanceInput(e.target.value);
                   setRecordedMsg(null);
                 }}
-                className="w-full accent-primary cursor-pointer"
+                className="h-6 w-full accent-primary cursor-pointer touch-pan-y"
               />
               <Input
                 id="ohm-r-num"
                 type="number"
                 step="any"
                 value={resistanceInput}
-                hasError={Boolean(result.resistanceError)}
-                aria-describedby={result.resistanceError ? "ohm-r-err" : undefined}
+                hasError={Boolean(localizedResistanceErr)}
+                aria-describedby={localizedResistanceErr ? "ohm-r-err" : undefined}
                 onChange={(e) => {
                   setResistanceInput(e.target.value);
                   setRecordedMsg(null);
                 }}
               />
-              {result.resistanceError ? (
+              {localizedResistanceErr ? (
                 <p id="ohm-r-err" role="alert" className="text-xs font-medium text-danger">
-                  {result.resistanceError}
+                  {localizedResistanceErr}
                 </p>
               ) : null}
             </div>
 
             <div className="space-y-2 border-t border-border pt-4">
-              <Label htmlFor="ohm-note">Observation Note (Optional)</Label>
+              <Label htmlFor="ohm-note">{t("lab.simNoteLabel")}</Label>
               <Input
                 id="ohm-note"
-                placeholder="e.g., Linear region check at 100 Ω"
+                placeholder={t("lab.simNotePlaceholder")}
                 value={obsNote}
                 onChange={(e) => setObsNote(e.target.value)}
               />
@@ -238,15 +267,15 @@ function OhmsLawSimulatorContent() {
                 disabled={!result.isValid}
                 onClick={handleRecord}
               >
-                <Plus className="h-4 w-4" /> Record Observation Row
+                <Plus className="h-4 w-4" /> {t("lab.simRecordBtn")}
               </Button>
             </div>
 
             {recordedMsg ? (
-              <Alert variant="success" title="Observation Recorded">
+              <Alert variant="success" title={t("lab.simRecordedTitle")}>
                 <p className="flex items-center gap-1.5 text-xs">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
-                  {recordedMsg}
+                  <span>{recordedMsg}</span>
                 </p>
               </Alert>
             ) : null}
@@ -254,7 +283,7 @@ function OhmsLawSimulatorContent() {
         </SectionCard>
 
         {/* Schematic + Live V-I Graph */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 space-y-5 min-w-0">
           <OhmsLawCircuitSvg
             voltageV={result.voltageV}
             resistanceOhm={result.resistanceOhm}

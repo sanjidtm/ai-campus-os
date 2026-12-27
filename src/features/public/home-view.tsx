@@ -23,62 +23,56 @@ import { INSTITUTION_CONFIG } from "@/config/institution";
 import { DEMO_EVENTS_AND_NOTICES, DEMO_PLATFORM_STATS, PUBLIC_DEPARTMENTS } from "@/data/public-demo-data";
 import { useLocale } from "@/i18n/use-locale";
 
-const ECOSYSTEM_PILLARS = [
-  {
-    icon: GraduationCap,
-    title: "Student Portal",
-    tag: "M4 Planned",
-    desc: "Attendance, timetable, assignments, exams, results, leave requests, and demo AI assistant.",
-    href: "/student",
-  },
-  {
-    icon: Users,
-    title: "Parent Portal",
-    tag: "M4 Planned",
-    desc: "Focused view limited strictly to the single linked fictional student's progress and notices.",
-    href: "/parent",
-  },
-  {
-    icon: BookOpen,
-    title: "Faculty Portal",
-    tag: "M5 Planned",
-    desc: "Assigned classes, attendance marking, material sharing, marks entry, and teaching assistant demo.",
-    href: "/faculty",
-  },
-  {
-    icon: Building2,
-    title: "Central Admin",
-    tag: "M5 Planned",
-    desc: "Configurable pilot department setup, users, courses, exams, settings, and demo CRUD.",
-    href: "/admin",
-  },
-  {
-    icon: Library,
-    title: "AI Digital Library",
-    tag: "M6 Planned",
-    desc: "Resource browser, sample PDF viewer, saved items, and clearly labelled sample AI citations.",
-    href: "/library",
-  },
-  {
-    icon: FlaskConical,
-    title: "AI Virtual Lab",
-    tag: "M7 Planned",
-    desc: "Experiment catalogue and a calculated Ohm's Law simulator (I = V / R) with validation.",
-    href: "/virtual-lab",
-  },
-];
-
 export function HomeView() {
   const { t } = useLocale();
   const pilotDepartment = PUBLIC_DEPARTMENTS[0];
   const recentEvents = DEMO_EVENTS_AND_NOTICES.slice(0, 3);
 
+  const ecosystemPillars = [
+    {
+      icon: GraduationCap,
+      title: t("home.pillarStudentTitle"),
+      desc: t("home.pillarStudentDesc"),
+      href: "/student",
+    },
+    {
+      icon: Users,
+      title: t("home.pillarParentTitle"),
+      desc: t("home.pillarParentDesc"),
+      href: "/parent",
+    },
+    {
+      icon: BookOpen,
+      title: t("home.pillarFacultyTitle"),
+      desc: t("home.pillarFacultyDesc"),
+      href: "/faculty",
+    },
+    {
+      icon: Building2,
+      title: t("home.pillarAdminTitle"),
+      desc: t("home.pillarAdminDesc"),
+      href: "/admin",
+    },
+    {
+      icon: Library,
+      title: t("home.pillarLibraryTitle"),
+      desc: t("home.pillarLibraryDesc"),
+      href: "/library",
+    },
+    {
+      icon: FlaskConical,
+      title: t("home.pillarLabTitle"),
+      desc: t("home.pillarLabDesc"),
+      href: "/virtual-lab",
+    },
+  ];
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#102A43] via-[#12334F] to-[#1D5650] text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8">
-          <div className="space-y-6 lg:col-span-7">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
               <Badge className="border-accent/60 bg-accent/20 text-[#F4D285] px-3 py-1">
                 {t("home.eyebrow")}
@@ -88,7 +82,7 @@ export function HomeView() {
               </Badge>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.14]">
               {t("home.title")}
             </h1>
 
@@ -132,20 +126,20 @@ export function HomeView() {
               </Link>
             </div>
 
-            <p className="flex items-center gap-2 text-xs text-sky-200/80">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#F4D285]" />
-              Prototype DEMO MODE — fictional sample data only. No real institutional records or rankings.
+            <p className="flex items-start gap-2 text-xs text-sky-200/85">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#F4D285]" />
+              <span>{t("home.heroSafety")}</span>
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <CampusHeroVisual />
           </div>
         </div>
       </section>
 
       {/* Transparent Platform Metrics Strip */}
-      <section aria-label="Prototype scope metrics" className="border-b border-border bg-surface">
+      <section aria-label={t("home.metricsAria")} className="border-b border-border bg-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
           {DEMO_PLATFORM_STATS.map((stat) => (
             <div key={stat.id} className="space-y-1">
@@ -162,7 +156,7 @@ export function HomeView() {
       {/* Unified Campus Ecosystem Pillars */}
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-2 mb-8">
-          <Badge variant="teal">Modular Architecture</Badge>
+          <Badge variant="teal">{t("home.modularBadge")}</Badge>
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t("home.pillarsTitle")}
           </h2>
@@ -172,20 +166,20 @@ export function HomeView() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ECOSYSTEM_PILLARS.map((pillar) => {
+          {ecosystemPillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <Card
-                key={pillar.title}
+                key={pillar.href}
                 className="flex flex-col justify-between transition-shadow hover:shadow-md"
               >
                 <CardHeader>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/25 dark:text-sky-200">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/25 dark:text-sky-200">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <Badge variant="outline" className="text-[11px]">
-                      {pillar.tag}
+                    <Badge variant="success" className="text-[11px]">
+                      {t("home.pillarActive")}
                     </Badge>
                   </div>
                   <CardTitle className="mt-3">{pillar.title}</CardTitle>
@@ -196,7 +190,7 @@ export function HomeView() {
                     href={pillar.href}
                     className={buttonClasses({ variant: "link", size: "sm" })}
                   >
-                    Open guarded shell <ArrowRight className="h-3.5 w-3.5" />
+                    {t("home.pillarOpen")} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </CardContent>
               </Card>
@@ -221,10 +215,10 @@ export function HomeView() {
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link href="/departments" className={buttonClasses({ variant: "default" })}>
-                  Explore Pilot Scope <ArrowRight className="h-4 w-4" />
+                  {t("home.explorePilot")} <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/academics" className={buttonClasses({ variant: "outline" })}>
-                  View Academics Outline
+                  {t("home.viewAcademics")}
                 </Link>
               </div>
             </div>
@@ -248,7 +242,7 @@ export function HomeView() {
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1.5">
-            <Badge variant="navy">Demo Feed</Badge>
+            <Badge variant="navy">{t("home.demoFeedBadge")}</Badge>
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {t("home.eventsTitle")}
             </h2>
@@ -268,12 +262,12 @@ export function HomeView() {
                     {item.category}
                   </Badge>
                   <Badge variant="gold" className="text-[10px]">
-                    DEMO
+                    {t("badge.demo")}
                   </Badge>
                 </div>
                 <CardTitle className="mt-2 leading-snug">{item.title}</CardTitle>
                 <CardDescription className="flex items-center gap-1.5 text-xs">
-                  <CalendarDays className="h-3.5 w-3.5" />
+                  <CalendarDays className="h-3.5 w-3.5 shrink-0" />
                   {item.dateLabel}
                 </CardDescription>
               </CardHeader>
@@ -291,13 +285,8 @@ export function HomeView() {
       <section className="mx-auto mb-14 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-primary/20 bg-primary px-6 py-10 text-white shadow-lg sm:px-10 md:flex-row md:items-center">
           <div className="max-w-xl space-y-2">
-            <h2 className="text-xl font-bold sm:text-2xl">
-              Explore the role-aware campus shells in DEMO MODE
-            </h2>
-            <p className="text-sm text-sky-100/85">
-              Sign in with fictional `@demo.edu` identities to preview Student, Parent,
-              Faculty, Admin, AI Library, and Virtual Lab routing.
-            </p>
+            <h2 className="text-xl font-bold sm:text-2xl">{t("home.ctaBandTitle")}</h2>
+            <p className="text-sm text-sky-100/85">{t("home.ctaBandDesc")}</p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
@@ -316,7 +305,7 @@ export function HomeView() {
                 className: "border-white/30 bg-white/10 text-white hover:bg-white/20",
               })}
             >
-              Demo Enquiry Form
+              {t("home.ctaEnquiry")}
             </Link>
           </div>
         </div>

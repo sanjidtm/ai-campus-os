@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { ExaminationItem, ExamType } from "@/types";
 
 export function AdminExaminationsView() {
@@ -25,6 +26,7 @@ export function AdminExaminationsView() {
 }
 
 function AdminExaminationsContent() {
+  const { t, tf } = useLocale();
   const { data, getSubjectLabel, saveExamination, deleteExamination } = usePortalData();
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [subjectId, setSubjectId] = React.useState(data.subjects[0]?.id ?? "sub-401");
@@ -42,7 +44,7 @@ function AdminExaminationsContent() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); setError(null); setFeedback(null);
     if (title.trim().length < 4) {
-      setError("Enter an examination title (at least 4 characters).");
+      setError(t("admin.exErr"));
       return;
     }
     saveExamination({
@@ -55,44 +57,53 @@ function AdminExaminationsContent() {
       venueLabel: venueLabel.trim() || "Hall TBD",
       status: "upcoming_demo",
     });
-    setFeedback(editingId ? "Examination updated (live in Student Portal)." : "Examination scheduled (live in Student Portal).");
+    setFeedback(editingId ? t("admin.exUpdated") : t("admin.exCreated"));
     resetForm();
   };
 
   return (
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
-      <PageHeader eyebrow="Admin Demo CRUD" title="Examinations" description="Schedule, edit, or delete fictional placeholder examination entries (synced to /student/examinations)." />
+      <PageHeader eyebrow={t("admin.crudEyebrow")} title={t("admin.exTitle")} description={t("admin.exDesc")} />
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title={editingId ? "Edit Exam" : "Schedule Exam"} className="lg:col-span-4">
+        <SectionCard title={editingId ? t("admin.exEdit") : t("admin.exAdd")} className="lg:col-span-4">
           <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             {error ? <Alert variant="destructive">{error}</Alert> : null}
             {feedback ? <Alert variant="success">{feedback}</Alert> : null}
-            <div className="space-y-1"><Label htmlFor="aex-sub">Subject</Label><Select id="aex-sub" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>{data.subjects.map((s) => <option key={s.id} value={s.id}>{s.code}</option>)}</Select></div>
-            <div className="space-y-1"><Label htmlFor="aex-title">Exam Title</Label><Input id="aex-title" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
-            <div className="space-y-1"><Label htmlFor="aex-type">Type</Label><Select id="aex-type" value={type} onChange={(e) => setType(e.target.value as ExamType)}><option value="internal">Internal</option><option value="lab">Lab</option><option value="end_sem">End-Sem</option></Select></div>
-            <div className="space-y-1"><Label htmlFor="aex-date">Date Label</Label><Input id="aex-date" value={dateLabel} onChange={(e) => setDateLabel(e.target.value)} /></div>
-            <div className="space-y-1"><Label htmlFor="aex-ven">Venue</Label><Input id="aex-ven" value={venueLabel} onChange={(e) => setVenueLabel(e.target.value)} /></div>
-            <div className="flex gap-2">
-              <Button type="submit" variant="secondary">{editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{editingId ? "Update" : "Create"}</Button>
-              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button> : null}
+            <div className="space-y-1"><Label htmlFor="aex-sub">{t("common.subject")}</Label><Select id="aex-sub" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>{data.subjects.map((s) => <option key={s.id} value={s.id}>{s.code}</option>)}</Select></div>
+            <div className="space-y-1"><Label htmlFor="aex-title">{t("common.title")}</Label><Input id="aex-title" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+            <div className="space-y-1">
+              <Label htmlFor="aex-type">{t("common.type")}</Label>
+              <Select id="aex-type" value={type} onChange={(e) => setType(e.target.value as ExamType)}>
+                <option value="internal">{t("student.exInternal")}</option>
+                <option value="lab">{t("student.exLab")}</option>
+                <option value="end_sem">{t("student.exEndSem")}</option>
+              </Select>
+            </div>
+            <div className="space-y-1"><Label htmlFor="aex-date">{t("faculty.attDateLabel")}</Label><Input id="aex-date" value={dateLabel} onChange={(e) => setDateLabel(e.target.value)} /></div>
+            <div className="space-y-1"><Label htmlFor="aex-ven">{t("admin.exVenue")}</Label><Input id="aex-ven" value={venueLabel} onChange={(e) => setVenueLabel(e.target.value)} /></div>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" variant="secondary">{editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{editingId ? t("common.update") : t("common.create")}</Button>
+              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>{t("common.cancel")}</Button> : null}
             </div>
           </form>
         </SectionCard>
-        <SectionCard title={`Examinations (${data.examinations.length})`} className="lg:col-span-8">
+        <SectionCard title={tf("admin.exListTitle", { count: data.examinations.length })} className="lg:col-span-8">
           <div className="space-y-2.5">
             {data.examinations.map((ex) => (
               <div key={ex.id} className="flex flex-col justify-between gap-2 rounded-lg border border-border bg-background/60 p-3 sm:flex-row sm:items-center">
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-foreground">{ex.title}</p>
-                    <Badge variant={ex.status === "completed_demo" ? "success" : "gold"}>{ex.status === "completed_demo" ? "Completed" : "Upcoming"}</Badge>
+                    <Badge variant={ex.status === "completed_demo" ? "success" : "gold"}>
+                      {ex.status === "completed_demo" ? t("status.completed") : t("status.upcoming")}
+                    </Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">{getSubjectLabel(ex.subjectId)} · {ex.dateLabel} · {ex.venueLabel}</p>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEdit(ex)}><Pencil className="h-3.5 w-3.5" /> Edit</Button>
-                  <ConfirmDeleteButton itemLabel={ex.title} onConfirm={() => { deleteExamination(ex.id); setFeedback(`Deleted "${ex.title}".`); }} />
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <Button type="button" variant="outline" size="sm" className="h-9 sm:h-8 text-xs" onClick={() => handleEdit(ex)}><Pencil className="h-3.5 w-3.5" /> {t("common.edit")}</Button>
+                  <ConfirmDeleteButton itemLabel={ex.title} onConfirm={() => { deleteExamination(ex.id); setFeedback(tf("faculty.asgDeleted", { title: ex.title })); }} />
                 </div>
               </div>
             ))}

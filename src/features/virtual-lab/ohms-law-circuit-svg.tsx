@@ -1,3 +1,7 @@
+"use client";
+
+import { useLocale } from "@/i18n/use-locale";
+
 /**
  * Original SVG DC circuit schematic for Ohm's Law educational prototype.
  * Shows DC Source (V), Series Ammeter (A), Resistor Load (R), and Parallel Voltmeter (V).
@@ -13,15 +17,16 @@ export function OhmsLawCircuitSvg({
   currentA: number | null;
   isValid: boolean;
 }) {
+  const { t, tf } = useLocale();
   const activeColor = isValid && (currentA ?? 0) > 0 ? "#236B61" : "#94A3B8";
   const meterStroke = isValid ? "#102A43" : "#B42318";
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
-      <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-        <span className="font-semibold text-foreground">Original Circuit Schematic (Demo Model)</span>
+    <div className="rounded-xl border border-border bg-surface p-3.5 sm:p-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span className="font-semibold text-foreground">{t("lab.circuitTitle")}</span>
         <span className="font-mono text-[11px]">
-          {isValid && currentA !== null ? `I = ${currentA.toFixed(4)} A` : "Input Error"}
+          {isValid && currentA !== null ? `I = ${currentA.toFixed(4)} A` : t("lab.circuitErr")}
         </span>
       </div>
       <svg
@@ -29,7 +34,7 @@ export function OhmsLawCircuitSvg({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Ohm's Law circuit diagram with DC voltage source, series ammeter, resistor load, and parallel voltmeter"
+        aria-label={t("lab.circuitAria")}
         className="h-auto w-full"
       >
         {/* Main loop wiring */}
@@ -69,7 +74,7 @@ export function OhmsLawCircuitSvg({
           {currentA !== null ? `${currentA.toFixed(3)}A` : "—"}
         </text>
         <text x="195" y="20" textAnchor="middle" fill="currentColor" className="fill-muted-foreground" fontSize="9.5">
-          Series Ammeter
+          {t("lab.circuitAmmeter")}
         </text>
 
         {/* Resistor zig-zag */}
@@ -93,7 +98,7 @@ export function OhmsLawCircuitSvg({
           V
         </text>
         <text x="410" y="172" textAnchor="middle" fill="currentColor" className="fill-muted-foreground" fontSize="9">
-          Voltmeter
+          {t("lab.circuitVoltmeter")}
         </text>
 
         {/* Current direction hint */}
@@ -107,10 +112,14 @@ export function OhmsLawCircuitSvg({
         ) : null}
 
         {/* Ground label */}
-        <text x="215" y="190" textAnchor="middle" fill="currentColor" className="fill-muted-foreground" fontSize="10" fontFamily="monospace">
+        <text x="230" y="198" textAnchor="middle" fill="currentColor" className="fill-muted-foreground" fontSize="9.5" fontFamily="monospace">
           {isValid && currentA !== null
-            ? `Ohm's Law Verified: I = ${voltageV}V / ${resistanceOhm}Ω = ${currentA.toFixed(4)}A`
-            : "Adjust Voltage (0–24 V) and Resistance (1–1000 Ω) to simulate."}
+            ? tf("lab.circuitVerified", {
+                v: voltageV ?? 0,
+                r: resistanceOhm ?? 0,
+                i: currentA.toFixed(4),
+              })
+            : t("lab.circuitAdjustHint")}
         </text>
       </svg>
     </div>

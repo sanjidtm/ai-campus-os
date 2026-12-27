@@ -35,7 +35,7 @@ export function StatCard({
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             {label}
           </p>
-          <p className="text-2xl font-bold tracking-tight text-foreground truncate">
+          <p className="text-2xl font-bold tracking-tight text-foreground break-words">
             {value}
           </p>
           {caption ? (

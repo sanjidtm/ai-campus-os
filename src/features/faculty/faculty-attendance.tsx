@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { AttendanceStatus } from "@/types";
 
 export function FacultyAttendanceView() {
@@ -25,6 +26,7 @@ export function FacultyAttendanceView() {
 }
 
 function FacultyAttendanceContent() {
+  const { t, tf } = useLocale();
   const {
     data,
     facultySubjects,
@@ -50,12 +52,15 @@ function FacultyAttendanceContent() {
     setError(null);
     setSavedMsg(null);
     if (!dateLabel.trim() || topic.trim().length < 3) {
-      setError("Please provide a date label and session topic (at least 3 characters).");
+      setError(t("faculty.attErrTopic"));
       return;
     }
     recordAttendanceSession({ subjectId, dateLabel, sessionLabel, topic, status });
     setSavedMsg(
-      `Recorded ${status.toUpperCase()} for ${topic.trim()} — Student & Parent percentages recalculated live.`
+      tf("faculty.attSavedMsg", {
+        status: status === "present" ? t("status.present") : t("status.absent"),
+        topic: topic.trim(),
+      })
     );
     setTopic("");
   };
@@ -64,26 +69,30 @@ function FacultyAttendanceContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Live Shared Attendance Update"
-        title="Mark Attendance"
-        description={`Current overall student attendance: ${overallAttendance.percentage}% (${overallAttendance.presentClasses} / ${overallAttendance.totalConductedClasses}).`}
+        eyebrow={t("faculty.attEyebrow")}
+        title={t("faculty.attTitle")}
+        description={tf("faculty.attDesc", {
+          pct: overallAttendance.percentage,
+          present: overallAttendance.presentClasses,
+          total: overallAttendance.totalConductedClasses,
+        })}
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title="Record Conducted Class Session" className="lg:col-span-5">
+        <SectionCard title={t("faculty.attFormTitle")} className="lg:col-span-5">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            {error ? <Alert variant="destructive" title="Validation Error">{error}</Alert> : null}
+            {error ? <Alert variant="destructive" title={t("common.validationError")}>{error}</Alert> : null}
             {savedMsg ? (
-              <Alert variant="success" title="Attendance Logged">
+              <Alert variant="success" title={t("faculty.attLoggedTitle")}>
                 <p className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
-                  {savedMsg}
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                  <span>{savedMsg}</span>
                 </p>
               </Alert>
             ) : null}
 
             <div className="space-y-1.5">
-              <Label htmlFor="fa-sub">Assigned Subject</Label>
+              <Label htmlFor="fa-sub">{t("faculty.attAssignedSub")}</Label>
               <Select id="fa-sub" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
                 {facultySubjects.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -95,51 +104,56 @@ function FacultyAttendanceContent() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="fa-date">Date Label</Label>
+                <Label htmlFor="fa-date">{t("faculty.attDateLabel")}</Label>
                 <Input id="fa-date" value={dateLabel} onChange={(e) => setDateLabel(e.target.value)} />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="fa-slot">Session</Label>
+                <Label htmlFor="fa-slot">{t("faculty.attSession")}</Label>
                 <Input id="fa-slot" value={sessionLabel} onChange={(e) => setSessionLabel(e.target.value)} />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="fa-topic">Session Topic</Label>
+              <Label htmlFor="fa-topic">{t("faculty.attTopic")}</Label>
               <Input
                 id="fa-topic"
-                placeholder="e.g., Norton Equivalent Lab Check"
+                placeholder={t("faculty.attTopicPlaceholder")}
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="fa-status">Mark Demo Student ({data.studentProfile.registerCode})</Label>
+              <Label htmlFor="fa-status">
+                {tf("faculty.attMarkStudent", { code: data.studentProfile.registerCode })}
+              </Label>
               <Select id="fa-status" value={status} onChange={(e) => setStatus(e.target.value as AttendanceStatus)}>
-                <option value="present">Present</option>
-                <option value="absent">Absent</option>
+                <option value="present">{t("status.present")}</option>
+                <option value="absent">{t("status.absent")}</option>
               </Select>
             </div>
 
             <Button type="submit" variant="secondary">
-              <CalendarCheck className="h-4 w-4" /> Save Attendance Entry
+              <CalendarCheck className="h-4 w-4" /> {t("faculty.attSaveBtn")}
             </Button>
           </form>
         </SectionCard>
 
         <SectionCard
-          title="Live Assigned Subject Percentages"
-          description="Formula: (Present Classes / Total Conducted Classes) × 100"
+          title={t("faculty.attLiveTitle")}
+          description={t("faculty.attLiveDesc")}
           className="lg:col-span-7"
-          action={<Badge variant="teal">Overall {overallAttendance.percentage}%</Badge>}
+          action={<Badge variant="teal">{tf("faculty.attOverallBadge", { pct: overallAttendance.percentage })}</Badge>}
         >
           <MiniBarChart
-            ariaLabel="Faculty attendance percentages"
+            ariaLabel={t("faculty.attCardAria")}
             data={assignedStats.map((s) => ({
               id: s.subjectId,
               label: `${s.subjectCode} · ${s.subjectTitle}`,
-              sublabel: `${s.presentClasses} / ${s.totalConductedClasses} classes`,
+              sublabel: tf("student.presentConducted", {
+                present: s.presentClasses,
+                total: s.totalConductedClasses,
+              }),
               value: s.percentage,
               displayValue: `${s.percentage}%`,
               tone: s.percentage >= 85 ? "teal" : "navy",

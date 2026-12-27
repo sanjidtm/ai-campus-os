@@ -1,3 +1,6 @@
+"use client";
+
+import { useLocale } from "@/i18n/use-locale";
 import { buildViCurvePoints, OHMS_LAW_LIMITS } from "@/lib/ohms-law";
 
 /**
@@ -14,6 +17,7 @@ export function ViCurveChart({
   currentA: number | null;
   isValid: boolean;
 }) {
+  const { t } = useLocale();
   const width = 440;
   const height = 220;
   const padL = 52;
@@ -33,11 +37,11 @@ export function ViCurveChart({
   const polyline = points.map((p) => `${xScale(p.v)},${yScale(p.i)}`).join(" ");
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
-      <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-        <span className="font-semibold text-foreground">Live V–I Characteristic Curve</span>
+    <div className="rounded-xl border border-border bg-surface p-3.5 sm:p-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span className="font-semibold text-foreground">{t("lab.viTitle")}</span>
         <span className="font-mono text-[11px]">
-          {validR ? `R = ${validR} Ω` : "Waiting for valid input"}
+          {validR ? `R = ${validR} Ω` : t("lab.viWaiting")}
         </span>
       </div>
 
@@ -45,16 +49,16 @@ export function ViCurveChart({
         viewBox={`0 0 ${width} ${height}`}
         className="h-auto w-full"
         role="img"
-        aria-label="Live voltage versus current line graph for Ohm's Law"
+        aria-label={t("lab.viAria")}
       >
         {/* Grid */}
-        {[0, 0.25, 0.5, 0.75, 1].map((t) => {
-          const y = padT + plotH * (1 - t);
+        {[0, 0.25, 0.5, 0.75, 1].map((step) => {
+          const y = padT + plotH * (1 - step);
           return (
-            <g key={`y-${t}`}>
+            <g key={`y-${step}`}>
               <line x1={padL} y1={y} x2={width - padR} y2={y} stroke="currentColor" className="stroke-border" strokeDasharray="3 3" />
               <text x={padL - 8} y={y + 3} textAnchor="end" fontSize="9" fontFamily="monospace" className="fill-muted-foreground">
-                {(maxI * t).toFixed(2)}
+                {(maxI * step).toFixed(2)}
               </text>
             </g>
           );
@@ -120,11 +124,11 @@ export function ViCurveChart({
         ) : null}
 
         {/* Axis labels */}
-        <text x={padL + plotW / 2} y={height - 6} textAnchor="middle" fontSize="10" className="fill-muted-foreground">
-          Applied Voltage V (Volts)
+        <text x={padL + plotW / 2} y={height - 6} textAnchor="middle" fontSize="9.5" className="fill-muted-foreground">
+          {t("lab.viAxisX")}
         </text>
-        <text x="12" y={padT + plotH / 2} textAnchor="middle" fontSize="10" className="fill-muted-foreground" transform={`rotate(-90 12 ${padT + plotH / 2})`}>
-          Current I (A)
+        <text x="12" y={padT + plotH / 2} textAnchor="middle" fontSize="9.5" className="fill-muted-foreground" transform={`rotate(-90 12 ${padT + plotH / 2})`}>
+          {t("lab.viAxisY")}
         </text>
       </svg>
     </div>

@@ -6,9 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { PageHeader } from "@/components/shared/page-header";
+import { ResponsiveTableRegion } from "@/components/shared/responsive-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function FacultyStudentsView() {
   return (
@@ -19,6 +21,7 @@ export function FacultyStudentsView() {
 }
 
 function FacultyStudentsContent() {
+  const { t, tf } = useLocale();
   const { data, overallAttendance } = usePortalData();
   const [query, setQuery] = React.useState("");
 
@@ -36,18 +39,19 @@ function FacultyStudentsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Fictional Pilot Roster"
-        title="Assigned Students"
-        description="Student records visible to faculty only — strictly fictional placeholder data."
+        eyebrow={t("faculty.stuEyebrow")}
+        title={t("faculty.stuTitle")}
+        description={t("faculty.stuDesc")}
       />
       <SectionCard
-        title={`Pilot Roster (${filtered.length})`}
+        title={tf("faculty.stuRosterTitle", { count: filtered.length })}
         action={
-          <div className="relative w-56">
+          <div className="relative w-full sm:w-56">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search student..."
+              aria-label={t("faculty.stuSearchPlaceholder")}
+              placeholder={t("faculty.stuSearchPlaceholder")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="pl-9 h-9 text-xs"
@@ -55,15 +59,15 @@ function FacultyStudentsContent() {
           </div>
         }
       >
-        <div className="overflow-x-auto">
+        <ResponsiveTableRegion label={tf("common.tableScrollRegionAria", { label: t("faculty.stuTitle") })}>
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-2.5 pr-4 font-semibold">Register Code</th>
-                <th className="py-2.5 px-4 font-semibold">Fictional Name</th>
-                <th className="py-2.5 px-4 font-semibold">Semester</th>
-                <th className="py-2.5 px-4 font-semibold">Attendance</th>
-                <th className="py-2.5 pl-4 font-semibold">Status</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("faculty.stuColReg")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("faculty.stuColName")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("common.semester")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("student.attTitle")}</th>
+                <th className="py-2.5 pl-4 font-semibold">{t("common.status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -78,18 +82,18 @@ function FacultyStudentsContent() {
                   <td className="py-3 px-4 font-mono text-xs text-foreground">
                     {student.isPrimaryDemoStudent
                       ? `${overallAttendance.percentage}% (${overallAttendance.presentClasses}/${overallAttendance.totalConductedClasses})`
-                      : "Demo roster row"}
+                      : t("faculty.stuRowDemo")}
                   </td>
                   <td className="py-3 pl-4">
                     <Badge variant={student.status === "active_demo" ? "success" : "outline"}>
-                      {student.status === "active_demo" ? "Active (Demo)" : "Inactive"}
+                      {student.status === "active_demo" ? t("faculty.stuActiveDemo") : t("status.inactive")}
                     </Badge>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </ResponsiveTableRegion>
       </SectionCard>
     </div>
   );

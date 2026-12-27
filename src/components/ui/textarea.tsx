@@ -12,7 +12,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       ref={ref}
       aria-invalid={hasError || props["aria-invalid"]}
       className={cn(
-        "flex min-h-24 w-full rounded-lg border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70",
+        "flex min-h-24 w-full rounded-lg border bg-surface px-3 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70",
         "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:cursor-not-allowed disabled:opacity-50",
         hasError

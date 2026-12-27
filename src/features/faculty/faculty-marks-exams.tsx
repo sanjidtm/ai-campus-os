@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { ResultItem } from "@/types";
 
 export function FacultyMarksExamsView() {
@@ -25,6 +26,7 @@ export function FacultyMarksExamsView() {
 }
 
 function FacultyMarksExamsContent() {
+  const { t, tf } = useLocale();
   const { data, facultySubjects, getSubjectLabel, saveResult, deleteResult } =
     usePortalData();
   const [editingId, setEditingId] = React.useState<string | null>(null);
@@ -66,7 +68,7 @@ function FacultyMarksExamsContent() {
     const s = Number(score);
     const m = Number(maxScore);
     if (examTitle.trim().length < 3 || Number.isNaN(s) || Number.isNaN(m) || m <= 0 || s < 0 || s > m) {
-      setError("Enter a title and valid score between 0 and max score.");
+      setError(t("faculty.meErr"));
       return;
     }
     saveResult({
@@ -79,7 +81,7 @@ function FacultyMarksExamsContent() {
       demoBand: demoBand.trim() || "Demo Band",
       publishedLabel: "Just now (Demo)",
     });
-    setFeedback(editingId ? "Result updated (live in Student & Parent portals)." : "Result added (live in Student & Parent portals).");
+    setFeedback(editingId ? t("faculty.meUpdated") : t("faculty.meCreated"));
     resetForm();
   };
 
@@ -87,17 +89,17 @@ function FacultyMarksExamsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Demo Grading CRUD"
-        title="Marks & Examinations"
-        description="Add, update, or remove fictional assessment marks for assigned subjects (placeholder bands only — no official grading rules)."
+        eyebrow={t("faculty.meEyebrow")}
+        title={t("faculty.meTitle")}
+        description={t("faculty.meDesc")}
       />
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title={editingId ? "Edit Demo Mark" : "Add Demo Mark"} className="lg:col-span-5">
+        <SectionCard title={editingId ? t("faculty.meEditTitle") : t("faculty.meNewTitle")} className="lg:col-span-5">
           <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             {error ? <Alert variant="destructive">{error}</Alert> : null}
             {feedback ? <Alert variant="success">{feedback}</Alert> : null}
             <div className="space-y-1">
-              <Label htmlFor="fmex-sub">Subject</Label>
+              <Label htmlFor="fmex-sub">{t("common.subject")}</Label>
               <Select id="fmex-sub" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
                 {facultySubjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.code} · {s.title}</option>
@@ -105,52 +107,52 @@ function FacultyMarksExamsContent() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fmex-title">Assessment Title</Label>
-              <Input id="fmex-title" value={examTitle} onChange={(e) => setExamTitle(e.target.value)} placeholder="e.g., Internal Check 2 (Sample)" />
+              <Label htmlFor="fmex-title">{t("faculty.meTitleLabel")}</Label>
+              <Input id="fmex-title" value={examTitle} onChange={(e) => setExamTitle(e.target.value)} placeholder={t("faculty.meTitlePlaceholder")} />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor="fmex-score">Score</Label>
+                <Label htmlFor="fmex-score">{t("faculty.meScore")}</Label>
                 <Input id="fmex-score" type="number" value={score} onChange={(e) => setScore(e.target.value)} />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="fmex-max">Max Score</Label>
+                <Label htmlFor="fmex-max">{t("faculty.meMaxScore")}</Label>
                 <Input id="fmex-max" type="number" value={maxScore} onChange={(e) => setMaxScore(e.target.value)} />
               </div>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fmex-band">Demo Band Label</Label>
+              <Label htmlFor="fmex-band">{t("faculty.meBand")}</Label>
               <Input id="fmex-band" value={demoBand} onChange={(e) => setDemoBand(e.target.value)} />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button type="submit" variant="secondary">
                 {editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                {editingId ? "Update Mark" : "Save Mark"}
+                {editingId ? t("faculty.meUpdateBtn") : t("faculty.meSaveBtn")}
               </Button>
-              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button> : null}
+              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>{t("common.cancel")}</Button> : null}
             </div>
           </form>
         </SectionCard>
 
-        <SectionCard title={`Assigned Subject Marks (${items.length})`} className="lg:col-span-7">
+        <SectionCard title={tf("faculty.meListTitle", { count: items.length })} className="lg:col-span-7">
           <div className="space-y-3">
             {items.map((item) => (
               <div key={item.id} className="rounded-xl border border-border bg-background/60 p-3.5 space-y-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-secondary">{getSubjectLabel(item.subjectId)}</span>
                   <Badge variant="gold">{item.demoBand}</Badge>
                 </div>
                 <p className="text-sm font-semibold text-foreground">{item.examTitle}</p>
                 <p className="font-mono text-sm font-bold text-foreground">{item.score} / {item.maxScore}</p>
-                <div className="flex items-center gap-2 pt-1">
-                  <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEdit(item)}>
-                    <Pencil className="h-3.5 w-3.5" /> Edit
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Button type="button" variant="outline" size="sm" className="h-9 sm:h-8 text-xs" onClick={() => handleEdit(item)}>
+                    <Pencil className="h-3.5 w-3.5" /> {t("common.edit")}
                   </Button>
                   <ConfirmDeleteButton
                     itemLabel={item.examTitle}
                     onConfirm={() => {
                       deleteResult(item.id);
-                      setFeedback(`Deleted "${item.examTitle}".`);
+                      setFeedback(tf("faculty.asgDeleted", { title: item.examTitle }));
                     }}
                   />
                 </div>

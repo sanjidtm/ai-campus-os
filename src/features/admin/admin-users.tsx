@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { AdminUserRecord, DemoRole } from "@/types";
 
 export function AdminUsersView() {
@@ -25,6 +26,7 @@ export function AdminUsersView() {
 }
 
 function AdminUsersContent() {
+  const { t, tf } = useLocale();
   const { data, saveAdminUser, deleteAdminUser } = usePortalData();
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [displayName, setDisplayName] = React.useState("");
@@ -65,7 +67,7 @@ function AdminUsersContent() {
     setError(null);
     setFeedback(null);
     if (displayName.trim().length < 2 || !email.trim().includes("@")) {
-      setError("Enter a fictional display name and valid demo email (e.g. user@demo.edu).");
+      setError(t("admin.usersErr"));
       return;
     }
     saveAdminUser({
@@ -77,55 +79,65 @@ function AdminUsersContent() {
       status: "active_demo",
       isFictional: true,
     });
-    setFeedback(editingId ? "Demo user updated." : "Fictional demo user created.");
+    setFeedback(editingId ? t("admin.usersUpdated") : t("admin.usersCreated"));
     resetForm();
   };
 
   return (
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
-      <PageHeader eyebrow="Admin Demo CRUD" title="Manage Demo Users" description="Create, edit, search, filter, and delete fictional user entries (no real accounts or passwords)." />
+      <PageHeader eyebrow={t("admin.crudEyebrow")} title={t("admin.usersTitle")} description={t("admin.usersDesc")} />
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title={editingId ? "Edit Demo User" : "Add Demo User"} className="lg:col-span-4">
+        <SectionCard title={editingId ? t("admin.usersEdit") : t("admin.usersAdd")} className="lg:col-span-4">
           <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             {error ? <Alert variant="destructive">{error}</Alert> : null}
             {feedback ? <Alert variant="success">{feedback}</Alert> : null}
-            <div className="space-y-1"><Label htmlFor="au-name">Display Name (Fictional)</Label><Input id="au-name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="Demo User" /></div>
-            <div className="space-y-1"><Label htmlFor="au-email">Demo Email</Label><Input id="au-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="member@demo.edu" /></div>
-            <div className="space-y-1"><Label htmlFor="au-role">Role</Label><Select id="au-role" value={role} onChange={(e) => setRole(e.target.value as DemoRole)}><option value="student">Student</option><option value="parent">Parent</option><option value="faculty">Faculty</option><option value="admin">Admin</option></Select></div>
-            <div className="space-y-1"><Label htmlFor="au-dept">Department Code</Label><Input id="au-dept" value={departmentCode} onChange={(e) => setDepartmentCode(e.target.value)} /></div>
-            <div className="flex gap-2">
-              <Button type="submit" variant="secondary">{editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{editingId ? "Update" : "Create"}</Button>
-              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button> : null}
+            <div className="space-y-1"><Label htmlFor="au-name">{t("admin.usersDisplayName")}</Label><Input id="au-name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="Demo User" /></div>
+            <div className="space-y-1"><Label htmlFor="au-email">{t("admin.usersEmail")}</Label><Input id="au-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="member@demo.edu" /></div>
+            <div className="space-y-1">
+              <Label htmlFor="au-role">{t("admin.usersRole")}</Label>
+              <Select id="au-role" value={role} onChange={(e) => setRole(e.target.value as DemoRole)}>
+                <option value="student">{t("role.student")}</option>
+                <option value="parent">{t("role.parent")}</option>
+                <option value="faculty">{t("role.faculty")}</option>
+                <option value="admin">{t("role.admin")}</option>
+              </Select>
+            </div>
+            <div className="space-y-1"><Label htmlFor="au-dept">{t("admin.usersDeptCode")}</Label><Input id="au-dept" value={departmentCode} onChange={(e) => setDepartmentCode(e.target.value)} /></div>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" variant="secondary">{editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{editingId ? t("common.update") : t("common.create")}</Button>
+              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>{t("common.cancel")}</Button> : null}
             </div>
           </form>
         </SectionCard>
-        <SectionCard title={`Demo Users (${filtered.length})`} className="lg:col-span-8">
+        <SectionCard title={tf("admin.usersListTitle", { count: filtered.length })} className="lg:col-span-8">
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5">
               {(["all", "student", "parent", "faculty", "admin"] as const).map((r) => (
-                <Button key={r} size="sm" variant={roleFilter === r ? "default" : "outline"} className="capitalize h-8 text-xs" onClick={() => setRoleFilter(r)}>{r}</Button>
+                <Button key={r} size="sm" variant={roleFilter === r ? "default" : "outline"} className="h-9 sm:h-8 text-xs" onClick={() => setRoleFilter(r)}>
+                  {r === "all" ? t("common.all") : t(`role.${r}`)}
+                </Button>
               ))}
             </div>
-            <div className="relative sm:w-48">
+            <div className="relative w-full sm:w-48">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input type="search" placeholder="Search..." value={query} onChange={(e) => setQuery(e.target.value)} className="pl-8 h-8 text-xs" />
+              <Input type="search" aria-label={t("common.search")} placeholder={t("common.search")} value={query} onChange={(e) => setQuery(e.target.value)} className="pl-8 h-9 sm:h-8 text-xs" />
             </div>
           </div>
           <div className="space-y-2.5">
             {filtered.map((u) => (
               <div key={u.id} className="flex flex-col justify-between gap-2 rounded-lg border border-border bg-background/60 p-3 sm:flex-row sm:items-center">
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-foreground">{u.displayName}</p>
-                    <Badge variant="teal" className="capitalize">{u.role}</Badge>
+                    <Badge variant="teal">{t(`role.${u.role}`)}</Badge>
                     <span className="font-mono text-[11px] text-muted-foreground">{u.departmentCode}</span>
                   </div>
-                  <p className="font-mono text-xs text-secondary">{u.email}</p>
+                  <p className="font-mono text-xs text-secondary break-all">{u.email}</p>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEdit(u)}><Pencil className="h-3.5 w-3.5" /> Edit</Button>
-                  <ConfirmDeleteButton itemLabel={u.displayName} onConfirm={() => { deleteAdminUser(u.id); setFeedback(`Deleted "${u.displayName}".`); }} />
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <Button type="button" variant="outline" size="sm" className="h-9 sm:h-8 text-xs" onClick={() => handleEdit(u)}><Pencil className="h-3.5 w-3.5" /> {t("common.edit")}</Button>
+                  <ConfirmDeleteButton itemLabel={u.displayName} onConfirm={() => { deleteAdminUser(u.id); setFeedback(tf("faculty.asgDeleted", { title: u.displayName })); }} />
                 </div>
               </div>
             ))}

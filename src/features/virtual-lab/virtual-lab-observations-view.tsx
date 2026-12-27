@@ -8,9 +8,11 @@ import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { MiniBarChart } from "@/components/shared/mini-bar-chart";
 import { PageHeader } from "@/components/shared/page-header";
+import { ResponsiveTableRegion } from "@/components/shared/responsive-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
+import { useLocale } from "@/i18n/use-locale";
 import { escapeCsvCell } from "@/lib/ohms-law";
 
 const LAB_ROLES = ["student", "faculty", "admin"] as const;
@@ -24,6 +26,7 @@ export function VirtualLabObservationsView() {
 }
 
 function VirtualLabObservationsContent() {
+  const { t, tf } = useLocale();
   const { state, deleteObservation } = useVirtualLab();
   const maxCurrent = state.observations.reduce((m, r) => Math.max(m, r.currentA), 0.01);
 
@@ -54,16 +57,16 @@ function VirtualLabObservationsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Derived From Simulator Actions"
-        title="Observation Records"
-        description="View recorded Ohm's Law rows, inspect the live current bar chart, delete entries with confirmation, or export CSV."
+        eyebrow={t("lab.obsEyebrow")}
+        title={t("lab.obsTitle")}
+        description={t("lab.obsDesc")}
         actions={
           <>
             <Button variant="default" size="sm" disabled={state.observations.length === 0} onClick={handleDownloadCsv}>
-              <Download className="h-4 w-4" /> Export CSV
+              <Download className="h-4 w-4" /> {t("lab.obsExportCsv")}
             </Button>
             <Link href="/virtual-lab/simulator/ohms-law" className={buttonClasses({ variant: "outline", size: "sm" })}>
-              <Play className="h-3.5 w-3.5" /> Open Simulator
+              <Play className="h-3.5 w-3.5" /> {t("lab.obsOpenSim")}
             </Link>
           </>
         }
@@ -72,19 +75,19 @@ function VirtualLabObservationsContent() {
       {state.observations.length === 0 ? (
         <EmptyState
           icon={<ClipboardList className="h-6 w-6 text-secondary" />}
-          title="No observations recorded yet"
-          description="Launch the Ohm's Law Simulator and click Record Observation Row to populate your demo lab table and CSV export."
+          title={t("lab.obsEmptyTitle")}
+          description={t("lab.obsEmptyDesc")}
           action={
             <Link href="/virtual-lab/simulator/ohms-law" className={buttonClasses({ variant: "secondary", size: "sm" })}>
-              <Play className="h-4 w-4" /> Launch Ohm&apos;s Law Sim
+              <Play className="h-4 w-4" /> {t("lab.launchSimBtn")}
             </Link>
           }
         />
       ) : (
         <>
-          <SectionCard title="Recorded Current Distribution">
+          <SectionCard title={t("lab.obsChartTitle")}>
             <MiniBarChart
-              ariaLabel="Recorded Ohm's Law current observations"
+              ariaLabel={t("lab.obsChartAria")}
               data={state.observations.map((row) => ({
                 id: row.id,
                 label: `V=${row.voltageV}V · R=${row.resistanceOhm}Ω`,
@@ -97,8 +100,8 @@ function VirtualLabObservationsContent() {
             />
           </SectionCard>
 
-          <SectionCard title={`Observation Table (${state.observations.length})`}>
-            <div className="overflow-x-auto">
+          <SectionCard title={tf("lab.obsTableTitle", { count: state.observations.length })}>
+            <ResponsiveTableRegion label={tf("common.tableScrollRegionAria", { label: t("lab.obsTitle") })}>
               <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
@@ -107,8 +110,8 @@ function VirtualLabObservationsContent() {
                     <th className="py-2.5 px-3 font-semibold">I (A)</th>
                     <th className="py-2.5 px-3 font-semibold">I (mA)</th>
                     <th className="py-2.5 px-3 font-semibold">P (W)</th>
-                    <th className="py-2.5 px-3 font-semibold">Note / Time</th>
-                    <th className="py-2.5 pl-3 font-semibold">Action</th>
+                    <th className="py-2.5 px-3 font-semibold">{t("lab.obsColNoteTime")}</th>
+                    <th className="py-2.5 pl-3 font-semibold">{t("common.actions")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -133,7 +136,7 @@ function VirtualLabObservationsContent() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ResponsiveTableRegion>
           </SectionCard>
         </>
       )}

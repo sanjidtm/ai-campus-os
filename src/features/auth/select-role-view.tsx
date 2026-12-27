@@ -32,12 +32,12 @@ const ROLE_ICONS: Record<DemoRole, React.ComponentType<{ className?: string }>> 
 export function SelectRoleView() {
   const router = useRouter();
   const { session, signInWithRole, signOut } = useDemoSession();
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
   const [selectedFeedback, setSelectedFeedback] = React.useState<string | null>(null);
 
   const handleSelectRole = (role: DemoRole, destination: string, displayName: string) => {
     signInWithRole(role);
-    setSelectedFeedback(`Switched demo session to ${displayName}. Opening ${destination}...`);
+    setSelectedFeedback(tf("auth.roleSelectedBody", { name: displayName, dest: destination }));
     router.push(destination);
   };
 
@@ -46,9 +46,9 @@ export function SelectRoleView() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Milestone 2 · Role Selection"
-        title="Select a Fictional Demo Role"
-        description="Switch instantly between Student, Parent, Faculty, and Admin personas to inspect role-aware navigation and protected route shell guards."
+        eyebrow={t("auth.selectEyebrow")}
+        title={t("auth.selectTitle")}
+        description={t("auth.selectDesc")}
         actions={
           <>
             <Link href="/login" className={buttonClasses({ variant: "outline" })}>
@@ -64,18 +64,18 @@ export function SelectRoleView() {
         }
       />
 
-      <Alert variant="warning" title="Demo Role Switching Notice">
+      <Alert variant="warning" title={t("auth.selectNoticeTitle")}>
         {t("auth.demoGuardNotice")}
       </Alert>
 
       {selectedFeedback ? (
-        <Alert variant="success" title="Role Selected">
+        <Alert variant="success" title={t("auth.roleSelectedTitle")}>
           {selectedFeedback}
         </Alert>
       ) : null}
 
       <section
-        aria-label="Fictional demo roles"
+        aria-label={t("auth.rolesAria")}
         className="grid gap-5 md:grid-cols-2"
       >
         {DEMO_ACCOUNTS.map((account) => {
@@ -104,9 +104,9 @@ export function SelectRoleView() {
                       </CardDescription>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    {isCurrent ? <Badge variant="success">Active</Badge> : null}
-                    <Badge variant={account.accentTone}>{account.shortLabel}</Badge>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {isCurrent ? <Badge variant="success">{t("badge.active")}</Badge> : null}
+                    <Badge variant={account.accentTone}>{t(`role.${account.role}`)}</Badge>
                   </div>
                 </div>
               </CardHeader>
@@ -117,7 +117,7 @@ export function SelectRoleView() {
                 </p>
                 <div className="space-y-1.5">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                    Permitted Route Shells (Demo Guard)
+                    {t("auth.permittedRoutes")}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {account.accessibleRoutes.map((route) => (
@@ -142,8 +142,8 @@ export function SelectRoleView() {
                   }
                 >
                   {isCurrent
-                    ? `Open ${account.shortLabel} Shell`
-                    : `Enter as ${account.shortLabel}`}
+                    ? tf("auth.openAsRole", { role: t(`role.${account.role}`) })
+                    : tf("auth.enterAsRole", { role: t(`role.${account.role}`) })}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </CardFooter>

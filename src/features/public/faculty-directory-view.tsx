@@ -41,39 +41,37 @@ export function FacultyDirectoryView() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
       <PageHeader
-        eyebrow="Fictional Demo Profiles Only"
+        eyebrow={t("facultyDir.eyebrow")}
         title={t("faculty.title")}
         description={t("faculty.subtitle")}
       />
 
-      <Alert variant="warning" title="No Real Staff Identities">
-        Every entry below is an explicitly fictional placeholder persona using{" "}
-        <code>@demo.edu</code> addresses. Real faculty names, designations, emails, and
-        office hours must only be added after institutional verification in Phase 2.
+      <Alert variant="warning" title={t("facultyDir.noticeTitle")}>
+        {t("facultyDir.noticeBody")}
       </Alert>
 
       <div className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-12">
-        <div className="relative sm:col-span-7">
+        <div className="relative sm:col-span-6 lg:col-span-7">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
             type="search"
-            aria-label="Search fictional faculty profiles"
-            placeholder="Search persona, role, or specialization..."
+            aria-label={t("facultyDir.searchAria")}
+            placeholder={t("facultyDir.searchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="pl-9"
           />
         </div>
-        <div className="sm:col-span-4">
+        <div className="sm:col-span-4 lg:col-span-3">
           <Select
-            aria-label="Filter by specialization"
+            aria-label={t("facultyDir.specAria")}
             value={specialization}
             onChange={(event) => setSpecialization(event.target.value)}
           >
-            <option value="all">All Specializations</option>
+            <option value="all">{t("facultyDir.allSpecs")}</option>
             {specializations.map((spec) => (
               <option key={spec} value={spec}>
                 {spec}
@@ -81,17 +79,17 @@ export function FacultyDirectoryView() {
             ))}
           </Select>
         </div>
-        <div className="sm:col-span-1 flex items-center">
+        <div className="sm:col-span-2 flex items-center">
           <Button
             variant="ghost"
             size="sm"
-            className="w-full"
+            className="w-full h-10 sm:h-9"
             onClick={() => {
               setQuery("");
               setSpecialization("all");
             }}
           >
-            Clear
+            {t("common.clear")}
           </Button>
         </div>
       </div>
@@ -99,8 +97,8 @@ export function FacultyDirectoryView() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<UserRound className="h-5 w-5" />}
-          title="No matching fictional profiles"
-          description="Try clearing your search or selecting All Specializations."
+          title={t("facultyDir.emptyTitle")}
+          description={t("facultyDir.emptyDesc")}
           action={
             <Button
               variant="outline"
@@ -110,7 +108,7 @@ export function FacultyDirectoryView() {
                 setSpecialization("all");
               }}
             >
-              Reset Filters
+              {t("common.resetFilters")}
             </Button>
           }
         />
@@ -119,25 +117,23 @@ export function FacultyDirectoryView() {
           {filtered.map((profile) => (
             <Card key={profile.id} className="flex flex-col justify-between">
               <CardHeader>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white"
-                      aria-hidden="true"
-                    >
-                      {profile.avatarInitials}
-                    </div>
-                    <div>
-                      <CardTitle className="text-base">{profile.displayLabel}</CardTitle>
-                      <CardDescription className="text-xs">
-                        {profile.roleTitle}
-                      </CardDescription>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <div
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white"
+                    aria-hidden="true"
+                  >
+                    {profile.avatarInitials}
+                  </div>
+                  <div className="min-w-0">
+                    <CardTitle className="text-base">{profile.displayLabel}</CardTitle>
+                    <CardDescription className="text-xs">
+                      {profile.roleTitle}
+                    </CardDescription>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   <Badge variant="gold" className="text-[10px]">
-                    Fictional Demo
+                    {t("facultyDir.fictionalBadge")}
                   </Badge>
                   <Badge variant="teal" className="text-[11px]">
                     {profile.specialization}
@@ -147,7 +143,7 @@ export function FacultyDirectoryView() {
               <CardContent className="space-y-2 text-xs text-muted-foreground">
                 <p>{profile.departmentName}</p>
                 <p>{profile.availabilityLabel}</p>
-                <p className="flex items-center gap-1.5 font-mono text-secondary pt-1">
+                <p className="flex items-center gap-1.5 font-mono text-secondary pt-1 break-all">
                   <Mail className="h-3.5 w-3.5 shrink-0" />
                   {profile.demoEmail}
                 </p>

@@ -9,6 +9,7 @@ import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function ParentFeesView() {
   return (
@@ -19,6 +20,7 @@ export function ParentFeesView() {
 }
 
 function ParentFeesContent() {
+  const { t, tf } = useLocale();
   const { data } = usePortalData();
 
   return (
@@ -26,15 +28,16 @@ function ParentFeesContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Demo Status Only · No Payments"
-        title="Fees Demo Status"
-        description={`Placeholder fee line items for ${data.studentProfile.displayName} (${data.studentProfile.registerCode}).`}
+        eyebrow={t("parent.feesEyebrow")}
+        title={t("parent.feesTitle")}
+        description={tf("parent.feesDesc", {
+          student: data.studentProfile.displayName,
+          code: data.studentProfile.registerCode,
+        })}
       />
 
-      <Alert variant="warning" title="Real Payments Disabled in Phase 1">
-        This screen shows <strong>placeholder fee statuses only</strong>. No real payment
-        gateway is connected, no card/bank details are collected, and no official fee
-        amounts are claimed.
+      <Alert variant="warning" title={t("parent.feesAlertTitle")}>
+        {t("parent.feesAlertBody")}
       </Alert>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -42,7 +45,7 @@ function ParentFeesContent() {
           <Card key={fee.id} className="flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
-                <Wallet className="h-4 w-4 text-secondary" />
+                <Wallet className="h-4 w-4 shrink-0 text-secondary" />
                 <Badge
                   variant={
                     fee.status === "paid_demo"
@@ -53,10 +56,10 @@ function ParentFeesContent() {
                   }
                 >
                   {fee.status === "paid_demo"
-                    ? "Paid (Demo)"
+                    ? t("parent.feesPaid")
                     : fee.status === "due_demo"
-                      ? "Due (Demo)"
-                      : "Upcoming (Demo)"}
+                      ? t("parent.feesDue")
+                      : t("parent.feesUpcoming")}
                 </Badge>
               </div>
               <CardTitle className="mt-2">{fee.title}</CardTitle>
@@ -73,11 +76,11 @@ function ParentFeesContent() {
                   disabled
                   variant="outline"
                   size="sm"
-                  className="w-full"
-                  title="Payments are disabled in Phase 1 DEMO MODE"
+                  className="w-full h-auto py-2 whitespace-normal"
+                  title={t("parent.feesDisabledTitle")}
                 >
-                  <Lock className="h-3.5 w-3.5" />
-                  Demo Only — Payments Disabled
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
+                  <span>{t("parent.feesDisabledBtn")}</span>
                 </Button>
               ) : null}
             </CardContent>

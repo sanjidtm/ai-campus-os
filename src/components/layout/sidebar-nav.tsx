@@ -93,12 +93,20 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
 
   const roleNavItems = session ? getRoleNavItems(session.role) : [];
 
+  const translateBadge = (badge: string) => {
+    if (badge === "Demo") return t("badge.demo");
+    if (badge === "Live") return t("badge.live");
+    if (badge === "Meta") return t("badge.meta");
+    return badge;
+  };
+
   const renderLink = (item: NavItem, muted = false) => {
     const Icon = NAV_ICONS[item.icon];
     const isActive = item.exactMatch
       ? pathname === item.href
       : !item.href.includes("#") &&
         (pathname === item.href || pathname.startsWith(`${item.href}/`));
+    const badgeText = item.badge ? translateBadge(item.badge) : null;
 
     return (
       <Link
@@ -108,7 +116,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
         aria-current={isActive ? "page" : undefined}
         title={
           collapsed
-            ? `${t(item.labelKey)}${item.badge ? ` (${item.badge})` : ""}`
+            ? `${t(item.labelKey)}${badgeText ? ` (${badgeText})` : ""}`
             : undefined
         }
         className={cn(
@@ -131,9 +139,9 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
           />
           {!collapsed ? <span className="truncate">{t(item.labelKey)}</span> : null}
         </span>
-        {!collapsed && item.badge ? (
-          <Badge className="border-white/15 bg-white/10 px-1.5 py-0 text-[10px] text-sidebar-foreground/85">
-            {item.badge}
+        {!collapsed && badgeText ? (
+          <Badge className="border-white/15 bg-white/10 px-1.5 py-0 text-[10px] text-sidebar-foreground/85 shrink-0">
+            {badgeText}
           </Badge>
         ) : null}
       </Link>
@@ -142,7 +150,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
 
   return (
     <nav
-      aria-label="Main navigation"
+      aria-label={t("common.mainNavAria")}
       className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4"
     >
       {session ? (

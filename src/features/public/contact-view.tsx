@@ -23,7 +23,7 @@ interface EnquiryErrors {
 }
 
 export function ContactView() {
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [topic, setTopic] = React.useState("pilot");
@@ -37,18 +37,18 @@ export function ContactView() {
 
     const nextErrors: EnquiryErrors = {};
     if (name.trim().length < 2) {
-      nextErrors.name = "Please enter a sample name (at least 2 characters).";
+      nextErrors.name = t("contactPage.errName");
     }
     if (!email.trim()) {
-      nextErrors.email = "Please enter a sample email address.";
+      nextErrors.email = t("contactPage.errEmailRequired");
     } else if (!EMAIL_PATTERN.test(email.trim())) {
-      nextErrors.email = "Please enter a valid email address format.";
+      nextErrors.email = t("contactPage.errEmailInvalid");
     }
     if (!topic) {
-      nextErrors.topic = "Please select an enquiry topic.";
+      nextErrors.topic = t("contactPage.errTopic");
     }
     if (message.trim().length < 15) {
-      nextErrors.message = "Please enter a message of at least 15 characters.";
+      nextErrors.message = t("contactPage.errMessage");
     }
 
     setErrors(nextErrors);
@@ -65,99 +65,79 @@ export function ContactView() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
       <PageHeader
-        eyebrow="Demo Contact · No Data Stored"
+        eyebrow={t("contactPage.eyebrow")}
         title={t("contact.title")}
         description={t("contact.subtitle")}
       />
 
-      <Alert variant="warning" title="Phase 1 Demo Enquiry Notice">
-        Do not enter real personal, confidential, or sensitive details. Submitting this
-        form validates fields in the browser only — <strong>no enquiry is sent, emailed,
-        or stored</strong>.
+      <Alert variant="warning" title={t("contactPage.noticeTitle")}>
+        {t("contactPage.noticeBody")}
       </Alert>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5">
           <CardHeader>
-            <CardTitle>Campus Placeholder Details</CardTitle>
-            <CardDescription>
-              Official address, phone numbers, and verified emails will be supplied in Phase 2.
-            </CardDescription>
+            <CardTitle>{t("contactPage.detailsTitle")}</CardTitle>
+            <CardDescription>{t("contactPage.detailsDesc")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
               <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-sky-200" />
-              <div>
-                <p className="font-semibold text-foreground">
-                  {INSTITUTION_CONFIG.name}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {INSTITUTION_CONFIG.university}
-                </p>
+              <div className="min-w-0">
+                <p className="font-semibold text-foreground">{INSTITUTION_CONFIG.name}</p>
+                <p className="text-xs text-muted-foreground">{INSTITUTION_CONFIG.university}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-              <div>
-                <p className="font-semibold text-foreground">Campus Address (Placeholder)</p>
-                <p className="text-xs text-muted-foreground">
-                  To be configured with verified institutional address in Phase 2.
-                </p>
+              <div className="min-w-0">
+                <p className="font-semibold text-foreground">{t("contactPage.addressLabel")}</p>
+                <p className="text-xs text-muted-foreground">{t("contactPage.addressPlaceholder")}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-              <div>
-                <p className="font-semibold text-foreground">Demo Reference Address</p>
-                <p className="font-mono text-xs text-secondary">demo-enquiry@demo.edu</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Non-operational placeholder only.
-                </p>
+              <div className="min-w-0">
+                <p className="font-semibold text-foreground">{t("contactPage.emailRefLabel")}</p>
+                <p className="font-mono text-xs text-secondary break-all">demo-enquiry@demo.edu</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{t("contactPage.emailRefNote")}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5 rounded-lg border border-accent/40 bg-accent/15 p-3 text-xs text-muted-foreground">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6F14] dark:text-[#F4D285]" />
-              <p>
-                No official phone numbers or staff email addresses are invented in Phase 1.
-              </p>
+              <p>{t("contactPage.noPhonesNote")}</p>
             </div>
           </CardContent>
         </Card>
 
         <Card className="lg:col-span-7">
           <CardHeader>
-            <CardTitle>Send a Demo Enquiry</CardTitle>
-            <CardDescription>
-              Tests client-side validation and confirmation UI without submitting any data.
-            </CardDescription>
+            <CardTitle>{t("contactPage.formTitle")}</CardTitle>
+            <CardDescription>{t("contactPage.formDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {submittedRef ? (
-                <Alert variant="success" title="Demo Enquiry Validated (Not Sent)">
+                <Alert variant="success" title={t("contactPage.successTitle")}>
                   <div className="space-y-1">
                     <p className="flex items-center gap-1.5 font-medium text-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
-                      Thank you — your form passed demo validation.
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                      {t("contactPage.successHeading")}
                     </p>
-                    <p>
-                      No real enquiry was submitted or saved. Inputs were cleared
-                      immediately (preview reference:{" "}
-                      <span className="font-mono font-semibold">{submittedRef}</span>).
-                    </p>
+                    <p>{tf("contactPage.successBody", { ref: submittedRef })}</p>
                   </div>
                 </Alert>
               ) : null}
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="contact-name">Your Name (Use Fictional)</Label>
+                  <Label htmlFor="contact-name">{t("contactPage.nameLabel")}</Label>
                   <Input
                     id="contact-name"
-                    placeholder="Demo Visitor"
+                    placeholder={t("contactPage.namePlaceholder")}
                     value={name}
                     hasError={Boolean(errors.name)}
                     aria-describedby={errors.name ? "contact-name-error" : undefined}
@@ -174,11 +154,11 @@ export function ContactView() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="contact-email">Sample Email</Label>
+                  <Label htmlFor="contact-email">{t("contactPage.emailLabel")}</Label>
                   <Input
                     id="contact-email"
                     type="email"
-                    placeholder="visitor@demo.edu"
+                    placeholder={t("contactPage.emailPlaceholder")}
                     value={email}
                     hasError={Boolean(errors.email)}
                     aria-describedby={errors.email ? "contact-email-error" : undefined}
@@ -196,7 +176,7 @@ export function ContactView() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="contact-topic">Enquiry Topic</Label>
+                <Label htmlFor="contact-topic">{t("contactPage.topicLabel")}</Label>
                 <Select
                   id="contact-topic"
                   value={topic}
@@ -206,10 +186,10 @@ export function ContactView() {
                     if (errors.topic) setErrors((prev) => ({ ...prev, topic: undefined }));
                   }}
                 >
-                  <option value="pilot">Pilot Department Overview (Demo)</option>
-                  <option value="academics">Academics Template Feedback</option>
-                  <option value="portal">Role Portals & Demo Auth</option>
-                  <option value="general">General Prototype Feedback</option>
+                  <option value="pilot">{t("contactPage.topicPilot")}</option>
+                  <option value="academics">{t("contactPage.topicAcademics")}</option>
+                  <option value="portal">{t("contactPage.topicPortal")}</option>
+                  <option value="general">{t("contactPage.topicGeneral")}</option>
                 </Select>
                 {errors.topic ? (
                   <p role="alert" className="text-xs font-medium text-danger">
@@ -219,11 +199,11 @@ export function ContactView() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="contact-message">Demo Message</Label>
+                <Label htmlFor="contact-message">{t("contactPage.messageLabel")}</Label>
                 <Textarea
                   id="contact-message"
                   rows={4}
-                  placeholder="Write a sample enquiry message (at least 15 characters, no real personal data)..."
+                  placeholder={t("contactPage.messagePlaceholder")}
                   value={message}
                   hasError={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
@@ -243,7 +223,7 @@ export function ContactView() {
 
               <Button type="submit" variant="default">
                 <Send className="h-4 w-4" />
-                Validate Demo Enquiry
+                {t("contactPage.submitBtn")}
               </Button>
             </form>
           </CardContent>

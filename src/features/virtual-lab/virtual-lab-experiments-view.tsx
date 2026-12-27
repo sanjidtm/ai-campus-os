@@ -13,6 +13,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LAB_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -25,6 +26,7 @@ export function VirtualLabExperimentsView() {
 }
 
 function VirtualLabExperimentsContent() {
+  const { t } = useLocale();
   const { experiments } = useVirtualLab();
   const [query, setQuery] = React.useState("");
   const [subject, setSubject] = React.useState("all");
@@ -34,6 +36,9 @@ function VirtualLabExperimentsContent() {
 
   const subjects = React.useMemo(() => Array.from(new Set(experiments.map((e) => e.subjectCode))), [experiments]);
   const semesters = React.useMemo(() => Array.from(new Set(experiments.map((e) => e.semesterLabel))), [experiments]);
+
+  const diffLabel = (d: "beginner" | "intermediate" | "advanced") =>
+    d === "beginner" ? t("status.beginner") : d === "intermediate" ? t("status.intermediate") : t("status.advanced");
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -60,43 +65,43 @@ function VirtualLabExperimentsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Configurable Pilot Templates"
-        title="Experiment Catalogue"
-        description="Only Ohm's Law includes a working simulator in Phase 1. All other entries are honestly labelled preview/instructions only."
+        eyebrow={t("lab.catEyebrow")}
+        title={t("lab.catTitle")}
+        description={t("lab.catDesc")}
       />
 
       <div className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="relative lg:col-span-2">
+        <div className="relative sm:col-span-2 lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" aria-label="Search experiments" placeholder="Search title, category..." value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9" />
+          <Input type="search" aria-label={t("lab.catSearchAria")} placeholder={t("lab.catSearchPlaceholder")} value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9" />
         </div>
-        <Select aria-label="Filter by subject" value={subject} onChange={(e) => setSubject(e.target.value)}>
-          <option value="all">All Subjects</option>
+        <Select aria-label={t("student.filterSubAria")} value={subject} onChange={(e) => setSubject(e.target.value)}>
+          <option value="all">{t("student.allSubjects")}</option>
           {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
         </Select>
-        <Select aria-label="Filter by semester" value={semester} onChange={(e) => setSemester(e.target.value)}>
-          <option value="all">All Semesters</option>
+        <Select aria-label={t("common.semester")} value={semester} onChange={(e) => setSemester(e.target.value)}>
+          <option value="all">{t("library.allSemesters")}</option>
           {semesters.map((s) => <option key={s} value={s}>{s}</option>)}
         </Select>
-        <Select aria-label="Filter by difficulty" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-          <option value="all">All Levels</option>
-          <option value="beginner">Beginner</option>
-          <option value="intermediate">Intermediate</option>
-          <option value="advanced">Advanced</option>
+        <Select aria-label={t("lab.catAllLevels")} value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
+          <option value="all">{t("lab.catAllLevels")}</option>
+          <option value="beginner">{t("status.beginner")}</option>
+          <option value="intermediate">{t("status.intermediate")}</option>
+          <option value="advanced">{t("status.advanced")}</option>
         </Select>
-        <Select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="all">All Statuses</option>
-          <option value="simulator_ready">Live Simulator</option>
-          <option value="instructions_only">Preview Only</option>
+        <Select aria-label={t("lab.catAllStatuses")} value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="all">{t("lab.catAllStatuses")}</option>
+          <option value="simulator_ready">{t("lab.catLiveSim")}</option>
+          <option value="instructions_only">{t("common.previewOnly")}</option>
         </Select>
       </div>
 
       {filtered.length === 0 ? (
         <EmptyState
           icon={<Search className="h-5 w-5" />}
-          title="No matching experiments"
-          description="Clear search or reset catalogue filters."
-          action={<Button variant="outline" size="sm" onClick={reset}>Reset Filters</Button>}
+          title={t("lab.catEmptyTitle")}
+          description={t("lab.catEmptyDesc")}
+          action={<Button variant="outline" size="sm" onClick={reset}>{t("common.resetFilters")}</Button>}
         />
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -107,32 +112,32 @@ function VirtualLabExperimentsContent() {
                 <CardHeader>
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="font-mono text-xs text-secondary">{exp.subjectCode}</span>
-                    <div className="flex gap-1">
-                      <Badge variant="outline" className="capitalize text-[10px]">{exp.difficulty}</Badge>
+                    <div className="flex flex-wrap gap-1">
+                      <Badge variant="outline" className="text-[10px]">{diffLabel(exp.difficulty)}</Badge>
                       <Badge variant={isLive ? "success" : "gold"} className="text-[10px]">
-                        {isLive ? "Working Sim" : "Preview Only"}
+                        {isLive ? t("lab.catWorkingSim") : t("common.previewOnly")}
                       </Badge>
                     </div>
                   </div>
                   <CardTitle className="mt-2 text-base">{exp.title}</CardTitle>
                   <CardDescription className="text-xs">
                     {exp.category} · {exp.semesterLabel}
-                    {exp.sourceOrigin === "admin_metadata" ? " · Admin Synced" : ""}
+                    {exp.sourceOrigin === "admin_metadata" ? ` · ${t("library.adminSynced")}` : ""}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <p className="text-xs text-muted-foreground leading-relaxed">{exp.summary}</p>
                   <div className="flex flex-wrap gap-2">
                     <Link href={`/virtual-lab/experiment/${exp.id}`} className={buttonClasses({ variant: "outline", size: "sm" })}>
-                      Instructions
+                      {t("lab.catInstructionsBtn")}
                     </Link>
                     {isLive ? (
                       <Link href={exp.simulatorRoute!} className={buttonClasses({ variant: "secondary", size: "sm" })}>
-                        <Play className="h-3.5 w-3.5" /> Launch Sim
+                        <Play className="h-3.5 w-3.5" /> {t("lab.catLaunchBtn")}
                       </Link>
                     ) : (
-                      <Button size="sm" variant="ghost" disabled title="Simulator not available in Phase 1">
-                        <Lock className="h-3.5 w-3.5" /> Preview Only
+                      <Button size="sm" variant="ghost" disabled title={t("lab.catUnavailableTitle")}>
+                        <Lock className="h-3.5 w-3.5" /> {t("common.previewOnly")}
                       </Button>
                     )}
                   </div>

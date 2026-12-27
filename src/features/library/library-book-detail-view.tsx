@@ -17,6 +17,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useLibraryData } from "@/features/library/library-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LIBRARY_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -33,6 +34,7 @@ export function LibraryBookDetailView({ resourceId }: { resourceId: string }) {
 }
 
 function LibraryBookDetailContent({ resourceId }: { resourceId: string }) {
+  const { t } = useLocale();
   const { getResourceById, state, toggleBookmarkResource, toggleReadingList } =
     useLibraryData();
   const resource = getResourceById(resourceId);
@@ -43,11 +45,11 @@ function LibraryBookDetailContent({ resourceId }: { resourceId: string }) {
         <DemoModeBanner />
         <EmptyState
           icon={<BookOpen className="h-6 w-6 text-secondary" />}
-          title="Sample resource not found"
-          description="This resource ID does not match the current demo catalogue."
+          title={t("library.detailNotFoundTitle")}
+          description={t("library.detailNotFoundDesc")}
           action={
             <Link href="/library/catalogue" className={buttonClasses({ variant: "default", size: "sm" })}>
-              <ArrowLeft className="h-4 w-4" /> Back to Catalogue
+              <ArrowLeft className="h-4 w-4" /> {t("library.backToCatalogue")}
             </Link>
           }
         />
@@ -64,12 +66,12 @@ function LibraryBookDetailContent({ resourceId }: { resourceId: string }) {
 
       <div className="flex flex-wrap items-center gap-2">
         <Link href="/library/catalogue" className={buttonClasses({ variant: "ghost", size: "sm" })}>
-          <ArrowLeft className="h-4 w-4" /> Back to Catalogue
+          <ArrowLeft className="h-4 w-4" /> {t("library.backToCatalogue")}
         </Link>
       </div>
 
       <PageHeader
-        eyebrow={`${resource.subjectCode} · ${resource.language} · Fictional Sample`}
+        eyebrow={`${resource.subjectCode} · ${resource.language} · ${t("common.fictionalData")}`}
         title={resource.title}
         description={resource.summary}
         actions={
@@ -80,7 +82,7 @@ function LibraryBookDetailContent({ resourceId }: { resourceId: string }) {
               onClick={() => toggleBookmarkResource(resource.id)}
             >
               <Bookmark className="h-4 w-4" />
-              {isBookmarked ? "Bookmarked" : "Bookmark"}
+              {isBookmarked ? t("library.bookmarked") : t("library.bookmark")}
             </Button>
             <Button
               variant={inReadingList ? "default" : "outline"}
@@ -88,37 +90,37 @@ function LibraryBookDetailContent({ resourceId }: { resourceId: string }) {
               onClick={() => toggleReadingList(resource.id)}
             >
               <ListPlus className="h-4 w-4" />
-              {inReadingList ? "In Reading List" : "Add to Reading List"}
+              {inReadingList ? t("library.inReadingList") : t("library.addReadingList")}
             </Button>
           </>
         }
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title="Resource Metadata (Demo)" className="lg:col-span-5">
+        <SectionCard title={t("library.metaTitle")} className="lg:col-span-5">
           <dl className="divide-y divide-border rounded-lg border border-border bg-background/60 text-sm">
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Author Placeholder</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("library.authorPlaceholder")}</dt>
               <dd className="text-right font-medium text-foreground">{resource.authorLabel}</dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Subject / Dept</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("library.subjectDept")}</dt>
               <dd className="font-mono text-xs text-secondary">
                 {resource.subjectCode} · {resource.departmentCode}
               </dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Semester / Type</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("library.semesterType")}</dt>
               <dd className="text-xs text-foreground capitalize">
                 {resource.semesterLabel} · {resource.resourceType.replace("_", " ")}
               </dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Language</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("common.language")}</dt>
               <dd className="text-xs text-foreground">{resource.language}</dd>
             </div>
-            <div className="flex justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Demo Status</dt>
+            <div className="flex flex-wrap justify-between gap-2 px-3.5 py-2.5">
+              <dt className="text-muted-foreground">{t("library.demoStatus")}</dt>
               <dd>
                 <Badge variant="success">{resource.availabilityLabel}</Badge>
               </dd>
@@ -130,20 +132,20 @@ function LibraryBookDetailContent({ resourceId }: { resourceId: string }) {
               href={`/library/pdf-viewer?id=${resource.id}&page=1`}
               className={buttonClasses({ variant: "default" })}
             >
-              <FileText className="h-4 w-4" /> Open Sample PDF Viewer
+              <FileText className="h-4 w-4" /> {t("library.openPdfViewer")}
             </Link>
             <Link
               href="/library/ai-chat"
               className={buttonClasses({ variant: "secondary" })}
             >
-              <Bot className="h-4 w-4" /> Ask Sample AI Chat
+              <Bot className="h-4 w-4" /> {t("library.askSampleChat")}
             </Link>
           </div>
         </SectionCard>
 
         <SectionCard
-          title="Chapters & Sample Sections"
-          description="Click any section to open that exact page inside the sample PDF viewer."
+          title={t("library.chaptersTitle")}
+          description={t("library.chaptersDesc")}
           className="lg:col-span-7"
         >
           <div className="space-y-2.5">

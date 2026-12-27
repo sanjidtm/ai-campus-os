@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 7 (AI Virtual Lab) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 8 (Localization & Mobile Refinement) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -50,7 +50,7 @@ src/
 │   └── not-found.tsx         # Branded 404 page
 ├── components/
 │   ├── ui/                   # Accessible reusable UI primitives (Button, Card, Badge, Input, etc.)
-│   ├── shared/               # Cross-app blocks (DemoModeBanner, CampusHeroVisual, ThemeToggle, LanguageToggle, etc.)
+│   ├── shared/               # Cross-app blocks (DemoModeBanner, CampusHeroVisual, ConfirmDeleteButton, ResponsiveTableRegion, etc.)
 │   └── layout/               # AppShell router switch, PublicShell (top nav + footer), SidebarNav, TopHeader
 ├── config/                   # Configurable institution, pilot department, site, portal shells & navigation
 ├── data/                     # Fictional demo accounts, public demo data & shared portal dataset
@@ -65,7 +65,7 @@ src/
 │   ├── admin/                # Milestone 5 Central Admin Portal views (12 screens)
 │   ├── library/              # Milestone 6 AI Digital Library store & views (6 screens)
 │   └── virtual-lab/          # Milestone 7 AI Virtual Lab store, SVGs & views (7 screens)
-├── i18n/                     # English (`en`) and Malayalam (`ml`) dictionaries & locale provider
+├── i18n/                     # Modular EN/ML dictionaries (`dictionaries/modules/*.ts`), `tf()` interpolation & locale provider
 ├── lib/                      # Pure helpers (`cn`, attendance & portal calculations)
 ├── services/                 # Typed service interfaces (Supabase-ready), demo auth service & safe storage
 └── types/                    # Shared TypeScript interfaces for UI, domain entities, and demo session

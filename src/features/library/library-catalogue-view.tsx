@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { useLibraryData } from "@/features/library/library-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 const LIBRARY_ROLES = ["student", "faculty", "admin"] as const;
 
@@ -26,6 +27,7 @@ export function LibraryCatalogueView() {
 }
 
 function LibraryCatalogueContent() {
+  const { t, tf } = useLocale();
   const searchParams = useSearchParams();
   const { resources, state, toggleBookmarkResource } = useLibraryData();
   const [query, setQuery] = React.useState(searchParams.get("q") ?? "");
@@ -74,63 +76,63 @@ function LibraryCatalogueContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Original Fictional Demo Catalogue"
-        title="Library Catalogue"
-        description="Search and filter by subject, semester, resource type, and language. Admin metadata entries from /admin/library appear here automatically."
+        eyebrow={t("library.catEyebrow")}
+        title={t("library.catTitle")}
+        description={t("library.catDesc")}
       />
 
       <div className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="relative lg:col-span-2">
+        <div className="relative sm:col-span-2 lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
-            aria-label="Search catalogue"
-            placeholder="Search title, code, author..."
+            aria-label={t("library.searchAria")}
+            placeholder={t("library.catSearchPlaceholder")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="pl-9"
           />
         </div>
-        <Select aria-label="Filter by subject" value={subject} onChange={(e) => setSubject(e.target.value)}>
-          <option value="all">All Subjects</option>
+        <Select aria-label={t("student.filterSubAria")} value={subject} onChange={(e) => setSubject(e.target.value)}>
+          <option value="all">{t("student.allSubjects")}</option>
           {subjects.map((sub) => (
             <option key={sub} value={sub}>{sub}</option>
           ))}
         </Select>
-        <Select aria-label="Filter by semester" value={semester} onChange={(e) => setSemester(e.target.value)}>
-          <option value="all">All Semesters</option>
+        <Select aria-label={t("common.semester")} value={semester} onChange={(e) => setSemester(e.target.value)}>
+          <option value="all">{t("library.allSemesters")}</option>
           {semesters.map((sem) => (
             <option key={sem} value={sem}>{sem}</option>
           ))}
         </Select>
-        <Select aria-label="Filter by resource type" value={resourceType} onChange={(e) => setResourceType(e.target.value)}>
-          <option value="all">All Types</option>
-          <option value="pdf">PDF Sample</option>
-          <option value="notes">Notes</option>
-          <option value="reference">Reference</option>
-          <option value="lab_manual">Lab Manual</option>
+        <Select aria-label={t("common.type")} value={resourceType} onChange={(e) => setResourceType(e.target.value)}>
+          <option value="all">{t("library.allTypes")}</option>
+          <option value="pdf">{t("library.typePdf")}</option>
+          <option value="notes">{t("library.typeNotes")}</option>
+          <option value="reference">{t("library.typeReference")}</option>
+          <option value="lab_manual">{t("library.typeLabManual")}</option>
         </Select>
-        <Select aria-label="Filter by language" value={language} onChange={(e) => setLanguage(e.target.value)}>
-          <option value="all">All Languages</option>
-          <option value="English">English</option>
-          <option value="Malayalam">Malayalam</option>
-          <option value="Bilingual">Bilingual</option>
+        <Select aria-label={t("common.language")} value={language} onChange={(e) => setLanguage(e.target.value)}>
+          <option value="all">{t("library.allLanguages")}</option>
+          <option value="English">{t("library.langEnglish")}</option>
+          <option value="Malayalam">{t("library.langMalayalam")}</option>
+          <option value="Bilingual">{t("library.langBilingual")}</option>
         </Select>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>Showing {filtered.length} of {resources.length} sample resource(s)</span>
+        <span>{tf("library.showingCount", { shown: filtered.length, total: resources.length })}</span>
         <Button variant="ghost" size="sm" onClick={resetFilters}>
-          Reset Filters
+          {t("common.resetFilters")}
         </Button>
       </div>
 
       {filtered.length === 0 ? (
         <EmptyState
           icon={<BookOpen className="h-5 w-5" />}
-          title="No matching sample resources"
-          description="Try clearing search keywords or switching one of the catalogue filters."
-          action={<Button variant="outline" size="sm" onClick={resetFilters}>Reset All Filters</Button>}
+          title={t("library.emptyTitle")}
+          description={t("library.emptyDesc")}
+          action={<Button variant="outline" size="sm" onClick={resetFilters}>{t("library.resetAllFilters")}</Button>}
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -161,17 +163,21 @@ function LibraryCatalogueContent() {
                   <p className="text-xs text-muted-foreground leading-relaxed">{item.summary}</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/library/book/${item.id}`} className={buttonClasses({ variant: "default", size: "sm" })}>
-                      Details
+                      {t("library.detailsBtn")}
                     </Link>
                     <Link href={`/library/pdf-viewer?id=${item.id}&page=1`} className={buttonClasses({ variant: "outline", size: "sm" })}>
-                      Sample PDF
+                      {t("library.samplePdfBtn")}
                     </Link>
                     <Button
                       variant={isBookmarked ? "secondary" : "ghost"}
                       size="icon"
-                      aria-label={isBookmarked ? `Remove bookmark for ${item.title}` : `Bookmark ${item.title}`}
+                      aria-label={
+                        isBookmarked
+                          ? tf("library.removeBookmarkAria", { title: item.title })
+                          : tf("library.addBookmarkAria", { title: item.title })
+                      }
                       onClick={() => toggleBookmarkResource(item.id)}
-                      className="h-8 w-8 ml-auto"
+                      className="h-9 w-9 sm:h-8 sm:w-8 ml-auto"
                     >
                       <Bookmark className="h-4 w-4" />
                     </Button>

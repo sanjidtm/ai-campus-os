@@ -10,6 +10,7 @@ import { SectionCard } from "@/components/shared/section-card";
 import { StatCard } from "@/components/shared/stat-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function ParentAttendanceView() {
   return (
@@ -20,6 +21,7 @@ export function ParentAttendanceView() {
 }
 
 function ParentAttendanceContent() {
+  const { t, tf } = useLocale();
   const { data, overallAttendance, subjectAttendance, getSubjectLabel } = usePortalData();
   const absentCount =
     overallAttendance.totalConductedClasses - overallAttendance.presentClasses;
@@ -29,49 +31,52 @@ function ParentAttendanceContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow={`Linked Student · ${data.studentProfile.registerCode}`}
-        title="Linked Student Attendance"
-        description={`Real-time derivation from the same shared conducted-class logs shown to ${data.studentProfile.displayName}.`}
+        eyebrow={tf("parent.attEyebrow", { code: data.studentProfile.registerCode })}
+        title={t("parent.attTitle")}
+        description={tf("parent.attDesc", { name: data.studentProfile.displayName })}
       />
 
-      <Alert variant="info" title="Formula Consistency Check">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-foreground">
-          <Calculator className="h-3.5 w-3.5 text-secondary" />
+      <Alert variant="info" title={t("parent.attFormulaTitle")}>
+        <span className="inline-flex flex-wrap items-center gap-1.5 font-mono text-xs font-semibold text-foreground">
+          <Calculator className="h-3.5 w-3.5 shrink-0 text-secondary" />
           Attendance % = ({overallAttendance.presentClasses} / {overallAttendance.totalConductedClasses}) × 100 = {overallAttendance.percentage}%
         </span>
       </Alert>
 
       <section className="grid gap-4 sm:grid-cols-3">
         <StatCard
-          label="Overall Attendance"
+          label={t("student.overallAttendance")}
           value={`${overallAttendance.percentage}%`}
-          caption="Matches Student Portal"
+          caption={t("parent.attMatchesStudent")}
           icon={<CalendarCheck className="h-5 w-5" />}
           tone="teal"
         />
         <StatCard
-          label="Present"
+          label={t("status.present")}
           value={String(overallAttendance.presentClasses)}
-          caption="Conducted demo classes"
+          caption={t("parent.attConductedCaption")}
           icon={<CheckCircle2 className="h-5 w-5" />}
           tone="navy"
         />
         <StatCard
-          label="Absent"
+          label={t("status.absent")}
           value={String(absentCount)}
-          caption="Recorded demo absences"
+          caption={t("parent.attRecordedAbsences")}
           icon={<XCircle className="h-5 w-5" />}
           tone="gold"
         />
       </section>
 
-      <SectionCard title="Subject-wise Attendance">
+      <SectionCard title={t("parent.attSubjectTitle")}>
         <MiniBarChart
-          ariaLabel="Linked student subject attendance"
+          ariaLabel={t("parent.attSnapAria")}
           data={subjectAttendance.map((item) => ({
             id: item.subjectId,
             label: `${item.subjectCode} · ${item.subjectTitle}`,
-            sublabel: `${item.presentClasses} present / ${item.totalConductedClasses} conducted`,
+            sublabel: tf("student.presentConducted", {
+              present: item.presentClasses,
+              total: item.totalConductedClasses,
+            }),
             value: item.percentage,
             displayValue: `${item.percentage}%`,
             tone: item.percentage >= 85 ? "teal" : "navy",
@@ -79,7 +84,7 @@ function ParentAttendanceContent() {
         />
       </SectionCard>
 
-      <SectionCard title="Recent Absence Log (Demo)">
+      <SectionCard title={t("parent.attAbsenceLog")}>
         <div className="space-y-2.5">
           {data.attendanceRecords
             .filter((item) => item.status === "absent")
@@ -88,13 +93,13 @@ function ParentAttendanceContent() {
                 key={item.id}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/60 px-3.5 py-2.5 text-sm"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="font-medium text-foreground">{item.topic}</p>
                   <p className="text-xs text-muted-foreground">
                     {getSubjectLabel(item.subjectId)} · {item.dateLabel}
                   </p>
                 </div>
-                <Badge variant="destructive">Absent (Demo)</Badge>
+                <Badge variant="destructive">{t("parent.attAbsentBadge")}</Badge>
               </div>
             ))}
         </div>

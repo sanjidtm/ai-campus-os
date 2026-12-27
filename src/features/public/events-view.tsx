@@ -15,18 +15,18 @@ import type { PublicEventCategory } from "@/types";
 
 type EventFilter = "all" | PublicEventCategory;
 
-const FILTER_OPTIONS: ReadonlyArray<{ id: EventFilter; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "event", label: "Events" },
-  { id: "workshop", label: "Workshops" },
-  { id: "announcement", label: "Announcements" },
-  { id: "notice", label: "Notices" },
-];
-
 export function EventsView() {
   const { t } = useLocale();
   const [filter, setFilter] = React.useState<EventFilter>("all");
   const [query, setQuery] = React.useState("");
+
+  const filterOptions: ReadonlyArray<{ id: EventFilter; label: string }> = [
+    { id: "all", label: t("eventsDir.filterAll") },
+    { id: "event", label: t("eventsDir.filterEvent") },
+    { id: "workshop", label: t("eventsDir.filterWorkshop") },
+    { id: "announcement", label: t("eventsDir.filterAnnouncement") },
+    { id: "notice", label: t("eventsDir.filterNotice") },
+  ];
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -44,20 +44,18 @@ export function EventsView() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
       <PageHeader
-        eyebrow="Demo Feed · Fictional Content"
+        eyebrow={t("eventsDir.eyebrow")}
         title={t("events.title")}
         description={t("events.subtitle")}
       />
 
-      <Alert variant="info" title="Sample Content Only">
-        All events, workshops, and announcements below are fictional placeholders sourced
-        from shared typed mock data (<code>src/data/public-demo-data.ts</code>). Official
-        academic calendar entries will be connected in Phase 2.
+      <Alert variant="info" title={t("eventsDir.noticeTitle")}>
+        {t("eventsDir.noticeBody")}
       </Alert>
 
       <div className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter events by category">
-          {FILTER_OPTIONS.map((option) => (
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("eventsDir.filterAria")}>
+          {filterOptions.map((option) => (
             <Button
               key={option.id}
               variant={filter === option.id ? "default" : "outline"}
@@ -76,8 +74,8 @@ export function EventsView() {
           />
           <Input
             type="search"
-            aria-label="Search demo events and announcements"
-            placeholder="Search events or notices..."
+            aria-label={t("eventsDir.searchAria")}
+            placeholder={t("eventsDir.searchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="pl-9"
@@ -88,8 +86,8 @@ export function EventsView() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<Megaphone className="h-5 w-5" />}
-          title="No matching demo items"
-          description="Try another category filter or clear your search term."
+          title={t("eventsDir.emptyTitle")}
+          description={t("eventsDir.emptyDesc")}
           action={
             <Button
               variant="outline"
@@ -99,7 +97,7 @@ export function EventsView() {
                 setQuery("");
               }}
             >
-              Show All Items
+              {t("eventsDir.showAll")}
             </Button>
           }
         />
@@ -113,17 +111,17 @@ export function EventsView() {
                     {item.category}
                   </Badge>
                   <Badge variant="gold" className="text-[10px]">
-                    DEMO CONTENT
+                    {t("eventsDir.demoContentBadge")}
                   </Badge>
                 </div>
                 <CardTitle className="mt-2 leading-snug">{item.title}</CardTitle>
                 <CardDescription className="space-y-1 pt-1 text-xs">
                   <span className="flex items-center gap-1.5">
-                    <CalendarDays className="h-3.5 w-3.5" />
+                    <CalendarDays className="h-3.5 w-3.5 shrink-0" />
                     {item.dateLabel}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
                     {item.locationLabel}
                   </span>
                 </CardDescription>

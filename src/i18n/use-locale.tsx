@@ -12,11 +12,14 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   ml: mlDictionary,
 };
 
+export type TemplateVars = Record<string, string | number>;
+
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
   t: (key: TranslationKey) => string;
+  tf: (key: TranslationKey, vars: TemplateVars) => string;
 }
 
 const LocaleContext = React.createContext<LocaleContextValue | null>(null);
@@ -47,9 +50,19 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     [locale]
   );
 
+  const tf = React.useCallback(
+    (key: TranslationKey, vars: TemplateVars): string => {
+      const template = DICTIONARIES[locale][key] ?? enDictionary[key];
+      return template.replace(/\{(\w+)\}/g, (_, token: string) =>
+        Object.prototype.hasOwnProperty.call(vars, token) ? String(vars[token]) : `{${token}}`
+      );
+    },
+    [locale]
+  );
+
   const value = React.useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale, toggleLocale, t }),
-    [locale, setLocale, toggleLocale, t]
+    () => ({ locale, setLocale, toggleLocale, t, tf }),
+    [locale, setLocale, toggleLocale, t, tf]
   );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;

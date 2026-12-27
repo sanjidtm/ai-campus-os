@@ -1,6 +1,24 @@
 import type { Dictionary } from "./en";
+import { sharedMl } from "./modules/shared";
+import { authMl } from "./modules/auth";
+import { publicMl } from "./modules/public";
+import { studentMl } from "./modules/student";
+import { parentMl } from "./modules/parent";
+import { facultyMl } from "./modules/faculty";
+import { adminMl } from "./modules/admin";
+import { libraryMl } from "./modules/library";
+import { virtualLabMl } from "./modules/virtual-lab";
 
 export const mlDictionary: Dictionary = {
+  ...sharedMl,
+  ...authMl,
+  ...publicMl,
+  ...studentMl,
+  ...parentMl,
+  ...facultyMl,
+  ...adminMl,
+  ...libraryMl,
+  ...virtualLabMl,
   "common.demoMode": "ഡെമോ മോഡ്",
   "common.demoNotice":
     "സാങ്കൽപ്പിക ഡെമോ പരിസ്ഥിതി മാത്രം — യഥാർത്ഥ വിദ്യാർത്ഥി, അധ്യാപക, പണമടവ് അല്ലെങ്കിൽ സർവ്വകലാശാല വിവരങ്ങൾ ഇവിടെയില്ല.",
@@ -17,7 +35,7 @@ export const mlDictionary: Dictionary = {
   "common.completed": "പൂർത്തിയായി",
   "common.inProgress": "പുരോഗമിക്കുന്നു",
   "common.planned": "ആസൂത്രണം ചെയ്തത്",
-  "common.milestoneLabel": "മൈൽസ്റ്റോൺ 7 · AI വെർച്വൽ ലാബ്",
+  "common.milestoneLabel": "മൈൽസ്റ്റോൺ 8 · ഭാഷാന്തരവും മൊബൈൽ പരിഷ്കരണവും",
   "common.activeSection": "അടിത്തറയും പൊതുസൈറ്റും",
   "common.authSection": "ഡെമോ ഓതന്റിക്കേഷൻ",
   "common.rolePortalSection": "നിങ്ങളുടെ ഡെമോ പോർട്ടലുകൾ",

@@ -6,9 +6,9 @@ AI Campus OS is a Phase 1 interactive frontend prototype of an AI-powered smart 
 
 > **DEMO MODE:** This prototype uses fictional demo data only. It must not contain real student, parent, faculty, credential, payment, or production data. All authentication and route guards in Phase 1 are **demo-only client-side routing**, not production authorization.
 
-## Current Status — Milestone 7 Complete (70 Routes)
+## Current Status — Milestone 8 Complete (70 Routes · EN/ML + Responsive Polish)
 
-All 63 main blueprint screen areas are now implemented across 70 Next.js App Router routes:
+All 63 main blueprint screen areas are implemented across 70 Next.js App Router routes with full English/Malayalam UI localization and refined mobile/tablet responsiveness:
 
 - **Milestone 1 (Foundation):** Design tokens (`#102A43`, `#236B61`, `#F4F7FA`, `#D6A84F`), light/dark themes, `Inter` & `Noto Sans Malayalam` fonts, responsive layout shell, reusable UI primitives, PWA manifest.
 - **Milestone 2 (Demo Auth & Role Shells):** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, fictional `@demo.edu` identities, non-sensitive `DemoSessionProvider`, role-aware navigation & guards.
@@ -16,15 +16,12 @@ All 63 main blueprint screen areas are now implemented across 70 Next.js App Rou
 - **Milestone 4 (Student & Parent Portals — 18 Screens):** 12 Student screens (`/student/*`) and 6 Parent screens (`/parent/*`, linked to `DEMO-EE-001` only).
 - **Milestone 5 (Faculty & Central Admin Portals — 21 Screens):** 9 Faculty screens (`/faculty/*`) and 12 Admin screens (`/admin/*`) with live demo CRUD.
 - **Milestone 6 (AI Digital Library — 6 Screens):** `/library`, `/library/catalogue`, `/library/book/[id]`, `/library/pdf-viewer`, `/library/ai-chat` (canned keyword matching only — no live RAG), `/library/my-library`.
-- **Milestone 7 (AI Virtual Lab — 7 Screens + Live Ohm's Law Simulator):**
-  - `/virtual-lab` — Dashboard with live action-derived progress
-  - `/virtual-lab/experiments` — Searchable/filterable configurable pilot templates synced live with `/admin/virtual-lab`
-  - `/virtual-lab/experiment/[id]` — Aim, theory, apparatus, procedure, safety notes, expected outcome, and sample viva questions (non-Ohm experiments honestly marked Preview Only)
-  - `/virtual-lab/simulator/ohms-law` — Genuinely calculated `I = V / R` & `P = V × I` simulator with synchronized keyboard sliders + numeric inputs, strict safe-range validation (`0–24 V`, `1–1000 Ω`), live SVG circuit schematic, ammeter/voltmeter readouts, live V–I curve graph, and `Record Observation Row`
-  - `/virtual-lab/observations` — Observation table, bar chart, inline delete confirmation, and working CSV export
-  - `/virtual-lab/reports` — Generated demo lab report with `.TXT` download & Print support
-  - `/virtual-lab/progress` — Progress derived strictly from actual actions (`0%` → `100%`) with **Reset Lab Demo**
-  - Access: Student, Faculty, Admin (`Parent` receives Access Denied)
+- **Milestone 7 (AI Virtual Lab — 7 Screens + Live Ohm's Law Simulator):** `/virtual-lab`, `/virtual-lab/experiments`, `/virtual-lab/experiment/[id]`, `/virtual-lab/simulator/ohms-law` (`I = V / R`, `P = V × I`), `/virtual-lab/observations`, `/virtual-lab/reports`, `/virtual-lab/progress`.
+- **Milestone 8 (Full EN/ML Localization & Mobile/Tablet Refinement):**
+  - Modular typed dictionaries under `src/i18n/dictionaries/modules/*.ts` merged into `en.ts` and `ml.ts` with compile-time exact key parity (`Record<keyof typeof modEn, string>`) and `{var}` template interpolation (`tf()`).
+  - Full UI localization across all 8 modules: navigation, headings, descriptions, buttons, form labels, placeholders, validation errors, feedback alerts, table headers, filters, empty states, inline delete confirmations, status pills, chart labels, SVG schematics, and ARIA accessibility labels.
+  - Persistent non-sensitive language preference (`ai-campus-os.locale`) updating `<html lang="en|ml">` without resetting demo data, logging out, or changing route.
+  - Malayalam typography refinement (`Noto Sans Malayalam`, comfortable line height `1.6` body / `1.35` headings), `text-base sm:text-sm` form inputs (prevents iOS auto-zoom), `overflow-x-clip` shell containers, accessible horizontally scrollable `ResponsiveTableRegion` wrappers, wrapping badges/headers, mobile-drawer `Reset Demo`, and responsive `PublicShell` navbar breakpoint tuned (`xl:`) so `1024×768` Malayalam stays completely overlap-free.
 
 ## Running Locally
 
@@ -47,5 +44,5 @@ npm run build      # Production build
 - [x] Milestone 5: Faculty portal (9 screens) and central admin portal (12 screens) with demo CRUD
 - [x] Milestone 6: AI Digital Library interface (6 screens), sample PDF viewer, and canned sample AI chat
 - [x] Milestone 7: AI Virtual Lab (7 screens) and working Ohm's Law simulator (`I = V / R`)
-- [ ] Milestone 8: English/Malayalam localization and mobile refinement
+- [x] Milestone 8: Full English/Malayalam localization coverage and mobile/tablet refinement
 - [ ] Milestone 9: QA, bug fixing, documentation, preview deployment

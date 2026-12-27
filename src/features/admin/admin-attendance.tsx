@@ -10,6 +10,7 @@ import { SectionCard } from "@/components/shared/section-card";
 import { StatCard } from "@/components/shared/stat-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function AdminAttendanceView() {
   return (
@@ -20,6 +21,7 @@ export function AdminAttendanceView() {
 }
 
 function AdminAttendanceContent() {
+  const { t, tf } = useLocale();
   const { data, overallAttendance, subjectAttendance, getSubjectLabel } = usePortalData();
   const absentCount = overallAttendance.totalConductedClasses - overallAttendance.presentClasses;
 
@@ -27,43 +29,48 @@ function AdminAttendanceContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="System-Wide Shared Records"
-        title="Attendance Overview"
-        description="Live read-only aggregate derived from the exact same conducted-class log updated by Faculty."
+        eyebrow={t("admin.attEyebrow")}
+        title={t("admin.attTitle")}
+        description={t("admin.attDesc")}
       />
-      <Alert variant="info" title="Shared Calculation Formula">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-foreground">
-          <Calculator className="h-3.5 w-3.5 text-secondary" />
+      <Alert variant="info" title={t("admin.attFormulaTitle")}>
+        <span className="inline-flex flex-wrap items-center gap-1.5 font-mono text-xs font-semibold text-foreground">
+          <Calculator className="h-3.5 w-3.5 shrink-0 text-secondary" />
           Attendance % = ({overallAttendance.presentClasses} / {overallAttendance.totalConductedClasses}) × 100 = {overallAttendance.percentage}%
         </span>
       </Alert>
       <section className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Overall Attendance" value={`${overallAttendance.percentage}%`} caption="Matches Student, Parent & Faculty" icon={<CalendarCheck className="h-5 w-5" />} tone="teal" />
-        <StatCard label="Present Sessions" value={String(overallAttendance.presentClasses)} caption={`${overallAttendance.totalConductedClasses} total conducted`} icon={<CheckCircle2 className="h-5 w-5" />} tone="navy" />
-        <StatCard label="Absent Sessions" value={String(absentCount)} caption="Fictional demo records" icon={<XCircle className="h-5 w-5" />} tone="gold" />
+        <StatCard label={t("student.overallAttendance")} value={`${overallAttendance.percentage}%`} caption={t("admin.attMatchesAll")} icon={<CalendarCheck className="h-5 w-5" />} tone="teal" />
+        <StatCard label={t("admin.attPresentSessions")} value={String(overallAttendance.presentClasses)} caption={tf("student.outOfConducted", { total: overallAttendance.totalConductedClasses })} icon={<CheckCircle2 className="h-5 w-5" />} tone="navy" />
+        <StatCard label={t("admin.attAbsentSessions")} value={String(absentCount)} caption={t("student.fictionalSessions")} icon={<XCircle className="h-5 w-5" />} tone="gold" />
       </section>
-      <SectionCard title="Subject-wise Breakdown">
+      <SectionCard title={t("student.attBreakdownTitle")}>
         <MiniBarChart
-          ariaLabel="Admin subject attendance chart"
+          ariaLabel={t("admin.attOverviewAria")}
           data={subjectAttendance.map((s) => ({
             id: s.subjectId,
             label: `${s.subjectCode} · ${s.subjectTitle}`,
-            sublabel: `${s.presentClasses} / ${s.totalConductedClasses} classes`,
+            sublabel: tf("student.presentConducted", {
+              present: s.presentClasses,
+              total: s.totalConductedClasses,
+            }),
             value: s.percentage,
             displayValue: `${s.percentage}%`,
             tone: s.percentage >= 85 ? "teal" : "navy",
           }))}
         />
       </SectionCard>
-      <SectionCard title={`Recent Session Log (${data.attendanceRecords.length})`}>
+      <SectionCard title={tf("admin.attRecentLog", { count: data.attendanceRecords.length })}>
         <div className="space-y-2 max-h-96 overflow-y-auto">
           {data.attendanceRecords.slice(0, 12).map((r) => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-xs">
-              <div>
+              <div className="min-w-0">
                 <p className="font-semibold text-foreground">{r.topic}</p>
                 <p className="text-muted-foreground">{getSubjectLabel(r.subjectId)} · {r.dateLabel} ({r.sessionLabel})</p>
               </div>
-              <Badge variant={r.status === "present" ? "success" : "destructive"} className="capitalize">{r.status}</Badge>
+              <Badge variant={r.status === "present" ? "success" : "destructive"}>
+                {r.status === "present" ? t("status.present") : t("status.absent")}
+              </Badge>
             </div>
           ))}
         </div>

@@ -1,9 +1,14 @@
+"use client";
+
+import { useLocale } from "@/i18n/use-locale";
+
 /**
  * Original abstract geometric campus & network SVG illustration.
  * Uses brand palette (#102A43, #236B61, #D6A84F) — zero copyrighted images,
  * zero official university logos.
  */
 export function CampusHeroVisual() {
+  const { t } = useLocale();
   return (
     <div
       className="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#102A43] via-[#173A54] to-[#1D5450] p-6 shadow-2xl"
@@ -111,8 +116,8 @@ export function CampusHeroVisual() {
       </svg>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-[11px] text-sky-100/80">
-        <span className="font-medium">Abstract Prototype Visual</span>
-        <span className="font-mono text-[#F4D285]">PILOT-EE · DEMO ONLY</span>
+        <span className="font-medium">{t("common.pilotContext")}</span>
+        <span className="font-mono text-[#F4D285]">PILOT-EE · {t("common.demoMode")}</span>
       </div>
     </div>
   );

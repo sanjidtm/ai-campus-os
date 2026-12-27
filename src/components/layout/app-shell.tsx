@@ -3,15 +3,21 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { X, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/shared/brand-mark";
 import { PublicShell } from "@/components/layout/public-shell";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { TopHeader } from "@/components/layout/top-header";
+import { useTheme } from "@/components/shared/theme-provider";
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { PUBLIC_ROUTE_SET } from "@/config/navigation";
 import { SITE_CONFIG } from "@/config/site";
+import { useDemoSession } from "@/features/auth/demo-session-provider";
+import { useLibraryData } from "@/features/library/library-data-provider";
+import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 import { useLocale } from "@/i18n/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +25,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const { t } = useLocale();
+  const { setTheme } = useTheme();
+  const { setLocale, t } = useLocale();
+  const { resetDemoSession } = useDemoSession();
+  const { resetPortalData } = usePortalData();
+  const { resetLibraryData } = useLibraryData();
+  const { resetVirtualLabData } = useVirtualLab();
+
+  const handleMobileReset = React.useCallback(() => {
+    resetVirtualLabData();
+    resetLibraryData();
+    resetPortalData();
+    resetDemoSession();
+    setTheme("light");
+    setLocale(DEFAULT_LOCALE);
+    setMobileMenuOpen(false);
+  }, [resetDemoSession, resetLibraryData, resetPortalData, resetVirtualLabData, setLocale, setTheme]);
 
   React.useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -38,7 +59,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen w-full bg-background text-foreground">
+    <div className="flex min-h-screen w-full overflow-x-clip bg-background text-foreground">
       {/* Desktop persistent left sidebar */}
       <aside
         className={cn(
@@ -79,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label={t("common.mobileNavAria")}
         >
           <button
             type="button"
@@ -115,6 +136,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Button>
             </div>
             <SidebarNav onNavigate={() => setMobileMenuOpen(false)} />
+            <div className="shrink-0 border-t border-white/10 p-3">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleMobileReset}
+                className="w-full border-white/25 bg-white/10 text-xs text-white hover:bg-white/20"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                {t("common.resetPreferences")}
+              </Button>
+            </div>
           </aside>
         </div>
       ) : null}
@@ -135,7 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p>{t("footer.disclaimer")}</p>
             <p className="shrink-0 font-mono text-[11px]">
-              v{SITE_CONFIG.version} · {SITE_CONFIG.currentMilestoneLabel}
+              v{SITE_CONFIG.version} · {t("common.milestoneLabel")}
             </p>
           </div>
         </footer>

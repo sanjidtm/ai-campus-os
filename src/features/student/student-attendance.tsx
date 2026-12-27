@@ -8,10 +8,12 @@ import { Select } from "@/components/ui/select";
 import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { MiniBarChart } from "@/components/shared/mini-bar-chart";
 import { PageHeader } from "@/components/shared/page-header";
+import { ResponsiveTableRegion } from "@/components/shared/responsive-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { StatCard } from "@/components/shared/stat-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 
 export function StudentAttendanceView() {
   return (
@@ -22,6 +24,7 @@ export function StudentAttendanceView() {
 }
 
 function StudentAttendanceContent() {
+  const { t, tf } = useLocale();
   const { data, overallAttendance, subjectAttendance, getSubjectLabel } = usePortalData();
   const [subjectFilter, setSubjectFilter] = React.useState("all");
 
@@ -41,56 +44,59 @@ function StudentAttendanceContent() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Shared Attendance Dataset"
-        title="Attendance"
-        description="Calculated live from conducted class logs — identical numbers appear in the linked Parent Portal."
+        eyebrow={t("student.attEyebrow")}
+        title={t("student.attTitle")}
+        description={t("student.attDesc")}
       />
 
-      <Alert variant="info" title="Formula Used Across Portals">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-foreground">
-          <Calculator className="h-3.5 w-3.5 text-secondary" />
+      <Alert variant="info" title={t("student.formulaAlertTitle")}>
+        <span className="inline-flex flex-wrap items-center gap-1.5 font-mono text-xs font-semibold text-foreground">
+          <Calculator className="h-3.5 w-3.5 shrink-0 text-secondary" />
           Attendance % = (Present Classes / Total Conducted Classes) × 100
         </span>
-        <span className="ml-2 text-xs">
+        <span className="ml-2 text-xs font-mono">
           ({overallAttendance.presentClasses} / {overallAttendance.totalConductedClasses} × 100 ={" "}
-          <strong>{overallAttendance.percentage}%</strong>).
+          <strong>{overallAttendance.percentage}%</strong>)
         </span>
       </Alert>
 
       <section className="grid gap-4 sm:grid-cols-3">
         <StatCard
-          label="Overall Percentage"
+          label={t("student.overallPct")}
           value={`${overallAttendance.percentage}%`}
-          caption="Zero-division protected"
+          caption={t("student.zeroDivProtected")}
           icon={<CalendarCheck className="h-5 w-5" />}
           tone="teal"
         />
         <StatCard
-          label="Present Classes"
+          label={t("student.presentClasses")}
           value={String(overallAttendance.presentClasses)}
-          caption={`Out of ${overallAttendance.totalConductedClasses} conducted`}
+          caption={tf("student.outOfConducted", { total: overallAttendance.totalConductedClasses })}
           icon={<CheckCircle2 className="h-5 w-5" />}
           tone="navy"
         />
         <StatCard
-          label="Absent Classes"
+          label={t("student.absentClasses")}
           value={String(absentCount)}
-          caption="Fictional demo sessions"
+          caption={t("student.fictionalSessions")}
           icon={<XCircle className="h-5 w-5" />}
           tone="gold"
         />
       </section>
 
       <SectionCard
-        title="Subject-wise Breakdown"
-        description="All figures derived directly from shared attendance logs."
+        title={t("student.attBreakdownTitle")}
+        description={t("student.attBreakdownDesc")}
       >
         <MiniBarChart
-          ariaLabel="Subject-wise attendance chart"
+          ariaLabel={t("student.subjectAttChartAria")}
           data={subjectAttendance.map((item) => ({
             id: item.subjectId,
             label: `${item.subjectCode} · ${item.subjectTitle}`,
-            sublabel: `${item.presentClasses} / ${item.totalConductedClasses} classes`,
+            sublabel: tf("student.presentConducted", {
+              present: item.presentClasses,
+              total: item.totalConductedClasses,
+            }),
             value: item.percentage,
             displayValue: `${item.percentage}%`,
             tone: item.percentage >= 85 ? "teal" : "navy",
@@ -99,16 +105,16 @@ function StudentAttendanceContent() {
       </SectionCard>
 
       <SectionCard
-        title="Conducted Class Log"
-        description="Filter individual fictional class records by subject."
+        title={t("student.attLogTitle")}
+        description={t("student.attLogDesc")}
         action={
           <Select
-            aria-label="Filter attendance log by subject"
+            aria-label={t("student.filterSubAria")}
             value={subjectFilter}
             onChange={(event) => setSubjectFilter(event.target.value)}
             className="h-9 text-xs"
           >
-            <option value="all">All Subjects</option>
+            <option value="all">{t("student.allSubjects")}</option>
             {data.subjects.map((sub) => (
               <option key={sub.id} value={sub.id}>
                 {sub.code}
@@ -117,14 +123,14 @@ function StudentAttendanceContent() {
           </Select>
         }
       >
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+        <ResponsiveTableRegion label={tf("common.tableScrollRegionAria", { label: t("student.attLogTitle") })}>
+          <table className="w-full min-w-[560px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-2.5 pr-4 font-semibold">Date / Session</th>
-                <th className="py-2.5 px-4 font-semibold">Subject</th>
-                <th className="py-2.5 px-4 font-semibold">Topic</th>
-                <th className="py-2.5 pl-4 font-semibold">Status</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("student.colDateSession")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("common.subject")}</th>
+                <th className="py-2.5 px-4 font-semibold">{t("student.colTopic")}</th>
+                <th className="py-2.5 pl-4 font-semibold">{t("common.status")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -140,14 +146,14 @@ function StudentAttendanceContent() {
                   <td className="py-3 px-4 text-sm text-foreground">{record.topic}</td>
                   <td className="py-3 pl-4">
                     <Badge variant={record.status === "present" ? "success" : "destructive"}>
-                      {record.status === "present" ? "Present" : "Absent"}
+                      {record.status === "present" ? t("status.present") : t("status.absent")}
                     </Badge>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </ResponsiveTableRegion>
       </SectionCard>
     </div>
   );

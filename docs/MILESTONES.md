@@ -8,26 +8,24 @@ Strict milestone workflow: implement **one milestone at a time**, verify with ru
 ## Milestone 4: Student Portal (12 Screens) & Parent Portal (6 Screens) — Completed (approved)
 ## Milestone 5: Faculty Portal (9 Screens) & Central Admin Portal (12 Screens) — Completed (approved)
 ## Milestone 6: AI Digital Library (6 Main Screen Templates) — Completed (approved)
+## Milestone 7: AI Virtual Lab (7 Main Screen Templates) & Ohm's Law Simulator — Completed (approved)
 
-## Milestone 7: AI Virtual Lab (7 Main Screen Templates) & Ohm's Law Simulator
-**Status:** Completed (awaiting review & approval before Milestone 8)
+## Milestone 8: Full English/Malayalam Localization & Mobile/Tablet Refinement
+**Status:** Completed (awaiting review & approval before Milestone 9)
 
 - [x] Pull latest `origin/main` and re-read documentation
-- [x] Create typed experiment templates (`src/types/virtual-lab.ts`, `src/data/virtual-lab-demo-data.ts`) and pure Ohm's Law math/validation helpers (`src/lib/ohms-law.ts`)
-- [x] Build `VirtualLabProvider` merging seed templates with live Admin `/admin/virtual-lab` metadata and persisting observations/progress non-sensitively in `localStorage` (`ai-campus-os.virtual-lab-state`)
-- [x] Wire `Reset Demo Data` and `Reset Lab Demo` to restore original Virtual Lab state
-- [x] Build all 7 AI Virtual Lab screens: `/virtual-lab`, `/virtual-lab/experiments`, `/virtual-lab/experiment/[id]`, `/virtual-lab/simulator/ohms-law`, `/virtual-lab/observations`, `/virtual-lab/reports`, `/virtual-lab/progress`
-- [x] Implement live Ohm's Law calculations (`I = V / R`, `P = V × I`), synchronized keyboard sliders + numeric inputs, strict validation (`0–24 V`, `1–1000 Ω`, rejecting `0`/negative/empty/out-of-range), original SVG circuit schematic, and live V–I curve graph
-- [x] Keep non-Ohm experiments honestly labelled Preview Only with disabled simulator button
-- [x] Add Observation Records bar chart, inline delete confirmation, and CSV export (`ai-campus-os-ohms-law-observations.csv`)
-- [x] Add auto-generated Demo Lab Report (`.TXT` download + Print) and empty state before observations exist
-- [x] Derive Progress strictly from actual completed actions (`0%` → `100%`)
-- [x] Restrict access to Student, Faculty, Admin (Parent receives Access Denied)
-- [x] Update role-aware navigation & EN/ML labels for Virtual Lab screens
-- [x] Run type-check, lint, production build (70 routes), and interactive browser QA across all 13 checks
-- [x] Update documentation, commit, and push to `main`
+- [x] Build modular typed EN/ML dictionary architecture (`src/i18n/dictionaries/modules/{shared,auth,public,student,parent,faculty,admin,library,virtual-lab}.ts`) merged into `en.ts` / `ml.ts` with compile-time parity
+- [x] Add `tf(key, vars)` template interpolation helper in `src/i18n/use-locale.tsx`
+- [x] Add localized error codes to `src/lib/ohms-law.ts` while preserving existing string errors
+- [x] Localize shared chrome & primitives (`AppShell`, `PublicShell`, `SidebarNav`, `LanguageToggle`, `ConfirmDeleteButton`, `NotFound`, `RouteGuard`, `PortalShellView`, `ArchitectureView`, `DesignSystemShowcase`, `CampusHeroVisual`)
+- [x] Localize all 8 feature modules: Public Website (7), Authentication (4), Student Portal (12), Parent Portal (6), Faculty Portal (9), Admin Portal (12), AI Digital Library (6), AI Virtual Lab (7 + 2 SVG components)
+- [x] Add `ResponsiveTableRegion` (`role="region"`, keyboard focusable, accessible label) for dense data tables
+- [x] Refine Malayalam typography (`Noto Sans Malayalam`, body line-height `1.6`, headings `1.35`), mobile input sizing (`text-base sm:text-sm`), badge/header wrapping, `overflow-x-clip`, mobile drawer `Reset Demo`, and `PublicShell` `xl:` desktop-nav breakpoint fix (`1024×768` overlap resolved)
+- [x] Update `src/config/site.ts` (`0.8.0` / Milestone 8) and `src/config/navigation.ts`
+- [x] Run type-check, lint, production build (70 routes), and interactive EN/ML + responsive QA (`360px`, `390px`, `768px`, `1024px`, `1280px`)
+- [x] Document localization coverage and intentionally untranslated demo/sample content in `docs/ASSUMPTIONS.md`
+- [x] Commit and push to `main`
 
-## Remaining Milestones (Do Not Start Until Approved)
+## Remaining Milestone (Do Not Start Until Approved)
 
-- [ ] **Milestone 8:** Full English/Malayalam localization coverage and mobile/tablet refinement
-- [ ] **Milestone 9:** QA, accessibility sweep, bug fixing, final documentation, and preview deployment
+- [ ] **Milestone 9:** Final QA, hydration warning investigation, bug fixing, final documentation, and preview deployment

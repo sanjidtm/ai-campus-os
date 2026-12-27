@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { LibraryMetadataRecord } from "@/types";
 
 export function AdminLibraryView() {
@@ -25,6 +26,7 @@ export function AdminLibraryView() {
 }
 
 function AdminLibraryContent() {
+  const { t, tf } = useLocale();
   const { data, saveLibraryMeta, deleteLibraryMeta } = usePortalData();
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [title, setTitle] = React.useState("");
@@ -40,47 +42,56 @@ function AdminLibraryContent() {
   };
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); setError(null); setFeedback(null);
-    if (title.trim().length < 4) { setError("Enter a resource title (4+ chars)."); return; }
+    if (title.trim().length < 4) { setError(t("admin.libErr")); return; }
     saveLibraryMeta({ id: editingId ?? `libm-${Date.now()}`, title: title.trim(), subjectCode: subjectCode.trim().toUpperCase(), resourceType, authorLabel: authorLabel.trim() || "Placeholder Author", status: "catalogued_demo" });
-    setFeedback(editingId ? "Library metadata updated." : "Library metadata record added.");
+    setFeedback(editingId ? t("admin.libUpdated") : t("admin.libCreated"));
     resetForm();
   };
 
   return (
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
-      <PageHeader eyebrow="Metadata Demo Only · M6 Target for Full UI" title="Library Management (Metadata Demo)" description="Manage catalogue metadata placeholders only. Full AI Library browsing, PDF viewer, and sample AI chat ship in Milestone 6." />
-      <Alert variant="info" title="Scope Boundary">No live RAG indexing, PDF reader, or AI chat is implemented in Milestone 5.</Alert>
+      <PageHeader eyebrow={t("admin.libEyebrow")} title={t("admin.libTitle")} description={t("admin.libDesc")} />
+      <Alert variant="info" title={t("admin.libScopeTitle")}>{t("admin.libScopeBody")}</Alert>
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title={editingId ? "Edit Metadata" : "Add Metadata"} className="lg:col-span-4">
+        <SectionCard title={editingId ? t("admin.libEdit") : t("admin.libAdd")} className="lg:col-span-4">
           <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             {error ? <Alert variant="destructive">{error}</Alert> : null}
             {feedback ? <Alert variant="success">{feedback}</Alert> : null}
-            <div className="space-y-1"><Label htmlFor="alib-title">Title</Label><Input id="alib-title" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
-            <div className="space-y-1"><Label htmlFor="alib-code">Subject Code</Label><Input id="alib-code" value={subjectCode} onChange={(e) => setSubjectCode(e.target.value)} /></div>
-            <div className="space-y-1"><Label htmlFor="alib-type">Resource Type</Label><Select id="alib-type" value={resourceType} onChange={(e) => setResourceType(e.target.value as LibraryMetadataRecord["resourceType"])}><option value="pdf">PDF</option><option value="notes">Notes</option><option value="reference">Reference</option></Select></div>
-            <div className="space-y-1"><Label htmlFor="alib-auth">Author Placeholder</Label><Input id="alib-auth" value={authorLabel} onChange={(e) => setAuthorLabel(e.target.value)} /></div>
-            <div className="flex gap-2">
-              <Button type="submit" variant="secondary">{editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{editingId ? "Update" : "Create"}</Button>
-              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button> : null}
+            <div className="space-y-1"><Label htmlFor="alib-title">{t("common.title")}</Label><Input id="alib-title" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+            <div className="space-y-1"><Label htmlFor="alib-code">{t("common.code")}</Label><Input id="alib-code" value={subjectCode} onChange={(e) => setSubjectCode(e.target.value)} /></div>
+            <div className="space-y-1">
+              <Label htmlFor="alib-type">{t("common.type")}</Label>
+              <Select id="alib-type" value={resourceType} onChange={(e) => setResourceType(e.target.value as LibraryMetadataRecord["resourceType"])}>
+                <option value="pdf">{t("library.typePdf")}</option>
+                <option value="notes">{t("library.typeNotes")}</option>
+                <option value="reference">{t("library.typeReference")}</option>
+              </Select>
+            </div>
+            <div className="space-y-1"><Label htmlFor="alib-auth">{t("admin.libAuthor")}</Label><Input id="alib-auth" value={authorLabel} onChange={(e) => setAuthorLabel(e.target.value)} /></div>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" variant="secondary">{editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{editingId ? t("common.update") : t("common.create")}</Button>
+              {editingId ? <Button type="button" variant="outline" onClick={resetForm}>{t("common.cancel")}</Button> : null}
             </div>
           </form>
         </SectionCard>
-        <SectionCard title={`Metadata Records (${data.libraryMetadata.length})`} className="lg:col-span-8">
+        <SectionCard title={tf("admin.libListTitle", { count: data.libraryMetadata.length })} className="lg:col-span-8">
           <div className="space-y-2.5">
             {data.libraryMetadata.map((item) => (
               <div key={item.id} className="flex flex-col justify-between gap-2 rounded-lg border border-border bg-background/60 p-3 sm:flex-row sm:items-center">
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-foreground">{item.title}</p>
                     <Badge variant="outline" className="uppercase text-[10px]">{item.resourceType}</Badge>
-                    <Badge variant={item.status === "catalogued_demo" ? "teal" : "gold"}>{item.status === "catalogued_demo" ? "Catalogued" : "Draft"}</Badge>
+                    <Badge variant={item.status === "catalogued_demo" ? "teal" : "gold"}>
+                      {item.status === "catalogued_demo" ? t("admin.libCatalogued") : t("status.draft")}
+                    </Badge>
                   </div>
                   <p className="text-xs text-muted-foreground"><span className="font-mono text-secondary">{item.subjectCode}</span> · {item.authorLabel}</p>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEdit(item)}><Pencil className="h-3.5 w-3.5" /> Edit</Button>
-                  <ConfirmDeleteButton itemLabel={item.title} onConfirm={() => { deleteLibraryMeta(item.id); setFeedback(`Deleted "${item.title}".`); }} />
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <Button type="button" variant="outline" size="sm" className="h-9 sm:h-8 text-xs" onClick={() => handleEdit(item)}><Pencil className="h-3.5 w-3.5" /> {t("common.edit")}</Button>
+                  <ConfirmDeleteButton itemLabel={item.title} onConfirm={() => { deleteLibraryMeta(item.id); setFeedback(tf("faculty.asgDeleted", { title: item.title })); }} />
                 </div>
               </div>
             ))}

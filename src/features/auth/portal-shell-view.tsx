@@ -37,7 +37,7 @@ export function PortalShellView({ config }: { config: ProtectedShellConfig }) {
 
 function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
   const { session, signOut } = useDemoSession();
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
   const activeAccount = DEMO_ACCOUNTS.find((item) => item.id === session?.accountId);
 
   return (
@@ -45,7 +45,7 @@ function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow={`Protected Route Shell · Milestone ${config.milestone} Target`}
+        eyebrow={tf("shell.eyebrow", { milestone: config.milestone })}
         title={config.title}
         description={config.summary}
         actions={
@@ -62,34 +62,34 @@ function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
         }
       />
 
-      <Alert variant="warning" title="Demo-Only Client-Side Routing">
+      <Alert variant="warning" title={t("shell.routingAlert")}>
         {t("auth.demoGuardNotice")}
       </Alert>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Active Demo Role"
-          value={session ? session.role.toUpperCase() : "—"}
+          label={t("shell.activeDemoRole")}
+          value={session ? t(`role.${session.role}`) : "—"}
           caption={session?.email ?? ""}
           icon={<ShieldCheck className="h-5 w-5" />}
           tone="teal"
         />
         <StatCard
-          label="Route Prefix"
+          label={t("shell.routePrefix")}
           value={config.route}
-          caption="Protected client-side shell"
+          caption={t("shell.protectedClientShell")}
           icon={<Compass className="h-5 w-5" />}
           tone="navy"
         />
         <StatCard
-          label="Planned Main Screens"
+          label={t("shell.plannedScreens")}
           value={String(config.plannedScreenCount)}
-          caption={`Scheduled for Milestone ${config.milestone}`}
+          caption={tf("shell.scheduledFor", { milestone: config.milestone })}
           icon={<CheckCircle2 className="h-5 w-5" />}
           tone="gold"
         />
         <StatCard
-          label="Pilot Department"
+          label={t("common.pilotContext")}
           value={INSTITUTION_CONFIG.pilotDepartment.code}
           caption={INSTITUTION_CONFIG.pilotDepartment.name}
           icon={<ShieldCheck className="h-5 w-5" />}
@@ -99,10 +99,10 @@ function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <SectionCard
-          title={`Planned for Milestone ${config.milestone}`}
-          description="No portal features are implemented yet — this shell verifies role-aware routing and demo session protection only."
+          title={tf("shell.plannedForTitle", { milestone: config.milestone })}
+          description={t("shell.plannedForDesc")}
           className="lg:col-span-7"
-          action={<Badge variant="gold">Coming in M{config.milestone}</Badge>}
+          action={<Badge variant="gold">{tf("shell.comingIn", { milestone: config.milestone })}</Badge>}
         >
           <ul className="space-y-2.5">
             {config.plannedFeatures.map((feature) => (
@@ -118,27 +118,27 @@ function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
         </SectionCard>
 
         <SectionCard
-          title="Role Scope & Session Details"
-          description="Only non-sensitive fictional identifiers are held in browser state."
+          title={t("shell.scopeTitle")}
+          description={t("shell.scopeDesc")}
           className="lg:col-span-5"
         >
           <dl className="divide-y divide-border rounded-lg border border-border bg-background/60 text-sm">
             <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Account ID</dt>
+              <dt className="text-muted-foreground">{t("shell.accountId")}</dt>
               <dd className="font-mono text-xs text-foreground">
                 {session?.accountId}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Email</dt>
-              <dd className="font-mono text-xs text-secondary">{session?.email}</dd>
+              <dt className="text-muted-foreground">{t("common.email")}</dt>
+              <dd className="font-mono text-xs text-secondary break-all">{session?.email}</dd>
             </div>
             <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
-              <dt className="text-muted-foreground">Allowed Roles</dt>
+              <dt className="text-muted-foreground">{t("shell.allowedRoles")}</dt>
               <dd className="flex flex-wrap justify-end gap-1">
                 {config.allowedRoles.map((role) => (
                   <Badge key={role} variant="navy" className="capitalize">
-                    {role}
+                    {t(`role.${role}`)}
                   </Badge>
                 ))}
               </dd>
@@ -152,7 +152,7 @@ function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
           {activeAccount && activeAccount.accessibleRoutes.length > 1 ? (
             <div className="mt-4 space-y-2 border-t border-border pt-4">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Permitted Shells for Your Role
+                {t("shell.permittedShells")}
               </p>
               <div className="flex flex-wrap gap-2">
                 {activeAccount.accessibleRoutes.map((route) => (
@@ -179,7 +179,7 @@ function PortalShellContent({ config }: { config: ProtectedShellConfig }) {
               href="/architecture"
               className={buttonClasses({ variant: "link", size: "sm" })}
             >
-              View 63-Screen Plan <ArrowRight className="h-3.5 w-3.5" />
+              {t("shell.viewPlan")} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </SectionCard>

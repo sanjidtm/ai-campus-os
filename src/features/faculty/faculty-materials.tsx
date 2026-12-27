@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
 import { RouteGuard } from "@/features/auth/route-guard";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useLocale } from "@/i18n/use-locale";
 import type { MaterialType, StudyMaterialItem } from "@/types";
 
 export function FacultyMaterialsView() {
@@ -26,6 +27,7 @@ export function FacultyMaterialsView() {
 }
 
 function FacultyMaterialsContent() {
+  const { t, tf } = useLocale();
   const { data, facultySubjects, getSubjectLabel, saveMaterial, deleteMaterial } =
     usePortalData();
   const [editingId, setEditingId] = React.useState<string | null>(null);
@@ -65,7 +67,7 @@ function FacultyMaterialsContent() {
     setError(null);
     setFeedback(null);
     if (title.trim().length < 4) {
-      setError("Please enter a material title (at least 4 characters).");
+      setError(t("faculty.matErr"));
       return;
     }
     saveMaterial({
@@ -78,7 +80,7 @@ function FacultyMaterialsContent() {
       summary: summary.trim() || "Placeholder study material entry.",
       previewContent: `Demo Preview for "${title.trim()}": ${summary.trim() || "Uploaded via Faculty demo CRUD."}`,
     });
-    setFeedback(editingId ? "Material updated (live in Student Portal)." : "Material added (live in Student Portal).");
+    setFeedback(editingId ? t("faculty.matUpdated") : t("faculty.matCreated"));
     resetForm();
   };
 
@@ -86,17 +88,17 @@ function FacultyMaterialsContent() {
     <div className="flex flex-col gap-6">
       <DemoModeBanner />
       <PageHeader
-        eyebrow="Faculty Demo CRUD"
-        title="Study Materials"
-        description="Publish, edit, or remove fictional study material placeholders synced to /student/materials."
+        eyebrow={t("faculty.matEyebrow")}
+        title={t("faculty.matTitle")}
+        description={t("faculty.matDesc")}
       />
       <div className="grid gap-6 lg:grid-cols-12">
-        <SectionCard title={editingId ? "Edit Material" : "Add Study Material"} className="lg:col-span-5">
+        <SectionCard title={editingId ? t("faculty.matEditTitle") : t("faculty.matNewTitle")} className="lg:col-span-5">
           <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             {error ? <Alert variant="destructive">{error}</Alert> : null}
             {feedback ? <Alert variant="success">{feedback}</Alert> : null}
             <div className="space-y-1">
-              <Label htmlFor="fm-sub">Subject</Label>
+              <Label htmlFor="fm-sub">{t("common.subject")}</Label>
               <Select id="fm-sub" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
                 {facultySubjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.code} · {s.title}</option>
@@ -104,59 +106,59 @@ function FacultyMaterialsContent() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fm-title">Title</Label>
+              <Label htmlFor="fm-title">{t("common.title")}</Label>
               <Input id="fm-title" value={title} onChange={(e) => setTitle(e.target.value)} />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor="fm-type">Type</Label>
+                <Label htmlFor="fm-type">{t("common.type")}</Label>
                 <Select id="fm-type" value={type} onChange={(e) => setType(e.target.value as MaterialType)}>
-                  <option value="notes">Notes</option>
-                  <option value="pdf">PDF Placeholder</option>
-                  <option value="slides">Slides</option>
-                  <option value="lab_guide">Lab Guide</option>
+                  <option value="notes">{t("faculty.matTypeNotes")}</option>
+                  <option value="pdf">{t("faculty.matTypePdf")}</option>
+                  <option value="slides">{t("faculty.matTypeSlides")}</option>
+                  <option value="lab_guide">{t("faculty.matTypeLabGuide")}</option>
                 </Select>
               </div>
               <div className="space-y-1">
-                <Label htmlFor="fm-mod">Module</Label>
+                <Label htmlFor="fm-mod">{t("faculty.matModule")}</Label>
                 <Input id="fm-mod" value={moduleLabel} onChange={(e) => setModuleLabel(e.target.value)} />
               </div>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="fm-sum">Summary</Label>
+              <Label htmlFor="fm-sum">{t("faculty.matSummary")}</Label>
               <Textarea id="fm-sum" value={summary} onChange={(e) => setSummary(e.target.value)} />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button type="submit" variant="secondary">
                 {editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                {editingId ? "Update" : "Publish"}
+                {editingId ? t("common.update") : t("faculty.matPublish")}
               </Button>
               {editingId ? (
-                <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button>
+                <Button type="button" variant="outline" onClick={resetForm}>{t("common.cancel")}</Button>
               ) : null}
             </div>
           </form>
         </SectionCard>
 
-        <SectionCard title={`Published Materials (${items.length})`} className="lg:col-span-7">
+        <SectionCard title={tf("faculty.matListTitle", { count: items.length })} className="lg:col-span-7">
           <div className="space-y-3">
             {items.map((item) => (
               <div key={item.id} className="rounded-xl border border-border bg-background/60 p-3.5 space-y-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-secondary">{getSubjectLabel(item.subjectId)}</span>
                   <Badge variant="outline" className="uppercase text-[10px]">{item.type.replace("_", " ")}</Badge>
                 </div>
                 <p className="text-sm font-semibold text-foreground">{item.title}</p>
                 <p className="text-xs text-muted-foreground">{item.moduleLabel} · {item.summary}</p>
-                <div className="flex items-center gap-2 pt-1">
-                  <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEdit(item)}>
-                    <Pencil className="h-3.5 w-3.5" /> Edit
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Button type="button" variant="outline" size="sm" className="h-9 sm:h-8 text-xs" onClick={() => handleEdit(item)}>
+                    <Pencil className="h-3.5 w-3.5" /> {t("common.edit")}
                   </Button>
                   <ConfirmDeleteButton
                     itemLabel={item.title}
                     onConfirm={() => {
                       deleteMaterial(item.id);
-                      setFeedback(`Deleted "${item.title}".`);
+                      setFeedback(tf("faculty.asgDeleted", { title: item.title }));
                     }}
                   />
                 </div>

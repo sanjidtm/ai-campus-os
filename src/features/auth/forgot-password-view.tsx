@@ -11,10 +11,12 @@ import { Label } from "@/components/ui/label";
 import { DemoModeBanner } from "@/components/shared/demo-mode-banner";
 import { PageHeader } from "@/components/shared/page-header";
 import { findDemoAccountByEmail } from "@/data/demo-accounts";
+import { useLocale } from "@/i18n/use-locale";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ForgotPasswordView() {
+  const { t, tf } = useLocale();
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [submittedAccount, setSubmittedAccount] = React.useState<string | null>(null);
@@ -26,19 +28,17 @@ export function ForgotPasswordView() {
 
     const trimmed = email.trim();
     if (!trimmed) {
-      setError("Please enter your fictional @demo.edu email address.");
+      setError(t("auth.forgotErrRequired"));
       return;
     }
     if (!EMAIL_PATTERN.test(trimmed)) {
-      setError("Please enter a valid email address.");
+      setError(t("auth.errEmailInvalid"));
       return;
     }
 
     const match = findDemoAccountByEmail(trimmed);
     if (!match) {
-      setError(
-        "No fictional demo account matches that email. Try student@demo.edu, parent@demo.edu, faculty@demo.edu, or admin@demo.edu."
-      );
+      setError(t("auth.forgotErrUnknown"));
       return;
     }
 
@@ -50,13 +50,13 @@ export function ForgotPasswordView() {
       <DemoModeBanner />
 
       <PageHeader
-        eyebrow="Milestone 2 · Authentication (Demo)"
-        title="Forgot Password (Demo Flow)"
-        description="Simulates a password-recovery request with field-level validation. No emails are ever sent in Phase 1."
+        eyebrow={t("auth.forgotEyebrow")}
+        title={t("auth.forgotTitle")}
+        description={t("auth.forgotDesc")}
         actions={
           <Link href="/login" className={buttonClasses({ variant: "outline" })}>
             <ArrowLeft className="h-4 w-4" />
-            Back to Login
+            {t("auth.backToLogin")}
           </Link>
         }
       />
@@ -64,39 +64,33 @@ export function ForgotPasswordView() {
       <Card className="max-w-xl">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-secondary" />
-            Request a demo recovery link
+            <KeyRound className="h-5 w-5 text-secondary shrink-0" />
+            {t("auth.forgotCardTitle")}
           </CardTitle>
-          <CardDescription>
-            Enter one of the four fictional @demo.edu identities to preview the recovery confirmation.
-          </CardDescription>
+          <CardDescription>{t("auth.forgotCardDesc")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             {submittedAccount ? (
-              <Alert variant="success" title="Demo Recovery Simulated">
+              <Alert variant="success" title={t("auth.forgotSuccessTitle")}>
                 <div className="space-y-2">
-                  <p>
-                    No email was actually sent, because this app is in{" "}
-                    <strong>DEMO MODE</strong>. In Phase 2, Supabase Auth will deliver a
-                    real recovery link to verified users.
-                  </p>
-                  <p className="text-xs font-mono text-foreground">
-                    Matched fictional account: {submittedAccount}
+                  <p>{t("auth.forgotSuccessBody")}</p>
+                  <p className="text-xs font-mono text-foreground break-all">
+                    {tf("auth.matchedAccount", { email: submittedAccount })}
                   </p>
                   <Link
                     href="/reset-password"
                     className={buttonClasses({ variant: "secondary", size: "sm" })}
                   >
                     <RefreshCcw className="h-3.5 w-3.5" />
-                    Continue to Demo Reset Screen
+                    {t("auth.continueToReset")}
                   </Link>
                 </div>
               </Alert>
             ) : null}
 
             <div className="space-y-1.5">
-              <Label htmlFor="forgot-email">Demo Account Email</Label>
+              <Label htmlFor="forgot-email">{t("auth.emailLabel")}</Label>
               <Input
                 id="forgot-email"
                 type="email"
@@ -116,7 +110,7 @@ export function ForgotPasswordView() {
                 </p>
               ) : (
                 <p id="forgot-email-hint" className="text-xs text-muted-foreground">
-                  Example: student@demo.edu, parent@demo.edu, faculty@demo.edu, admin@demo.edu
+                  {t("auth.forgotHint")}
                 </p>
               )}
             </div>
@@ -124,13 +118,13 @@ export function ForgotPasswordView() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Button type="submit" variant="default">
                 <MailCheck className="h-4 w-4" />
-                Simulate Recovery Request
+                {t("auth.simulateRecovery")}
               </Button>
               <Link
                 href="/reset-password"
                 className={buttonClasses({ variant: "ghost" })}
               >
-                Open Reset Password
+                {t("auth.openResetPassword")}
               </Link>
             </div>
           </form>

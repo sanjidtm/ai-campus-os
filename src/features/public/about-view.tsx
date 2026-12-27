@@ -11,81 +11,59 @@ import { SectionCard } from "@/components/shared/section-card";
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { useLocale } from "@/i18n/use-locale";
 
-const PLATFORM_PRINCIPLES = [
-  {
-    icon: Target,
-    title: "Configurable Pilot First",
-    desc: "Department names, codes, courses, semesters, and faculty assignments live in central config files — never hardcoded unverified facts.",
-  },
-  {
-    icon: Layers,
-    title: "Single Modular Platform",
-    desc: "One Next.js App Router codebase powers public info, 4 role portals, AI Digital Library, and AI Virtual Lab with shared design tokens.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Demo Safety by Default",
-    desc: "Phase 1 uses strictly fictional demo records, displays visible DEMO MODE banners, and avoids storing passwords or personal data.",
-  },
-  {
-    icon: Compass,
-    title: "Supabase-Ready Architecture",
-    desc: "Typed repository/service interfaces prepare Phase 2 migration to Supabase, PostgreSQL, server-side authentication, and RLS policies.",
-  },
-];
-
-const DELIVERY_PHASES = [
-  {
-    phase: "Phase 1 (Current)",
-    badge: "Active Prototype",
-    tone: "gold" as const,
-    detail:
-      "Interactive frontend prototype across 63 planned main screens in English and Malayalam using fictional demo data only.",
-  },
-  {
-    phase: "Phase 2 (Target)",
-    badge: "Backend Migration",
-    tone: "teal" as const,
-    detail:
-      "Verified institutional data, Supabase + PostgreSQL schema, server-side auth, RLS policies, and approved policies.",
-  },
-  {
-    phase: "Future Expansion",
-    badge: "AI & Labs",
-    tone: "navy" as const,
-    detail:
-      "Institution-approved RAG indexing over licensed library content and validated academic Virtual Lab integrations.",
-  },
-];
-
 export function AboutView() {
-  const { t } = useLocale();
+  const { t, tf } = useLocale();
+
+  const principles = [
+    { icon: Target, title: t("about.principle1Title"), desc: t("about.principle1Desc") },
+    { icon: Layers, title: t("about.principle2Title"), desc: t("about.principle2Desc") },
+    { icon: ShieldCheck, title: t("about.principle3Title"), desc: t("about.principle3Desc") },
+    { icon: Compass, title: t("about.principle4Title"), desc: t("about.principle4Desc") },
+  ];
+
+  const phases = [
+    {
+      phase: t("about.phase1Title"),
+      badge: t("about.phase1Badge"),
+      tone: "gold" as const,
+      detail: t("about.phase1Desc"),
+    },
+    {
+      phase: t("about.phase2Title"),
+      badge: t("about.phase2Badge"),
+      tone: "teal" as const,
+      detail: t("about.phase2Desc"),
+    },
+    {
+      phase: t("about.phase3Title"),
+      badge: t("about.phase3Badge"),
+      tone: "navy" as const,
+      detail: t("about.phase3Desc"),
+    },
+  ];
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
       <PageHeader
-        eyebrow="About · Phase 1 Prototype"
+        eyebrow={t("about.eyebrow")}
         title={t("about.title")}
         description={t("about.subtitle")}
         actions={
           <Link href="/architecture" className={buttonClasses({ variant: "outline" })}>
-            View Technical Architecture <ArrowRight className="h-4 w-4" />
+            {t("about.viewArchitecture")} <ArrowRight className="h-4 w-4" />
           </Link>
         }
       />
 
-      <Alert variant="warning" title="Transparency & Official Data Policy">
-        This prototype is built for the{" "}
-        <strong>
-          {INSTITUTION_CONFIG.name}, {INSTITUTION_CONFIG.university}
-        </strong>{" "}
-        context without inventing official history, rankings, accreditation claims,
-        logos, staff names, fees, or academic regulations. Unresolved institutional
-        fields are tracked openly in <code>docs/ASSUMPTIONS.md</code>.
+      <Alert variant="warning" title={t("about.policyTitle")}>
+        {tf("about.policyBody", {
+          institution: INSTITUTION_CONFIG.name,
+          university: INSTITUTION_CONFIG.university,
+        })}
       </Alert>
 
       <section className="grid gap-5 md:grid-cols-2">
-        {PLATFORM_PRINCIPLES.map((item) => {
+        {principles.map((item) => {
           const Icon = item.icon;
           return (
             <Card key={item.title}>
@@ -103,12 +81,9 @@ export function AboutView() {
         })}
       </section>
 
-      <SectionCard
-        title="Phased Delivery Strategy"
-        description="Strict scope boundaries keep each milestone verifiable and honest about production readiness."
-      >
+      <SectionCard title={t("about.phasesTitle")} description={t("about.phasesDesc")}>
         <div className="grid gap-4 md:grid-cols-3">
-          {DELIVERY_PHASES.map((item) => (
+          {phases.map((item) => (
             <Card key={item.phase} className="bg-background/60 shadow-none">
               <CardHeader className="pb-2">
                 <Badge variant={item.tone} className="w-fit">
@@ -128,13 +103,13 @@ export function AboutView() {
 
       <div className="flex flex-wrap gap-3">
         <Link href="/departments" className={buttonClasses({ variant: "default" })}>
-          Explore Departments <ArrowRight className="h-4 w-4" />
+          {t("about.exploreDepartments")} <ArrowRight className="h-4 w-4" />
         </Link>
         <Link href="/faculty-directory" className={buttonClasses({ variant: "outline" })}>
-          View Demo Faculty Directory
+          {t("about.viewFaculty")}
         </Link>
         <Link href="/login" className={buttonClasses({ variant: "secondary" })}>
-          Try Demo Login
+          {t("about.tryLogin")}
         </Link>
       </div>
     </div>
