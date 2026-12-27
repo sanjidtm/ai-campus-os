@@ -27,10 +27,12 @@ These fields must be supplied and verified by the institution before replacing t
 | Fees & Compliance | Fee structure, payment provider approval, data retention policy, privacy/consent notices, institutional hosting & DPDP/security review |
 | Library & Virtual Lab | Licensed/faculty-approved study materials for RAG indexing, approved syllabus-aligned lab experiments and validation criteria |
 
-## Known Limitations at Milestone 1
+## Known Limitations at Milestone 2
 
-- **No authentication or portals yet:** Login, role selection, and all 63 portal/library/lab routes belong to Milestones 2–7.
-- **No backend or live AI:** All service contracts are typed interfaces awaiting demo services (Milestones 2–7) and Supabase + PostgreSQL (Phase 2).
+- **Client-side demo auth only:** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, and all protected route guards are strictly client-side UX simulations — **not** production authentication or authorization. Real security requires Phase 2 server-side auth + RLS.
+- **Any 4+ character passphrase accepted in Demo Login:** To avoid hardcoding credentials or secrets, `/login` validates format (`>= 4` chars) against known `@demo.edu` identities without verifying against a backend or storing the passphrase. `/reset-password` enforces `>= 8` chars + match confirmation and clears both inputs on submit.
+- **No portal features, Public Website, AI Library, or Virtual Lab features yet:** All six protected routes render Milestone 2 shells showing scope boundaries and planned milestone deliverables only. Features are locked until Milestones 3–7.
 - **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without adding a caching service worker prematurely.
-- **Full Malayalam content pending:** Shell, navigation, and foundation labels are localized; remaining screens will be localized as built and polished in Milestone 8.
-- **Reset control scope:** In Milestone 1, "Reset Demo Preferences" resets non-sensitive local UI preferences (theme and language). Demo entity dataset reset will be wired in when mock CRUD data arrives in Milestones 4–5.
+- **Partial Malayalam copy:** Shell, navigation, auth status headers, role labels, and guard disclaimers are localized in EN/ML; complete form-level and screen-by-screen Malayalam copy across all 63 screens lands in Milestone 8.
+- **Reset Demo scope:** Clears the fictional demo session (`ai-campus-os.demo-session`) and local UI preferences (`theme`, `locale`). Mock CRUD dataset resets will be added alongside entity data in Milestones 4–5.
+- **Raw `localStorage` inspection note:** Automated browser QA verified UI session behavior, sign-out, reset, and zero console errors across all 13 routes; direct `localStorage` key inspection inside the browser sandbox was blocked by tooling constraints, so `src/services/demo-storage.ts` was verified by code inspection to store only `{ accountId, role, email, displayName, signedInAt, isDemoSession }`.

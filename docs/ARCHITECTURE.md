@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 1 (Foundation) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 2 (Demo Auth & Role Shells) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -31,18 +31,30 @@ src/
 │   ├── page.tsx              # Milestone 1 Foundation overview
 │   ├── design-system/        # Interactive UI & token showcase
 │   ├── architecture/         # Architecture, 63-screen plan, and pilot config view
+│   ├── login/                # Demo sign-in (/login)
+│   ├── select-role/          # Fictional role selector (/select-role)
+│   ├── forgot-password/      # Simulated demo recovery (/forgot-password)
+│   ├── reset-password/       # Simulated demo reset (/reset-password)
+│   ├── student/              # Protected route shell (student)
+│   ├── parent/               # Protected route shell (parent)
+│   ├── faculty/              # Protected route shell (faculty)
+│   ├── admin/                # Protected route shell (admin)
+│   ├── library/              # Protected workspace shell (student, faculty, admin)
+│   ├── virtual-lab/          # Protected workspace shell (student, faculty, admin)
 │   └── not-found.tsx         # Branded 404 page
 ├── components/
 │   ├── ui/                   # Accessible reusable UI primitives (Button, Card, Badge, Input, etc.)
 │   ├── shared/               # Cross-app blocks (DemoModeBanner, ThemeToggle, LanguageToggle, StatCard, etc.)
-│   └── layout/               # AppShell, Desktop Sidebar, TopHeader, Mobile Navigation Drawer
-├── config/                   # Configurable institution, pilot department, site, and navigation metadata
+│   └── layout/               # AppShell, Role-Aware Sidebar, TopHeader, Mobile Navigation Drawer
+├── config/                   # Configurable institution, pilot department, site, portal shells & navigation
+├── data/                     # Fictional demo account registry (no passwords or real data)
 ├── features/
-│   └── foundation/           # Milestone 1 feature views (kept separate from route pages)
+│   ├── foundation/           # Milestone 1 feature views
+│   └── auth/                 # Milestone 2 demo session, auth views, RouteGuard, PortalShellView
 ├── i18n/                     # English (`en`) and Malayalam (`ml`) dictionaries & locale provider
 ├── lib/                      # Pure helpers (`cn`, attendance formula helper)
-├── services/                 # Typed service interfaces (Supabase-ready) & safe demo-storage helpers
-└── types/                    # Shared TypeScript interfaces for UI and domain entities
+├── services/                 # Typed service interfaces (Supabase-ready), demo auth service & safe storage
+└── types/                    # Shared TypeScript interfaces for UI, domain entities, and demo session
 ```
 
 ## Layering Rules
@@ -83,6 +95,19 @@ Shared utility routes (`/ai-assistant`, `/profile`, `/settings`) will be introdu
 | English Font | `Inter` | Default sans-serif typography |
 | Malayalam Font | `Noto Sans Malayalam` | Applied automatically when locale is `ml` or for Malayalam text |
 | Themes | Light & Dark | Persistent preference with accessible contrast ratios |
+
+## Demo Role Access Matrix (Milestone 2 Client-Side Guard)
+
+| Route Shell | Allowed Fictional Roles | Notes |
+| --- | --- | --- |
+| `/student` | `student` | Redirects signed-out users to `/login?next=%2Fstudent` |
+| `/parent` | `parent` | Isolated strictly to linked fictional student scope |
+| `/faculty` | `faculty` | Assigned demo classes scope |
+| `/admin` | `admin` | Pilot department admin scope |
+| `/library` | `student`, `faculty`, `admin` | Parent sees Access Denied (Demo Guard) |
+| `/virtual-lab` | `student`, `faculty`, `admin` | Parent sees Access Denied (Demo Guard) |
+
+> **Security Boundary:** This matrix is implemented strictly as a **demo-only client-side UX guard**. In Phase 2, all authorization must be enforced server-side via Supabase Auth and PostgreSQL Row-Level Security (RLS).
 
 ## Attendance Formula Standard
 

@@ -26,14 +26,14 @@ import { SITE_CONFIG } from "@/config/site";
 import { useLocale } from "@/i18n/use-locale";
 
 const DELIVERABLES = [
-  "Single Next.js App Router project with TypeScript strict mode & Tailwind CSS",
-  "Brand color tokens (#102A43 navy, #236B61 teal, #F4F7FA canvas, #D6A84F gold)",
-  "Inter (English) and Noto Sans Malayalam fonts via next/font/google",
-  "Persistent light & dark themes with no-flash initialization script",
-  "Responsive desktop collapsible sidebar + top header + mobile drawer",
-  "Accessible reusable UI primitives & shared cross-portal blocks",
-  "English/Malayalam i18n dictionary foundation and live switcher",
-  "Typed domain entities, service interfaces (Supabase-ready), and PWA manifest",
+  "M1: Single Next.js App Router project with TypeScript strict mode & Tailwind CSS",
+  "M1: Brand tokens (#102A43, #236B61, #F4F7FA, #D6A84F), light & dark themes, Inter & Noto Sans Malayalam",
+  "M1: Responsive desktop collapsible sidebar, top header, mobile drawer & reusable UI primitives",
+  "M1: Configurable pilot context, typed domain/service contracts & PWA manifest",
+  "M2: Four demo auth screens (/login, /select-role, /forgot-password, /reset-password)",
+  "M2: Non-sensitive DemoSessionProvider storing fictional role/account ID only (no passwords)",
+  "M2: Role-aware navigation for Student, Parent, Faculty & Admin with logout and reset controls",
+  "M2: Protected route shells (/student, /parent, /faculty, /admin, /library, /virtual-lab) with access-denied guard",
 ];
 
 export function FoundationOverview() {
@@ -49,13 +49,19 @@ export function FoundationOverview() {
         description={t("overview.subtitle")}
         actions={
           <>
-            <Link href="/design-system" className={buttonClasses({ variant: "default" })}>
+            <Link href="/login" className={buttonClasses({ variant: "default" })}>
+              {t("nav.login")}
+            </Link>
+            <Link href="/select-role" className={buttonClasses({ variant: "secondary" })}>
+              {t("nav.selectRole")}
+            </Link>
+            <Link href="/design-system" className={buttonClasses({ variant: "outline" })}>
               <Palette className="h-4 w-4" />
               {t("overview.ctaDesignSystem")}
             </Link>
             <Link
               href="/architecture"
-              className={buttonClasses({ variant: "outline" })}
+              className={buttonClasses({ variant: "ghost" })}
             >
               <Compass className="h-4 w-4" />
               {t("overview.ctaArchitecture")}
@@ -70,8 +76,8 @@ export function FoundationOverview() {
       >
         <StatCard
           label={t("overview.statMilestones")}
-          value="1 / 9"
-          caption="Milestone 1 completed; Milestones 2–9 await approval"
+          value="2 / 9"
+          caption="Milestones 1 & 2 completed; M3–M9 await approval"
           icon={<Layers className="h-5 w-5" />}
           tone="navy"
         />
@@ -163,8 +169,9 @@ export function FoundationOverview() {
               <CardContent className="flex items-start gap-2.5 p-3.5 text-xs text-foreground">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6F14] dark:text-[#F4D285]" />
                 <p className="leading-relaxed text-muted-foreground">
-                  Milestone 1 intentionally excludes authentication, portals, demo CRUD,
-                  AI Library, and Virtual Lab until Milestone 1 is reviewed and approved.
+                  Milestone 2 adds demo-only client-side authentication and protected route
+                  shells. Public website, portal features, AI Library, and Virtual Lab
+                  features remain locked for Milestones 3–7.
                 </p>
               </CardContent>
             </Card>

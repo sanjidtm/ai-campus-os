@@ -1,8 +1,7 @@
-import type { BlueprintArea, MilestoneSummary, NavItem } from "@/types";
+import type { BlueprintArea, DemoRole, MilestoneSummary, NavItem } from "@/types";
 
 /**
- * Active navigation links shipped in Milestone 1.
- * Every route listed here is a live, working page (zero dead links).
+ * Active Foundation routes (Milestone 1).
  */
 export const ACTIVE_NAV_ITEMS: readonly NavItem[] = [
   {
@@ -32,19 +31,157 @@ export const ACTIVE_NAV_ITEMS: readonly NavItem[] = [
 ];
 
 /**
- * Planned portal/module entries shown for orientation in the sidebar.
- * Each safely routes to its corresponding blueprint section inside /architecture.
+ * Active Demo Authentication routes (Milestone 2).
+ */
+export const AUTH_NAV_ITEMS: readonly NavItem[] = [
+  {
+    id: "login",
+    labelKey: "nav.login",
+    href: "/login",
+    icon: "LogIn",
+    status: "completed",
+    milestone: 2,
+  },
+  {
+    id: "select-role",
+    labelKey: "nav.selectRole",
+    href: "/select-role",
+    icon: "UserCog",
+    status: "completed",
+    milestone: 2,
+  },
+  {
+    id: "forgot-password",
+    labelKey: "nav.forgotPassword",
+    href: "/forgot-password",
+    icon: "KeyRound",
+    status: "completed",
+    milestone: 2,
+  },
+  {
+    id: "reset-password",
+    labelKey: "nav.resetPassword",
+    href: "/reset-password",
+    icon: "RefreshCcw",
+    status: "completed",
+    milestone: 2,
+  },
+];
+
+/**
+ * Role-aware protected route shells (Milestone 2).
+ * Each role only receives direct portal links appropriate to its fictional scope.
+ */
+const PORTAL_NAV_BY_ROLE: Record<DemoRole, readonly NavItem[]> = {
+  student: [
+    {
+      id: "student-shell",
+      labelKey: "nav.studentPortal",
+      href: "/student",
+      icon: "GraduationCap",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+    {
+      id: "library-shell",
+      labelKey: "nav.aiLibrary",
+      href: "/library",
+      icon: "Library",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+    {
+      id: "virtual-lab-shell",
+      labelKey: "nav.virtualLab",
+      href: "/virtual-lab",
+      icon: "FlaskConical",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+  ],
+  parent: [
+    {
+      id: "parent-shell",
+      labelKey: "nav.parentPortal",
+      href: "/parent",
+      icon: "Users",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+  ],
+  faculty: [
+    {
+      id: "faculty-shell",
+      labelKey: "nav.facultyPortal",
+      href: "/faculty",
+      icon: "BookOpenCheck",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+    {
+      id: "library-shell",
+      labelKey: "nav.aiLibrary",
+      href: "/library",
+      icon: "Library",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+    {
+      id: "virtual-lab-shell",
+      labelKey: "nav.virtualLab",
+      href: "/virtual-lab",
+      icon: "FlaskConical",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+  ],
+  admin: [
+    {
+      id: "admin-shell",
+      labelKey: "nav.adminPortal",
+      href: "/admin",
+      icon: "Building2",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+    {
+      id: "library-shell",
+      labelKey: "nav.aiLibrary",
+      href: "/library",
+      icon: "Library",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+    {
+      id: "virtual-lab-shell",
+      labelKey: "nav.virtualLab",
+      href: "/virtual-lab",
+      icon: "FlaskConical",
+      status: "completed",
+      milestone: 2,
+      badge: "Shell",
+    },
+  ],
+};
+
+export function getRoleNavItems(role: DemoRole): readonly NavItem[] {
+  return PORTAL_NAV_BY_ROLE[role];
+}
+
+/**
+ * Planned module entries shown when signed out for orientation.
+ * Safely link to their corresponding sections in /architecture (zero dead links).
  */
 export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
-  {
-    id: "auth",
-    labelKey: "nav.auth",
-    href: "/architecture#area-auth",
-    icon: "ShieldCheck",
-    status: "planned",
-    milestone: 2,
-    badge: "M2",
-  },
   {
     id: "public-site",
     labelKey: "nav.publicSite",
@@ -57,56 +194,56 @@ export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
   {
     id: "student-portal",
     labelKey: "nav.studentPortal",
-    href: "/architecture#area-student",
+    href: "/student",
     icon: "GraduationCap",
-    status: "planned",
-    milestone: 4,
-    badge: "M4",
+    status: "completed",
+    milestone: 2,
+    badge: "Guard",
   },
   {
     id: "parent-portal",
     labelKey: "nav.parentPortal",
-    href: "/architecture#area-parent",
+    href: "/parent",
     icon: "Users",
-    status: "planned",
-    milestone: 4,
-    badge: "M4",
+    status: "completed",
+    milestone: 2,
+    badge: "Guard",
   },
   {
     id: "faculty-portal",
     labelKey: "nav.facultyPortal",
-    href: "/architecture#area-faculty",
+    href: "/faculty",
     icon: "BookOpenCheck",
-    status: "planned",
-    milestone: 5,
-    badge: "M5",
+    status: "completed",
+    milestone: 2,
+    badge: "Guard",
   },
   {
     id: "admin-portal",
     labelKey: "nav.adminPortal",
-    href: "/architecture#area-admin",
+    href: "/admin",
     icon: "Building2",
-    status: "planned",
-    milestone: 5,
-    badge: "M5",
+    status: "completed",
+    milestone: 2,
+    badge: "Guard",
   },
   {
     id: "ai-library",
     labelKey: "nav.aiLibrary",
-    href: "/architecture#area-library",
+    href: "/library",
     icon: "Library",
-    status: "planned",
-    milestone: 6,
-    badge: "M6",
+    status: "completed",
+    milestone: 2,
+    badge: "Guard",
   },
   {
     id: "virtual-lab",
     labelKey: "nav.virtualLab",
-    href: "/architecture#area-lab",
+    href: "/virtual-lab",
     icon: "FlaskConical",
-    status: "planned",
-    milestone: 7,
-    badge: "M7",
+    status: "completed",
+    milestone: 2,
+    badge: "Guard",
   },
 ];
 
@@ -123,11 +260,11 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
   {
     id: "area-auth",
     name: "Authentication (Demo)",
-    routePrefix: "/login, /select-role",
+    routePrefix: "/login, /select-role, /forgot-password, /reset-password",
     milestone: 2,
     screenCount: 4,
-    status: "planned",
-    description: "Fictional demo sign-in and role selection screens (never production auth).",
+    status: "completed",
+    description: "Fictional demo sign-in, role selection, forgot-password, and reset-password flows (never production auth).",
   },
   {
     id: "area-student",
@@ -136,7 +273,7 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     milestone: 4,
     screenCount: 12,
     status: "planned",
-    description: "Dashboard, profile, attendance, timetable, subjects, assignments, materials, exams, results, leave, notifications, AI assistant.",
+    description: "Protected shell active in M2. Dashboard, attendance, timetable, assignments, exams, results, leave & AI assistant in M4.",
   },
   {
     id: "area-parent",
@@ -145,7 +282,7 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     milestone: 4,
     screenCount: 6,
     status: "planned",
-    description: "Scoped view of the single linked fictional student's attendance, performance, fees demo status, notices, and communication.",
+    description: "Protected shell active in M2. Linked fictional student attendance, performance, fees demo & notices in M4.",
   },
   {
     id: "area-faculty",
@@ -154,7 +291,7 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     milestone: 5,
     screenCount: 9,
     status: "planned",
-    description: "Assigned classes, attendance marking, timetable, students, assignments, materials, marks/exams, and AI teaching demo.",
+    description: "Protected shell active in M2. Assigned classes, attendance marking, assignments, marks & AI demo in M5.",
   },
   {
     id: "area-admin",
@@ -163,7 +300,7 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     milestone: 5,
     screenCount: 12,
     status: "planned",
-    description: "Configurable pilot department, users, students, faculty, courses, attendance, timetable, exams, library, lab, settings & demo CRUD.",
+    description: "Protected shell active in M2. Pilot department, users, courses, attendance, exams, library & lab CRUD in M5.",
   },
   {
     id: "area-library",
@@ -172,7 +309,7 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     milestone: 6,
     screenCount: 6,
     status: "planned",
-    description: "Browse/filter resources, sample PDF viewer, saved items, admin metadata demo, and labelled sample AI chat with citations.",
+    description: "Protected shell active in M2. Resource browser, sample PDF viewer, saved items & sample AI chat in M6.",
   },
   {
     id: "area-lab",
@@ -181,7 +318,7 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     milestone: 7,
     screenCount: 7,
     status: "planned",
-    description: "Experiment catalogue, details, working Ohm's Law simulator (I = V / R), AI lab assistant demo, report, and history.",
+    description: "Protected shell active in M2. Catalogue, Ohm's Law simulator (I = V / R), report & history in M7.",
   },
 ];
 
@@ -195,8 +332,8 @@ export const MILESTONES: readonly MilestoneSummary[] = [
   {
     id: 2,
     title: "Demo Auth & Role Navigation",
-    scope: "Demo login, role selector (student, parent, faculty, admin), role-aware navigation, route shells.",
-    status: "planned",
+    scope: "Demo login, role selector, forgot/reset password screens, non-sensitive session context, role-aware navigation, protected route shells.",
+    status: "completed",
     screensCount: 4,
   },
   {

@@ -4,6 +4,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/shared/theme-provider";
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { SITE_CONFIG } from "@/config/site";
+import { DemoSessionProvider } from "@/features/auth/demo-session-provider";
 import { LocaleProvider } from "@/i18n/use-locale";
 import "./globals.css";
 
@@ -60,7 +61,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider>
           <LocaleProvider>
-            <AppShell>{children}</AppShell>
+            <DemoSessionProvider>
+              <AppShell>{children}</AppShell>
+            </DemoSessionProvider>
           </LocaleProvider>
         </ThemeProvider>
       </body>

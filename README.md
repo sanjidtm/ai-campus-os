@@ -4,24 +4,29 @@
 
 AI Campus OS is a Phase 1 interactive frontend prototype of an AI-powered smart campus management platform for the Institute of Engineering and Technology, University of Calicut. The Electrical Department is the configurable pilot context (`PILOT-EE`, placeholder code).
 
-> **DEMO MODE:** This prototype uses fictional demo data only. It must not contain real student, parent, faculty, credential, payment, or production data.
+> **DEMO MODE:** This prototype uses fictional demo data only. It must not contain real student, parent, faculty, credential, payment, or production data. All authentication and route guards in Phase 1 are **demo-only client-side routing**, not production authorization.
 
-## Current Status — Milestone 1 Complete
+## Current Status — Milestone 2 Complete
 
-Milestone 1 delivers the project foundation inside a single Next.js App Router application:
+- **Milestone 1 (Foundation):** Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, brand tokens (`#102A43`, `#236B61`, `#F4F7FA`, `#D6A84F`), light/dark themes, `Inter` & `Noto Sans Malayalam` fonts, responsive layout shell, reusable UI primitives, EN/ML localization foundation, configurable pilot settings, and PWA manifest.
+- **Milestone 2 (Demo Auth & Role Shells):**
+  - Four demo authentication screens: `/login`, `/select-role`, `/forgot-password`, and `/reset-password`
+  - Fictional demo identities only: `student@demo.edu`, `parent@demo.edu`, `faculty@demo.edu`, and `admin@demo.edu`
+  - Typed `DemoSessionProvider` (`src/features/auth/demo-session-provider.tsx`) storing only non-sensitive fictional identifiers (`accountId`, `role`, `email`, `displayName`, `signedInAt`, `isDemoSession`) in `localStorage` — **never** passwords, tokens, secrets, API keys, or real personal data
+  - Role-aware sidebar, top header, and mobile navigation with Sign Out and Reset Demo controls
+  - Client-side protected route shells with redirect-to-login and cross-role Access Denied states:
+    - `/student` (`student`)
+    - `/parent` (`parent`)
+    - `/faculty` (`faculty`)
+    - `/admin` (`admin`)
+    - `/library` (`student`, `faculty`, `admin`)
+    - `/virtual-lab` (`student`, `faculty`, `admin`)
 
-- Strict TypeScript, Tailwind CSS v4, and ESLint setup
-- Brand design tokens (`#102A43` navy, `#236B61` teal, `#F4F7FA` light background, `#D6A84F` gold accent) with persistent light & dark themes
-- `Inter` (English) and `Noto Sans Malayalam` fonts via `next/font/google`
-- Shared responsive shell: desktop collapsible left sidebar + sticky top header, mobile compact header + accessible slide-over navigation drawer
-- Reusable accessible UI primitives (`Button`, `Badge`, `Card`, `Input`, `Label`, `Textarea`, `Select`, `Switch`, `Separator`, `Skeleton`, `Alert`) and shared blocks (`DemoModeBanner`, `PageHeader`, `StatCard`, `SectionCard`, `EmptyState`, `LanguageToggle`, `ThemeToggle`, `StatusPill`, `BrandMark`)
-- Typed English/Malayalam dictionary foundation (`en` / `ml`) and safe preference storage
-- Configurable pilot settings (`src/config/institution.ts`), typed domain entities (`src/types/`), and Supabase-ready service interfaces (`src/services/interfaces.ts`)
-- PWA-ready web manifest (`src/app/manifest.ts`) and original placeholder SVG icon (`src/app/icon.svg`)
-- Live Milestone 1 routes:
-  - `/` — Foundation overview
-  - `/design-system` — Interactive design tokens & reusable component showcase
-  - `/architecture` — Modular architecture, 63-screen blueprint map, and unresolved institution data
+## Live Routes (Milestones 1 & 2)
+
+- Foundation: `/`, `/design-system`, `/architecture`
+- Demo Auth: `/login`, `/select-role`, `/forgot-password`, `/reset-password`
+- Protected Route Shells: `/student`, `/parent`, `/faculty`, `/admin`, `/library`, `/virtual-lab`
 
 ## Running Locally
 
@@ -43,7 +48,7 @@ Phase 1 does **not** include production authentication, real records, real payme
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Modular architecture, layering rules, and route plan
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Modular architecture, layering rules, demo auth flow, and route plan
 - [docs/MILESTONES.md](docs/MILESTONES.md) — Strict milestone checklist and review workflow
 - [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) — Assumptions, unresolved institution-specific data, and known limitations
 - [docs/BLUEPRINT.md](docs/BLUEPRINT.md) — Phase 1 blueprint summary
@@ -52,7 +57,7 @@ Phase 1 does **not** include production authentication, real records, real payme
 ## Milestones
 
 - [x] Milestone 1: Foundation, design tokens, fonts, shared layout, responsive navigation, reusable components
-- [ ] Milestone 2: Demo authentication, role selection, role-aware navigation, route shells
+- [x] Milestone 2: Demo authentication, role selection, role-aware navigation, route shells
 - [ ] Milestone 3: Public website
 - [ ] Milestone 4: Student and parent portals
 - [ ] Milestone 5: Faculty and admin portals with demo CRUD
@@ -60,12 +65,3 @@ Phase 1 does **not** include production authentication, real records, real payme
 - [ ] Milestone 7: Virtual Lab and working Ohm's Law simulator
 - [ ] Milestone 8: English/Malayalam localization and mobile refinement
 - [ ] Milestone 9: QA, bug fixing, documentation, preview deployment
-
-## Demo Accounts (Fictional — Reserved for Milestone 2)
-
-- `student@demo.edu`
-- `parent@demo.edu`
-- `faculty@demo.edu`
-- `admin@demo.edu`
-
-These are prototype identities only, not real institutional accounts.

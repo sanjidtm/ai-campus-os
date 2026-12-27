@@ -131,8 +131,8 @@ export function ArchitectureView() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionCard
-          title="Reserved Fictional Demo Identities"
-          description="Configured for Milestone 2 only — authentication is not implemented in Milestone 1."
+          title="Fictional Demo Identities (Milestone 2 Active)"
+          description="Client-side demo role identities only — never production authentication or real accounts."
         >
           <ul className="space-y-2.5">
             {INSTITUTION_CONFIG.demoAccounts.map((account) => (

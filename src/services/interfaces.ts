@@ -1,5 +1,7 @@
 import type {
   AttendanceSummary,
+  DemoRole,
+  DemoSession,
   Department,
   InstitutionConfig,
   LabExperiment,
@@ -9,9 +11,16 @@ import type {
 
 /**
  * Data-access contracts isolating UI from the underlying store.
- * Phase 1 (Milestones 2–7) will implement typed mock services against these interfaces.
+ * Phase 1 (Milestones 2–7) implements typed demo services against these interfaces.
  * Phase 2 can swap implementations to Supabase + PostgreSQL + RLS without rewriting UI.
  */
+
+export interface IDemoAuthService {
+  getSession(): DemoSession | null;
+  signInWithRole(role: DemoRole): DemoSession;
+  signInWithEmail(email: string): DemoSession | null;
+  signOut(): void;
+}
 
 export interface IInstitutionConfigService {
   getConfig(): Promise<InstitutionConfig>;
