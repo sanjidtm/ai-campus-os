@@ -20,6 +20,7 @@ import { useTheme } from "@/components/shared/theme-provider";
 import { useDemoSession } from "@/features/auth/demo-session-provider";
 import { useLibraryData } from "@/features/library/library-data-provider";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { useLocale } from "@/i18n/use-locale";
 
@@ -40,9 +41,11 @@ export function TopHeader({
   const { session, signOut, resetDemoSession } = useDemoSession();
   const { resetPortalData } = usePortalData();
   const { resetLibraryData } = useLibraryData();
+  const { resetVirtualLabData } = useVirtualLab();
   const [resetMessage, setResetMessage] = React.useState(false);
 
   const handleReset = React.useCallback(() => {
+    resetVirtualLabData();
     resetLibraryData();
     resetPortalData();
     resetDemoSession();
@@ -50,7 +53,7 @@ export function TopHeader({
     setLocale(DEFAULT_LOCALE);
     setResetMessage(true);
     window.setTimeout(() => setResetMessage(false), 3000);
-  }, [resetDemoSession, resetLibraryData, resetPortalData, setLocale, setTheme]);
+  }, [resetDemoSession, resetLibraryData, resetPortalData, resetVirtualLabData, setLocale, setTheme]);
 
   const handleSignOut = React.useCallback(() => {
     signOut();

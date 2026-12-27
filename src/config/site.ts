@@ -1,14 +1,15 @@
 export const SITE_CONFIG = {
   appName: "AI Campus OS",
   phaseLabel: "Phase 1 Prototype",
-  currentMilestone: 6,
-  currentMilestoneLabel: "Milestone 6 · AI Digital Library",
+  currentMilestone: 7,
+  currentMilestoneLabel: "Milestone 7 · AI Virtual Lab",
   demoMode: true,
   totalBlueprintScreens: 63,
-  version: "0.6.0",
+  version: "0.7.0",
   themeStorageKey: "ai-campus-os.theme",
   localeStorageKey: "ai-campus-os.locale",
   sessionStorageKey: "ai-campus-os.demo-session",
   portalStateStorageKey: "ai-campus-os.portal-state",
   libraryStateStorageKey: "ai-campus-os.library-state",
+  virtualLabStateStorageKey: "ai-campus-os.virtual-lab-state",
 } as const;

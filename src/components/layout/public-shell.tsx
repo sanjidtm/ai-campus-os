@@ -25,6 +25,7 @@ import { ROLE_HOME_ROUTES } from "@/data/demo-accounts";
 import { useDemoSession } from "@/features/auth/demo-session-provider";
 import { useLibraryData } from "@/features/library/library-data-provider";
 import { usePortalData } from "@/features/portal/portal-data-provider";
+import { useVirtualLab } from "@/features/virtual-lab/virtual-lab-provider";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { useLocale } from "@/i18n/use-locale";
 import { cn } from "@/lib/utils";
@@ -37,6 +38,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const { session, signOut, resetDemoSession } = useDemoSession();
   const { resetPortalData } = usePortalData();
   const { resetLibraryData } = useLibraryData();
+  const { resetVirtualLabData } = useVirtualLab();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [resetToast, setResetToast] = React.useState(false);
 
@@ -52,6 +54,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   }, [mobileMenuOpen]);
 
   const handleReset = React.useCallback(() => {
+    resetVirtualLabData();
     resetLibraryData();
     resetPortalData();
     resetDemoSession();
@@ -59,7 +62,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     setLocale(DEFAULT_LOCALE);
     setResetToast(true);
     window.setTimeout(() => setResetToast(false), 3000);
-  }, [resetDemoSession, resetLibraryData, resetPortalData, setLocale, setTheme]);
+  }, [resetDemoSession, resetLibraryData, resetPortalData, resetVirtualLabData, setLocale, setTheme]);
 
   const handleSignOut = React.useCallback(() => {
     signOut();

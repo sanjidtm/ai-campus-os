@@ -27,12 +27,12 @@ These fields must be supplied and verified by the institution before replacing t
 | Fees & Compliance | Fee structure, payment provider approval, data retention policy, privacy/consent notices, institutional hosting & DPDP/security review |
 | Library & Virtual Lab | Licensed/faculty-approved study materials for RAG indexing, approved syllabus-aligned lab experiments and validation criteria |
 
-## Known Limitations at Milestone 6
+## Known Limitations at Milestone 7
 
-- **Original Sample Documents Only:** All 5 rich library resources (`lib-sample-01`–`05`) contain original prototype text written for demonstration only — zero copyrighted textbook text, external PDFs, or real book claims. Admin metadata items added via `/admin/library` render with an auto-generated placeholder viewer page.
-- **No Live AI, RAG, or Vector Search:** `/library/ai-chat` performs deterministic client-side keyword matching over original sample pages with clickable sample citations and honest fallback for unknown queries.
-- **Non-Sensitive Local Persistence:** Bookmarks, reading list, bookmarked viewer pages, page notes, reading history, and sample chat log persist under `ai-campus-os.library-state` and reset cleanly via **Reset Library Demo** or global **Reset Demo**.
-- **Virtual Lab remains a Milestone 2 shell:** `/virtual-lab` intentionally has no catalogue, experiments, or Ohm's Law simulator yet (Milestone 7).
+- **Educational Prototype Simulator Only:** `/virtual-lab/simulator/ohms-law` calculates ideal resistive `I = V / R` and `P = V × I` within safe demo bounds (`0–24 V`, `1–1000 Ω`) — **not** certified lab hardware or a substitute for supervised physical lab safety procedures.
+- **Only Ohm's Law Has a Live Simulator:** Series & Parallel, Kirchhoff's Laws, RC Transient Response, Rectifier Basics, and Admin-synced metadata records are honestly marked **Preview Only** with disabled simulator buttons.
+- **Non-Sensitive Local Persistence:** Observations, visited experiments, simulator flag, and report count persist under `ai-campus-os.virtual-lab-state` and clear cleanly via **Reset Lab Demo** or global **Reset Demo**.
 - **Client-side demo auth only:** Route guards remain UX simulations — Phase 2 must enforce server-side auth + Supabase/PostgreSQL RLS.
-- **Partial Malayalam copy:** Library sidebar/header/navigation labels translate cleanly between EN and ML; detailed screen body copy lands in Milestone 8.
+- **Partial Malayalam copy:** Virtual Lab sidebar/header/navigation labels translate cleanly between EN and ML; complete screen-by-screen Malayalam copy across all 63 areas lands in Milestone 8.
+- **Windows / OneDrive build note:** OneDrive can occasionally create conflict files inside `.next` (e.g. `*.rscinfo`) or lock `.next\diagnostics` during rapid rebuilds; clearing `.next\cache\webpack` and `.next\diagnostics` resolves this cleanly. Also note `next/font/google` in Next.js 15.5.31 occasionally requires a second build attempt on cold font fetch.
 - **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without premature caching.

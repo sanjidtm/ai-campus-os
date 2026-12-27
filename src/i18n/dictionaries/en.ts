@@ -15,7 +15,7 @@ export const enDictionary = {
   "common.completed": "Completed",
   "common.inProgress": "In Progress",
   "common.planned": "Planned",
-  "common.milestoneLabel": "Milestone 6 · AI Digital Library",
+  "common.milestoneLabel": "Milestone 7 · AI Virtual Lab",
   "common.activeSection": "Foundation & Public",
   "common.authSection": "Demo Authentication",
   "common.rolePortalSection": "Your Demo Portals",
@@ -156,6 +156,13 @@ export const enDictionary = {
   "libraryNav.pdfViewer": "Sample PDF Viewer",
   "libraryNav.aiChat": "Sample AI Chat",
   "libraryNav.myLibrary": "My Library",
+
+  "labNav.home": "Virtual Lab Home",
+  "labNav.experiments": "Experiments",
+  "labNav.ohmsLaw": "Ohm's Law Sim",
+  "labNav.observations": "Observations",
+  "labNav.reports": "Lab Reports",
+  "labNav.progress": "Progress",
 
   "overview.eyebrow": "Phase 1 · Foundation",
   "overview.title": "AI Campus OS",

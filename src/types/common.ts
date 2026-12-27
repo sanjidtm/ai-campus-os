@@ -65,7 +65,13 @@ export type NavLabelKey =
   | "libraryNav.catalogue"
   | "libraryNav.pdfViewer"
   | "libraryNav.aiChat"
-  | "libraryNav.myLibrary";
+  | "libraryNav.myLibrary"
+  | "labNav.home"
+  | "labNav.experiments"
+  | "labNav.ohmsLaw"
+  | "labNav.observations"
+  | "labNav.reports"
+  | "labNav.progress";
 
 export type NavIconName =
   | "LayoutDashboard"

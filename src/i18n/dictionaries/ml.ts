@@ -17,7 +17,7 @@ export const mlDictionary: Dictionary = {
   "common.completed": "പൂർത്തിയായി",
   "common.inProgress": "പുരോഗമിക്കുന്നു",
   "common.planned": "ആസൂത്രണം ചെയ്തത്",
-  "common.milestoneLabel": "മൈൽസ്റ്റോൺ 6 · AI ഡിജിറ്റൽ ലൈബ്രറി",
+  "common.milestoneLabel": "മൈൽസ്റ്റോൺ 7 · AI വെർച്വൽ ലാബ്",
   "common.activeSection": "അടിത്തറയും പൊതുസൈറ്റും",
   "common.authSection": "ഡെമോ ഓതന്റിക്കേഷൻ",
   "common.rolePortalSection": "നിങ്ങളുടെ ഡെമോ പോർട്ടലുകൾ",
@@ -158,6 +158,13 @@ export const mlDictionary: Dictionary = {
   "libraryNav.pdfViewer": "മാതൃകാ PDF വ്യൂവർ",
   "libraryNav.aiChat": "സാമ്പിൾ AI ചാറ്റ്",
   "libraryNav.myLibrary": "എന്റെ ലൈബ്രറി",
+
+  "labNav.home": "വെർച്വൽ ലാബ് ഹോം",
+  "labNav.experiments": "പരീക്ഷണങ്ങൾ",
+  "labNav.ohmsLaw": "ഓംസ് ലോ സിമുലേറ്റർ",
+  "labNav.observations": "നിരീക്ഷണങ്ങൾ",
+  "labNav.reports": "ലാബ് റിപ്പോർട്ട്",
+  "labNav.progress": "പുരോഗതി",
 
   "overview.eyebrow": "ഘട്ടം 1 · അടിത്തറ",
   "overview.title": "AI Campus OS",

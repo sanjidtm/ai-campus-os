@@ -99,6 +99,15 @@ const LIBRARY_NAV_ITEMS: readonly NavItem[] = [
   { id: "lib-my", labelKey: "libraryNav.myLibrary", href: "/library/my-library", icon: "Bookmark", status: "completed", milestone: 6 },
 ];
 
+const VIRTUAL_LAB_NAV_ITEMS: readonly NavItem[] = [
+  { id: "vl-home", labelKey: "labNav.home", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 7, exactMatch: true },
+  { id: "vl-exp", labelKey: "labNav.experiments", href: "/virtual-lab/experiments", icon: "BookOpen", status: "completed", milestone: 7 },
+  { id: "vl-ohm", labelKey: "labNav.ohmsLaw", href: "/virtual-lab/simulator/ohms-law", icon: "BarChart3", status: "completed", milestone: 7, badge: "Live" },
+  { id: "vl-obs", labelKey: "labNav.observations", href: "/virtual-lab/observations", icon: "ClipboardList", status: "completed", milestone: 7 },
+  { id: "vl-rep", labelKey: "labNav.reports", href: "/virtual-lab/reports", icon: "FileText", status: "completed", milestone: 7 },
+  { id: "vl-prog", labelKey: "labNav.progress", href: "/virtual-lab/progress", icon: "Award", status: "completed", milestone: 7 },
+];
+
 const STUDENT_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "st-dash", labelKey: "studentNav.dashboard", href: "/student", icon: "LayoutDashboard", status: "completed", milestone: 4, exactMatch: true },
   { id: "st-profile", labelKey: "studentNav.profile", href: "/student/profile", icon: "User", status: "completed", milestone: 4 },
@@ -113,7 +122,7 @@ const STUDENT_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "st-ntf", labelKey: "studentNav.notifications", href: "/student/notifications", icon: "Bell", status: "completed", milestone: 4 },
   { id: "st-ai", labelKey: "studentNav.aiAssistant", href: "/student/ai-assistant", icon: "Bot", status: "completed", milestone: 4, badge: "Demo" },
   ...LIBRARY_NAV_ITEMS,
-  { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+  ...VIRTUAL_LAB_NAV_ITEMS,
 ];
 
 const PARENT_PORTAL_ITEMS: readonly NavItem[] = [
@@ -136,7 +145,7 @@ const FACULTY_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "fc-me", labelKey: "facultyNav.marksExams", href: "/faculty/marks-exams", icon: "Award", status: "completed", milestone: 5 },
   { id: "fc-ai", labelKey: "facultyNav.aiAssistant", href: "/faculty/ai-assistant", icon: "Bot", status: "completed", milestone: 5, badge: "Demo" },
   ...LIBRARY_NAV_ITEMS,
-  { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+  ...VIRTUAL_LAB_NAV_ITEMS,
 ];
 
 const ADMIN_PORTAL_ITEMS: readonly NavItem[] = [
@@ -153,7 +162,7 @@ const ADMIN_PORTAL_ITEMS: readonly NavItem[] = [
   { id: "ad-lab", labelKey: "adminNav.virtualLab", href: "/admin/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 5, badge: "Meta" },
   { id: "ad-set", labelKey: "adminNav.settingsReports", href: "/admin/settings-reports", icon: "Settings", status: "completed", milestone: 5 },
   ...LIBRARY_NAV_ITEMS,
-  { id: "virtual-lab-shell", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+  ...VIRTUAL_LAB_NAV_ITEMS,
 ];
 
 const PORTAL_NAV_BY_ROLE: Record<DemoRole, readonly NavItem[]> = {
@@ -173,7 +182,7 @@ export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
   { id: "faculty-portal", labelKey: "nav.facultyPortal", href: "/faculty", icon: "BookOpenCheck", status: "completed", milestone: 5, badge: "M5" },
   { id: "admin-portal", labelKey: "nav.adminPortal", href: "/admin", icon: "Building2", status: "completed", milestone: 5, badge: "M5" },
   { id: "ai-library", labelKey: "nav.aiLibrary", href: "/library", icon: "Library", status: "completed", milestone: 6, badge: "M6" },
-  { id: "virtual-lab", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 2, badge: "Shell" },
+  { id: "virtual-lab", labelKey: "nav.virtualLab", href: "/virtual-lab", icon: "FlaskConical", status: "completed", milestone: 7, badge: "M7" },
 ];
 
 export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
@@ -243,11 +252,11 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
   {
     id: "area-lab",
     name: "AI Virtual Lab",
-    routePrefix: "/virtual-lab/*",
+    routePrefix: "/virtual-lab, /virtual-lab/experiments, /virtual-lab/experiment/[id], /virtual-lab/simulator/ohms-law, /virtual-lab/observations, /virtual-lab/reports, /virtual-lab/progress",
     milestone: 7,
     screenCount: 7,
-    status: "planned",
-    description: "Protected shell active in M2. Catalogue, Ohm's Law simulator (I = V / R), report & history in M7.",
+    status: "completed",
+    description: "Configurable catalogue, instructions, working Ohm's Law simulator (I = V / R), observation CSV export, reports & live progress tracking.",
   },
 ];
 
@@ -258,7 +267,7 @@ export const MILESTONES: readonly MilestoneSummary[] = [
   { id: 4, title: "Student & Parent Portals", scope: "12 student screens and 6 parent screens backed by one shared fictional dataset and Reset Demo Data.", status: "completed", screensCount: 18 },
   { id: 5, title: "Faculty & Admin Portals", scope: "9 faculty screens and 12 admin screens with client-side demo CRUD and validation.", status: "completed", screensCount: 21 },
   { id: 6, title: "AI Digital Library", scope: "6 screens including catalogue filters, original sample PDF viewer, canned sample AI chat with citations, and My Library.", status: "completed", screensCount: 6 },
-  { id: 7, title: "AI Virtual Lab", scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation.", status: "planned", screensCount: 7 },
+  { id: 7, title: "AI Virtual Lab", scope: "7 screens including a calculated Ohm's Law simulator (I = V / R) with zero-resistance validation, CSV observations & reports.", status: "completed", screensCount: 7 },
   { id: 8, title: "Localization & Mobile Refinement", scope: "Full English/Malayalam coverage on key screens and responsive tablet/mobile polish.", status: "planned" },
   { id: 9, title: "QA, Docs & Preview Deployment", scope: "Final QA pass, bug fixes, documentation, and preview deployment readiness.", status: "planned" },
 ];
