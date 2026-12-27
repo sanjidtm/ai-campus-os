@@ -2,17 +2,21 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/shared/brand-mark";
+import { PublicShell } from "@/components/layout/public-shell";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { TopHeader } from "@/components/layout/top-header";
 import { INSTITUTION_CONFIG } from "@/config/institution";
+import { PUBLIC_ROUTE_SET } from "@/config/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import { useLocale } from "@/i18n/use-locale";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { t } = useLocale();
@@ -27,6 +31,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
+
+  // Render dedicated college-website chrome for the 7 Public Website routes.
+  if (PUBLIC_ROUTE_SET.has(pathname)) {
+    return <PublicShell>{children}</PublicShell>;
+  }
 
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">

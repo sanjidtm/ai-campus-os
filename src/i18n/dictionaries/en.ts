@@ -15,14 +15,14 @@ export const enDictionary = {
   "common.completed": "Completed",
   "common.inProgress": "In Progress",
   "common.planned": "Planned",
-  "common.milestoneLabel": "Milestone 2 · Demo Auth & Role Shells",
-  "common.activeSection": "Foundation",
+  "common.milestoneLabel": "Milestone 3 · Public Website",
+  "common.activeSection": "Foundation & Public",
   "common.authSection": "Demo Authentication",
   "common.rolePortalSection": "Your Demo Portals",
   "common.plannedSection": "Protected Shells & Roadmap",
-  "common.signIn": "Sign In",
+  "common.signIn": "Demo Login",
   "common.signOut": "Sign Out",
-  "common.switchRole": "Switch Role",
+  "common.switchRole": "Select Role",
   "common.signedOut": "Signed out",
   "common.activeRole": "Active Role",
 
@@ -30,6 +30,54 @@ export const enDictionary = {
   "role.parent": "Parent",
   "role.faculty": "Faculty",
   "role.admin": "Admin",
+
+  "publicNav.home": "Home",
+  "publicNav.about": "About",
+  "publicNav.departments": "Departments",
+  "publicNav.academics": "Academics",
+  "publicNav.faculty": "Faculty",
+  "publicNav.events": "Events",
+  "publicNav.contact": "Contact",
+
+  "home.eyebrow": "Configurable Smart Campus Prototype · Phase 1",
+  "home.title": "One Campus. One Platform. Complete Automation.",
+  "home.subtitle":
+    "An interactive frontend prototype uniting public campus information, student, parent, faculty, and admin portals with AI Library and Virtual Lab workspaces — starting with the configurable Electrical Department pilot.",
+  "home.ctaLogin": "Try Demo Login",
+  "home.ctaRole": "Select Demo Role",
+  "home.ctaDepartments": "Explore Departments",
+  "home.pillarsTitle": "Unified Campus Ecosystem",
+  "home.pillarsSubtitle":
+    "Designed as one modular Next.js platform supporting desktop, tablet, and mobile web in English and Malayalam.",
+  "home.pilotTitle": "Pilot Department Spotlight",
+  "home.eventsTitle": "Recent Demo Events & Notices",
+  "home.eventsSubtitle":
+    "Sample items from shared typed demo data — clearly fictional placeholders.",
+  "home.viewAllEvents": "View all events",
+
+  "about.title": "About AI Campus OS",
+  "about.subtitle":
+    "A unified Phase 1 prototype envisioned for the Institute of Engineering and Technology, University of Calicut — built transparently with fictional placeholder data.",
+
+  "departments.title": "Departments & Pilot Scope",
+  "departments.subtitle":
+    "The Electrical Department serves as the single configurable pilot context while additional departments remain ready for future phases.",
+
+  "academics.title": "Academics & Programmes",
+  "academics.subtitle":
+    "Configurable placeholder templates outlining how semesters, courses, labs, and shared attendance formulas are structured across the platform.",
+
+  "faculty.title": "Faculty Directory (Demo)",
+  "faculty.subtitle":
+    "Searchable directory built exclusively with clearly labelled fictional demo profiles — no real staff identities are used.",
+
+  "events.title": "Events & Announcements",
+  "events.subtitle":
+    "Filterable demo events, workshops, and platform notices sourced from shared typed mock data.",
+
+  "contact.title": "Contact & Demo Enquiry",
+  "contact.subtitle":
+    "Placeholder campus contact information and a validated demo enquiry form. No real enquiries are transmitted or stored in Phase 1.",
 
   "auth.demoGuardNotice":
     "Demo-only client-side routing — not production authorization. Real apps must enforce access server-side with Supabase Auth and PostgreSQL RLS.",
@@ -44,7 +92,7 @@ export const enDictionary = {
   "auth.noPasswordStored":
     "No passwords, tokens, secrets, API keys, or real personal data are ever stored in localStorage.",
 
-  "nav.overview": "Foundation Overview",
+  "nav.overview": "Public Home",
   "nav.designSystem": "Design System",
   "nav.architecture": "Architecture & Plan",
   "nav.login": "Demo Login",
@@ -60,10 +108,10 @@ export const enDictionary = {
   "nav.aiLibrary": "AI Digital Library",
   "nav.virtualLab": "AI Virtual Lab",
 
-  "overview.eyebrow": "Phase 1 · Milestone 2 Active",
+  "overview.eyebrow": "Phase 1 · Foundation",
   "overview.title": "AI Campus OS",
   "overview.subtitle":
-    "One Campus. One Platform. Complete Automation. Shared frontend foundation and demo role navigation for the Institute of Engineering and Technology, University of Calicut.",
+    "One Campus. One Platform. Complete Automation. Shared frontend foundation for the Institute of Engineering and Technology, University of Calicut.",
   "overview.ctaDesignSystem": "Explore Design System",
   "overview.ctaArchitecture": "View Architecture & 63-Screen Plan",
   "overview.statMilestones": "Milestone Progress",
@@ -72,13 +120,13 @@ export const enDictionary = {
   "overview.statPilot": "Pilot Department",
   "overview.foundationTitle": "Foundation & Auth Progress",
   "overview.foundationDesc":
-    "Milestone 1 foundation plus Milestone 2 demo authentication, role selection, role-aware navigation, and protected route shells.",
+    "Shared layout, brand tokens, accessible UI primitives, demo auth, and role shells.",
   "overview.pilotTitle": "Configurable Pilot Configuration",
   "overview.pilotDesc":
     "Institution details and department context are loaded from a single config module — no hardcoded official facts.",
   "overview.roadmapTitle": "Strict Milestone Roadmap",
   "overview.roadmapDesc":
-    "Only Milestones 1 and 2 are implemented now. Milestones 3–9 stay locked until approved.",
+    "Milestones 1–3 are implemented now. Milestones 4–9 stay locked until approved.",
 
   "footer.disclaimer":
     "Phase 1 interactive frontend prototype using fictional placeholder data only. Original geometric mark — not an official university logo.",

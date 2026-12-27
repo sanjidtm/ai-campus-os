@@ -27,12 +27,13 @@ These fields must be supplied and verified by the institution before replacing t
 | Fees & Compliance | Fee structure, payment provider approval, data retention policy, privacy/consent notices, institutional hosting & DPDP/security review |
 | Library & Virtual Lab | Licensed/faculty-approved study materials for RAG indexing, approved syllabus-aligned lab experiments and validation criteria |
 
-## Known Limitations at Milestone 2
+## Known Limitations at Milestone 3
 
-- **Client-side demo auth only:** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, and all protected route guards are strictly client-side UX simulations — **not** production authentication or authorization. Real security requires Phase 2 server-side auth + RLS.
-- **Any 4+ character passphrase accepted in Demo Login:** To avoid hardcoding credentials or secrets, `/login` validates format (`>= 4` chars) against known `@demo.edu` identities without verifying against a backend or storing the passphrase. `/reset-password` enforces `>= 8` chars + match confirmation and clears both inputs on submit.
-- **No portal features, Public Website, AI Library, or Virtual Lab features yet:** All six protected routes render Milestone 2 shells showing scope boundaries and planned milestone deliverables only. Features are locked until Milestones 3–7.
+- **Fictional Public Content Only:** Faculty directory profiles (`Faculty Persona A`–`F`), events, notices, programme templates, semester outlines, and placeholder campus contact details are strictly fictional/demo placeholders derived from `src/data/public-demo-data.ts`. No official rankings, accreditations, real staff names, phone numbers, fees, or regulations are claimed.
+- **No Real Enquiry Submission:** `/contact` validates fields client-side and clears inputs on submit with a simulated confirmation reference (`DEMO-ENQ-*`); nothing is transmitted or stored.
+- **Original Abstract Visual Only:** `CampusHeroVisual` (`src/components/shared/campus-hero-visual.tsx`) and `src/app/icon.svg` are original geometric SVGs — not official logos or photography.
+- **Client-side demo auth only:** `/login`, `/select-role`, `/forgot-password`, `/reset-password`, and all protected route guards remain client-side UX simulations — **not** production authentication or authorization. Phase 2 requires server-side auth + Supabase/PostgreSQL RLS.
+- **No portal, AI Library, or Virtual Lab features yet:** Protected routes remain Milestone 2 shells until Milestones 4–7.
+- **Partial Malayalam copy:** Public navigation, hero, page headings/subtitles, auth labels, and shared shell chrome translate cleanly between EN and ML; detailed body copy across all 63 screens lands in Milestone 8.
 - **No offline service worker yet:** `manifest.ts` and metadata are configured for PWA readiness without adding a caching service worker prematurely.
-- **Partial Malayalam copy:** Shell, navigation, auth status headers, role labels, and guard disclaimers are localized in EN/ML; complete form-level and screen-by-screen Malayalam copy across all 63 screens lands in Milestone 8.
-- **Reset Demo scope:** Clears the fictional demo session (`ai-campus-os.demo-session`) and local UI preferences (`theme`, `locale`). Mock CRUD dataset resets will be added alongside entity data in Milestones 4–5.
-- **Raw `localStorage` inspection note:** Automated browser QA verified UI session behavior, sign-out, reset, and zero console errors across all 13 routes; direct `localStorage` key inspection inside the browser sandbox was blocked by tooling constraints, so `src/services/demo-storage.ts` was verified by code inspection to store only `{ accountId, role, email, displayName, signedInAt, isDemoSession }`.
+- **Unused M1 component retained:** `src/features/foundation/foundation-overview.tsx` is kept preserved in the repo after `/` transitioned to the Public Website Home (`HomeView`).

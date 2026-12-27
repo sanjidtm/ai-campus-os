@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 2 (Demo Auth & Role Shells) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 3 (Public Website) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -28,9 +28,15 @@ src/
 │   ├── globals.css           # Tailwind v4 theme tokens & light/dark CSS variables
 │   ├── manifest.ts           # PWA web app manifest
 │   ├── icon.svg              # Original geometric placeholder brand mark
-│   ├── page.tsx              # Milestone 1 Foundation overview
-│   ├── design-system/        # Interactive UI & token showcase
-│   ├── architecture/         # Architecture, 63-screen plan, and pilot config view
+│   ├── page.tsx              # Public Website Home (/)
+│   ├── about/                # Public About page (/about)
+│   ├── departments/          # Public Departments & pilot scope (/departments)
+│   ├── academics/            # Public Academics outline (/academics)
+│   ├── faculty-directory/    # Fictional demo faculty directory (/faculty-directory)
+│   ├── events/               # Filterable demo events & notices (/events)
+│   ├── contact/              # Placeholder contact & demo enquiry form (/contact)
+│   ├── design-system/        # Interactive UI & token showcase (internal sidebar)
+│   ├── architecture/         # Architecture, 63-screen plan, and pilot config (internal sidebar)
 │   ├── login/                # Demo sign-in (/login)
 │   ├── select-role/          # Fictional role selector (/select-role)
 │   ├── forgot-password/      # Simulated demo recovery (/forgot-password)
@@ -44,13 +50,14 @@ src/
 │   └── not-found.tsx         # Branded 404 page
 ├── components/
 │   ├── ui/                   # Accessible reusable UI primitives (Button, Card, Badge, Input, etc.)
-│   ├── shared/               # Cross-app blocks (DemoModeBanner, ThemeToggle, LanguageToggle, StatCard, etc.)
-│   └── layout/               # AppShell, Role-Aware Sidebar, TopHeader, Mobile Navigation Drawer
+│   ├── shared/               # Cross-app blocks (DemoModeBanner, CampusHeroVisual, ThemeToggle, LanguageToggle, etc.)
+│   └── layout/               # AppShell router switch, PublicShell (top nav + footer), SidebarNav, TopHeader
 ├── config/                   # Configurable institution, pilot department, site, portal shells & navigation
-├── data/                     # Fictional demo account registry (no passwords or real data)
+├── data/                     # Fictional demo account registry & shared typed public demo data
 ├── features/
 │   ├── foundation/           # Milestone 1 feature views
-│   └── auth/                 # Milestone 2 demo session, auth views, RouteGuard, PortalShellView
+│   ├── auth/                 # Milestone 2 demo session, auth views, RouteGuard, PortalShellView
+│   └── public/               # Milestone 3 Public Website views (7 screens)
 ├── i18n/                     # English (`en`) and Malayalam (`ml`) dictionaries & locale provider
 ├── lib/                      # Pure helpers (`cn`, attendance formula helper)
 ├── services/                 # Typed service interfaces (Supabase-ready), demo auth service & safe storage

@@ -1,16 +1,47 @@
 import type { BlueprintArea, DemoRole, MilestoneSummary, NavItem } from "@/types";
+import type { TranslationKey } from "@/i18n/dictionaries/en";
+
+export interface PublicNavItem {
+  id: string;
+  labelKey: Extract<
+    TranslationKey,
+    | "publicNav.home"
+    | "publicNav.about"
+    | "publicNav.departments"
+    | "publicNav.academics"
+    | "publicNav.faculty"
+    | "publicNav.events"
+    | "publicNav.contact"
+  >;
+  href: string;
+}
 
 /**
- * Active Foundation routes (Milestone 1).
+ * Primary navigation for the 7 Public Website screens (Milestone 3).
+ */
+export const PUBLIC_NAV_ITEMS: readonly PublicNavItem[] = [
+  { id: "pub-home", labelKey: "publicNav.home", href: "/" },
+  { id: "pub-about", labelKey: "publicNav.about", href: "/about" },
+  { id: "pub-departments", labelKey: "publicNav.departments", href: "/departments" },
+  { id: "pub-academics", labelKey: "publicNav.academics", href: "/academics" },
+  { id: "pub-faculty", labelKey: "publicNav.faculty", href: "/faculty-directory" },
+  { id: "pub-events", labelKey: "publicNav.events", href: "/events" },
+  { id: "pub-contact", labelKey: "publicNav.contact", href: "/contact" },
+];
+
+export const PUBLIC_ROUTE_SET = new Set(PUBLIC_NAV_ITEMS.map((item) => item.href));
+
+/**
+ * Active Foundation & Public entry routes shown in the internal/portal sidebar.
  */
 export const ACTIVE_NAV_ITEMS: readonly NavItem[] = [
   {
     id: "overview",
     labelKey: "nav.overview",
     href: "/",
-    icon: "LayoutDashboard",
+    icon: "Globe",
     status: "completed",
-    milestone: 1,
+    milestone: 3,
   },
   {
     id: "design-system",
@@ -70,7 +101,6 @@ export const AUTH_NAV_ITEMS: readonly NavItem[] = [
 
 /**
  * Role-aware protected route shells (Milestone 2).
- * Each role only receives direct portal links appropriate to its fictional scope.
  */
 const PORTAL_NAV_BY_ROLE: Record<DemoRole, readonly NavItem[]> = {
   student: [
@@ -178,19 +208,9 @@ export function getRoleNavItems(role: DemoRole): readonly NavItem[] {
 }
 
 /**
- * Planned module entries shown when signed out for orientation.
- * Safely link to their corresponding sections in /architecture (zero dead links).
+ * Guarded route shell shortcuts shown in the internal sidebar when signed out.
  */
 export const PLANNED_NAV_ITEMS: readonly NavItem[] = [
-  {
-    id: "public-site",
-    labelKey: "nav.publicSite",
-    href: "/architecture#area-public",
-    icon: "Globe",
-    status: "planned",
-    milestone: 3,
-    badge: "M3",
-  },
   {
     id: "student-portal",
     labelKey: "nav.studentPortal",
@@ -254,8 +274,8 @@ export const BLUEPRINT_AREAS: readonly BlueprintArea[] = [
     routePrefix: "/, /about, /departments, /academics, /faculty-directory, /events, /contact",
     milestone: 3,
     screenCount: 7,
-    status: "planned",
-    description: "Institutional overview, configurable pilot department info, events, and contact form.",
+    status: "completed",
+    description: "Institutional overview, configurable pilot department info, fictional faculty directory, demo events, and validated enquiry form.",
   },
   {
     id: "area-auth",
@@ -339,8 +359,8 @@ export const MILESTONES: readonly MilestoneSummary[] = [
   {
     id: 3,
     title: "Public Website",
-    scope: "7 public pages covering campus overview, pilot department, academics, directory placeholder, events, and contact.",
-    status: "planned",
+    scope: "7 public pages covering home, about, configurable pilot department, academics, fictional faculty directory, demo events, and validated enquiry form.",
+    status: "completed",
     screensCount: 7,
   },
   {

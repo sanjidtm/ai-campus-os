@@ -6,27 +6,30 @@ AI Campus OS is a Phase 1 interactive frontend prototype of an AI-powered smart 
 
 > **DEMO MODE:** This prototype uses fictional demo data only. It must not contain real student, parent, faculty, credential, payment, or production data. All authentication and route guards in Phase 1 are **demo-only client-side routing**, not production authorization.
 
-## Current Status — Milestone 2 Complete
+## Current Status — Milestone 3 Complete
 
 - **Milestone 1 (Foundation):** Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, brand tokens (`#102A43`, `#236B61`, `#F4F7FA`, `#D6A84F`), light/dark themes, `Inter` & `Noto Sans Malayalam` fonts, responsive layout shell, reusable UI primitives, EN/ML localization foundation, configurable pilot settings, and PWA manifest.
 - **Milestone 2 (Demo Auth & Role Shells):**
-  - Four demo authentication screens: `/login`, `/select-role`, `/forgot-password`, and `/reset-password`
-  - Fictional demo identities only: `student@demo.edu`, `parent@demo.edu`, `faculty@demo.edu`, and `admin@demo.edu`
-  - Typed `DemoSessionProvider` (`src/features/auth/demo-session-provider.tsx`) storing only non-sensitive fictional identifiers (`accountId`, `role`, `email`, `displayName`, `signedInAt`, `isDemoSession`) in `localStorage` — **never** passwords, tokens, secrets, API keys, or real personal data
-  - Role-aware sidebar, top header, and mobile navigation with Sign Out and Reset Demo controls
-  - Client-side protected route shells with redirect-to-login and cross-role Access Denied states:
-    - `/student` (`student`)
-    - `/parent` (`parent`)
-    - `/faculty` (`faculty`)
-    - `/admin` (`admin`)
-    - `/library` (`student`, `faculty`, `admin`)
-    - `/virtual-lab` (`student`, `faculty`, `admin`)
+  - Four demo authentication screens: `/login`, `/select-role`, `/forgot-password`, `/reset-password`
+  - Fictional identities only (`student@demo.edu`, `parent@demo.edu`, `faculty@demo.edu`, `admin@demo.edu`)
+  - Non-sensitive `DemoSessionProvider` (never stores passwords, tokens, secrets, API keys, or real personal data)
+  - Role-aware sidebar/header/mobile nav + client-side protected shells (`/student`, `/parent`, `/faculty`, `/admin`, `/library`, `/virtual-lab`)
+- **Milestone 3 (Public Website — 7 Main Screens):**
+  - Dedicated public college-website chrome (`PublicShell`) with sticky navbar, mobile drawer, `DEMO MODE` notice strip, `Demo Login` / `Select Role` CTAs, EN/ML switcher, theme toggle, and rich footer
+  - `/` — Home (hero with original abstract SVG visual, scope metrics, ecosystem cards, pilot spotlight, demo events preview)
+  - `/about` — About institution/platform context, transparency policy, principles & phased strategy
+  - `/departments` — Departments with filterable Electrical Department configurable pilot (`PILOT-EE`) and future templates
+  - `/academics` — Configurable programme templates, 8-semester outline (`S1`–`S8`), and shared attendance formula showcase
+  - `/faculty-directory` — Searchable/filterable directory of 6 strictly fictional demo faculty profiles (`@demo.edu`)
+  - `/events` — Searchable/filterable demo events, workshops, announcements, and notices from shared typed mock data
+  - `/contact` — Placeholder contact card + validated demo enquiry form (no real enquiries sent or stored)
 
-## Live Routes (Milestones 1 & 2)
+## Live Routes (Milestones 1–3)
 
-- Foundation: `/`, `/design-system`, `/architecture`
-- Demo Auth: `/login`, `/select-role`, `/forgot-password`, `/reset-password`
-- Protected Route Shells: `/student`, `/parent`, `/faculty`, `/admin`, `/library`, `/virtual-lab`
+- **Public Website:** `/`, `/about`, `/departments`, `/academics`, `/faculty-directory`, `/events`, `/contact`
+- **Foundation (Internal Sidebar):** `/design-system`, `/architecture`
+- **Demo Auth:** `/login`, `/select-role`, `/forgot-password`, `/reset-password`
+- **Protected Route Shells:** `/student`, `/parent`, `/faculty`, `/admin`, `/library`, `/virtual-lab`
 
 ## Running Locally
 
@@ -58,7 +61,7 @@ Phase 1 does **not** include production authentication, real records, real payme
 
 - [x] Milestone 1: Foundation, design tokens, fonts, shared layout, responsive navigation, reusable components
 - [x] Milestone 2: Demo authentication, role selection, role-aware navigation, route shells
-- [ ] Milestone 3: Public website
+- [x] Milestone 3: Public website (7 main screens)
 - [ ] Milestone 4: Student and parent portals
 - [ ] Milestone 5: Faculty and admin portals with demo CRUD
 - [ ] Milestone 6: AI Library interface and sample chat
