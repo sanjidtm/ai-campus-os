@@ -6,7 +6,7 @@ AI Campus OS is a Phase 1 interactive frontend prototype of an AI-powered smart 
 
 > **DEMO MODE:** This prototype uses fictional demo data only. It must not contain real student, parent, faculty, credential, payment, or production data. All authentication and route guards in Phase 1 are **demo-only client-side routing**, not production authorization.
 
-## Current Status — Milestone 8 Complete (70 Routes · EN/ML + Responsive Polish)
+## Current Status — Milestone 8.1 Complete (70 Routes · Editorial Public Redesign)
 
 All 63 main blueprint screen areas are implemented across 70 Next.js App Router routes with full English/Malayalam UI localization and refined mobile/tablet responsiveness:
 
@@ -44,5 +44,13 @@ npm run build      # Production build
 - [x] Milestone 5: Faculty portal (9 screens) and central admin portal (12 screens) with demo CRUD
 - [x] Milestone 6: AI Digital Library interface (6 screens), sample PDF viewer, and canned sample AI chat
 - [x] Milestone 7: AI Virtual Lab (7 screens) and working Ohm's Law simulator (`I = V / R`)
+- **Milestone 8.1 (Public Website Editorial Redesign):**
+  - Redesigned ONLY the 7 public routes (`/`, `/about`, `/departments`, `/academics`, `/faculty-directory`, `/events`, `/contact`) with a Stanford-inspired editorial university visual language (strictly scoped via `.public-editorial` — Student/Parent/Faculty/Admin portals, AI Digital Library, and AI Virtual Lab keep their navy/teal workspace tokens unchanged).
+  - Academic burgundy/cardinal (`#8C1515`), warm alabaster (`#FAF9F6`), espresso-charcoal (`#1F1C18`), and restrained gold (`#B8862E`) palette with dark-mode balance, `Source Serif 4` display headings, `Inter` body text, and `Noto Sans Malayalam` for Malayalam.
+  - Original placeholder `IET` monogram (`src/components/public/iet-monogram.tsx`) and multi-layer CSS/SVG architectural & academic artwork (`src/components/public/editorial-artwork.tsx`) — zero external stock photos, copyrighted assets, or official logos.
+  - Transparent-to-frosted-solid fixed university navbar with accessible dropdowns (existing routes and homepage anchors only), animated mobile drawer, slim `DEMO MODE` + EN/ML + theme utility strip, and comprehensive 5-column university footer.
+  - 12-section cinematic homepage (Hero with parallax & scroll cue, University Introduction, Discover IET, Academic Departments, Research & Innovation demo showcase, Campus Life demo showcase, animated blueprint Statistics counters, Latest News & Events, AI Digital Library, AI Virtual Lab, Admissions CTA placeholder, Footer).
+  - Lightweight `IntersectionObserver` scroll-reveal & `rAF` counter motion system (`src/components/public/editorial-motion.tsx`) with full `prefers-reduced-motion` support.
 - [x] Milestone 8: Full English/Malayalam localization coverage and mobile/tablet refinement
+- [x] Milestone 8.1: Editorial Public Website Redesign (7 public screens)
 - [ ] Milestone 9: QA, bug fixing, documentation, preview deployment

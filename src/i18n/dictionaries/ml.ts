@@ -8,6 +8,7 @@ import { facultyMl } from "./modules/faculty";
 import { adminMl } from "./modules/admin";
 import { libraryMl } from "./modules/library";
 import { virtualLabMl } from "./modules/virtual-lab";
+import { editorialMl } from "./modules/editorial";
 
 export const mlDictionary: Dictionary = {
   ...sharedMl,
@@ -19,6 +20,7 @@ export const mlDictionary: Dictionary = {
   ...adminMl,
   ...libraryMl,
   ...virtualLabMl,
+  ...editorialMl,
   "common.demoMode": "ഡെമോ മോഡ്",
   "common.demoNotice":
     "സാങ്കൽപ്പിക ഡെമോ പരിസ്ഥിതി മാത്രം — യഥാർത്ഥ വിദ്യാർത്ഥി, അധ്യാപക, പണമടവ് അല്ലെങ്കിൽ സർവ്വകലാശാല വിവരങ്ങൾ ഇവിടെയില്ല.",

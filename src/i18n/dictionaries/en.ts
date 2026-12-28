@@ -7,6 +7,7 @@ import { facultyEn } from "./modules/faculty";
 import { adminEn } from "./modules/admin";
 import { libraryEn } from "./modules/library";
 import { virtualLabEn } from "./modules/virtual-lab";
+import { editorialEn } from "./modules/editorial";
 
 export const enDictionary = {
   ...sharedEn,
@@ -18,6 +19,7 @@ export const enDictionary = {
   ...adminEn,
   ...libraryEn,
   ...virtualLabEn,
+  ...editorialEn,
   "common.demoMode": "DEMO MODE",
   "common.demoNotice":
     "Fictional demo environment only — no real student, staff, payment, or official university records.",

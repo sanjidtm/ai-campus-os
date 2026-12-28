@@ -95,3 +95,164 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
+
+/* ==========================================================================
+   Milestone 8.1 — Scoped Public Website Editorial Design System
+   Applies ONLY to the 7 public routes via `.public-editorial` wrapper.
+   Portals, AI Digital Library, and AI Virtual Lab keep their navy/teal tokens.
+   ========================================================================== */
+.public-editorial {
+  --ed-cardinal: #8C1515;
+  --ed-cardinal-deep: #680F0F;
+  --ed-cardinal-soft: rgba(140, 21, 21, 0.08);
+  --ed-canvas: #FAF9F6;
+  --ed-canvas-alt: #F2EFE9;
+  --ed-surface: #FFFFFF;
+  --ed-ink: #1F1C18;
+  --ed-ink-muted: #5C554C;
+  --ed-rule: #E2DDD3;
+  --ed-gold: #B8862E;
+  --ed-hero-bg: #170C0C;
+  background-color: var(--ed-canvas);
+  color: var(--ed-ink);
+  /* Remap semantic tokens inside public editorial pages so UI primitives align seamlessly */
+  --primary: #8C1515;
+  --primary-foreground: #FFFFFF;
+  --secondary: #5E1414;
+  --secondary-foreground: #FFFFFF;
+  --accent: #C99A3E;
+  --accent-foreground: #1F1C18;
+  --background: #FAF9F6;
+  --foreground: #1F1C18;
+  --surface: #FFFFFF;
+  --surface-foreground: #1F1C18;
+  --muted: #F2EFE9;
+  --muted-foreground: #5C554C;
+  --border: #E2DDD3;
+}
+
+.dark .public-editorial {
+  --ed-cardinal: #D44D4D;
+  --ed-cardinal-deep: #8C1515;
+  --ed-cardinal-soft: rgba(212, 77, 77, 0.14);
+  --ed-canvas: #12100E;
+  --ed-canvas-alt: #181512;
+  --ed-surface: #1F1B17;
+  --ed-ink: #F5F2EC;
+  --ed-ink-muted: #BEB7AD;
+  --ed-rule: #332C25;
+  --ed-gold: #E0B45B;
+  --ed-hero-bg: #0D0707;
+  --primary: #C43B3B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #A63232;
+  --secondary-foreground: #FFFFFF;
+  --accent: #E0B45B;
+  --accent-foreground: #14110E;
+  --background: #12100E;
+  --foreground: #F5F2EC;
+  --surface: #1F1B17;
+  --surface-foreground: #F5F2EC;
+  --muted: #241F1B;
+  --muted-foreground: #BEB7AD;
+  --border: #332C25;
+}
+
+.font-editorial-serif {
+  font-family: var(--font-source-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
+html[lang="ml"] .font-editorial-serif {
+  font-family: var(--font-noto-sans-malayalam), var(--font-source-serif), system-ui, sans-serif;
+  line-height: 1.32;
+}
+
+/* Editorial hero entrance & scroll-cue animations */
+@keyframes edFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes edSlowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes edScrollBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes edGlowDrift {
+  0%, 100% {
+    opacity: 0.32;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(0, -10px, 0) scale(1.05);
+  }
+}
+
+.ed-hero-animate {
+  animation: edFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ed-hero-delay-1 {
+  animation-delay: 0.06s;
+}
+
+.ed-hero-delay-2 {
+  animation-delay: 0.14s;
+}
+
+.ed-hero-delay-3 {
+  animation-delay: 0.22s;
+}
+
+.ed-slow-zoom {
+  animation: edSlowZoom 22s ease-in-out infinite alternate;
+}
+
+.ed-scroll-cue {
+  animation: edScrollBob 2.2s ease-in-out infinite;
+}
+
+.ed-glow-drift {
+  animation: edGlowDrift 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ed-hero-animate,
+  .ed-slow-zoom,
+  .ed-scroll-cue,
+  .ed-glow-drift {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .ed-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

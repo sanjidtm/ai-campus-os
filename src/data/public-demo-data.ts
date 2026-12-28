@@ -261,7 +261,7 @@ export const DEMO_EVENTS_AND_NOTICES: readonly PublicEventItem[] = [
     locationLabel: "Virtual Lab Workspace (Preview)",
     departmentLabel: INSTITUTION_CONFIG.pilotDepartment.name,
     summary:
-      "Hands-on orientation introducing the upcoming Ohm's Law interactive simulator planned for Milestone 7.",
+      "Hands-on orientation introducing the interactive Ohm's Law simulator inside the AI Virtual Lab workspace.",
     isDemoContent: true,
   },
   {
@@ -280,7 +280,7 @@ export const DEMO_EVENTS_AND_NOTICES: readonly PublicEventItem[] = [
     title: "Digital Library Metadata Review (Sample Announcement)",
     category: "announcement",
     dateLabel: "Sample Date · Week 5",
-    locationLabel: "AI Library Module (Planned M6)",
+    locationLabel: "AI Digital Library Workspace",
     departmentLabel: INSTITUTION_CONFIG.pilotDepartment.name,
     summary:
       "Preview notice describing faculty-approved study material tagging prior to any future RAG integration.",

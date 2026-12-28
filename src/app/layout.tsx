@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Malayalam } from "next/font/google";
+import { Inter, Noto_Sans_Malayalam, Source_Serif_4 } from "next/font/google";
 import { AppProviders } from "@/components/shared/app-providers";
 import { THEME_INIT_SCRIPT } from "@/components/shared/theme-provider";
 import { INSTITUTION_CONFIG } from "@/config/institution";
@@ -9,6 +9,13 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -51,7 +58,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${notoSansMalayalam.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable} ${notoSansMalayalam.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

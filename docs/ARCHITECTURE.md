@@ -1,6 +1,6 @@
 # AI Campus OS — Architecture Summary
 
-> **Status:** Milestone 8 (Localization & Mobile Refinement) · **Mode:** DEMO MODE (fictional demo data only)
+> **Status:** Milestone 8.1 (Public Website Editorial Redesign) · **Mode:** DEMO MODE (fictional demo data only)
 
 ## Overview
 
@@ -50,6 +50,7 @@ src/
 │   └── not-found.tsx         # Branded 404 page
 ├── components/
 │   ├── ui/                   # Accessible reusable UI primitives (Button, Card, Badge, Input, etc.)
+│   ├── public/               # Milestone 8.1 editorial public components (IetMonogram, motion primitives, SVG artwork)
 │   ├── shared/               # Cross-app blocks (DemoModeBanner, CampusHeroVisual, ConfirmDeleteButton, ResponsiveTableRegion, etc.)
 │   └── layout/               # AppShell router switch, PublicShell (top nav + footer), SidebarNav, TopHeader
 ├── config/                   # Configurable institution, pilot department, site, portal shells & navigation

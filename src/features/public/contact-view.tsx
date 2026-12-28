@@ -2,14 +2,13 @@
 
 import * as React from "react";
 import { Building2, CheckCircle2, Mail, MapPin, Send, ShieldAlert } from "lucide-react";
+import { PageHeroBanner, Reveal } from "@/components/public/editorial-motion";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { PageHeader } from "@/components/shared/page-header";
 import { INSTITUTION_CONFIG } from "@/config/institution";
 import { useLocale } from "@/i18n/use-locale";
 
@@ -63,171 +62,195 @@ export function ContactView() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
-      <PageHeader
+    <div className="flex flex-col">
+      <PageHeroBanner
         eyebrow={t("contactPage.eyebrow")}
         title={t("contact.title")}
         description={t("contact.subtitle")}
       />
 
-      <Alert variant="warning" title={t("contactPage.noticeTitle")}>
-        {t("contactPage.noticeBody")}
-      </Alert>
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 lg:px-8">
+        <Reveal>
+          <Alert variant="warning" title={t("contactPage.noticeTitle")}>
+            {t("contactPage.noticeBody")}
+          </Alert>
+        </Reveal>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-5">
-          <CardHeader>
-            <CardTitle>{t("contactPage.detailsTitle")}</CardTitle>
-            <CardDescription>{t("contactPage.detailsDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm">
-            <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
-              <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-sky-200" />
-              <div className="min-w-0">
-                <p className="font-semibold text-foreground">{INSTITUTION_CONFIG.name}</p>
-                <p className="text-xs text-muted-foreground">{INSTITUTION_CONFIG.university}</p>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <div className="h-full border border-[var(--ed-rule)] border-t-4 border-t-[#8C1515] bg-[var(--ed-surface)] p-8 space-y-5">
+              <div>
+                <h2 className="font-editorial-serif text-2xl font-semibold text-[var(--ed-ink)]">
+                  {t("contactPage.detailsTitle")}
+                </h2>
+                <p className="mt-1.5 text-sm text-[var(--ed-ink-muted)]">
+                  {t("contactPage.detailsDesc")}
+                </p>
               </div>
-            </div>
 
-            <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-              <div className="min-w-0">
-                <p className="font-semibold text-foreground">{t("contactPage.addressLabel")}</p>
-                <p className="text-xs text-muted-foreground">{t("contactPage.addressPlaceholder")}</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 rounded-lg border border-border bg-background/60 p-3.5">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-              <div className="min-w-0">
-                <p className="font-semibold text-foreground">{t("contactPage.emailRefLabel")}</p>
-                <p className="font-mono text-xs text-secondary break-all">demo-enquiry@demo.edu</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{t("contactPage.emailRefNote")}</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 rounded-lg border border-accent/40 bg-accent/15 p-3 text-xs text-muted-foreground">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6F14] dark:text-[#F4D285]" />
-              <p>{t("contactPage.noPhonesNote")}</p>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="lg:col-span-7">
-          <CardHeader>
-            <CardTitle>{t("contactPage.formTitle")}</CardTitle>
-            <CardDescription>{t("contactPage.formDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              {submittedRef ? (
-                <Alert variant="success" title={t("contactPage.successTitle")}>
-                  <div className="space-y-1">
-                    <p className="flex items-center gap-1.5 font-medium text-foreground">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
-                      {t("contactPage.successHeading")}
-                    </p>
-                    <p>{tf("contactPage.successBody", { ref: submittedRef })}</p>
+              <div className="space-y-4 text-sm">
+                <div className="flex items-start gap-3 border-b border-[var(--ed-rule)] pb-4">
+                  <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8C1515] dark:text-[#E0B45B]" />
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[var(--ed-ink)]">{INSTITUTION_CONFIG.name}</p>
+                    <p className="text-xs text-[var(--ed-ink-muted)]">{INSTITUTION_CONFIG.university}</p>
                   </div>
-                </Alert>
-              ) : null}
+                </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="flex items-start gap-3 border-b border-[var(--ed-rule)] pb-4">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8C1515] dark:text-[#E0B45B]" />
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[var(--ed-ink)]">{t("contactPage.addressLabel")}</p>
+                    <p className="text-xs text-[var(--ed-ink-muted)]">{t("contactPage.addressPlaceholder")}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 border-b border-[var(--ed-rule)] pb-4">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8C1515] dark:text-[#E0B45B]" />
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[var(--ed-ink)]">{t("contactPage.emailRefLabel")}</p>
+                    <p className="font-mono text-xs text-[#8C1515] dark:text-[#E0B45B] break-all">
+                      demo-enquiry@demo.edu
+                    </p>
+                    <p className="text-xs text-[var(--ed-ink-muted)] mt-0.5">
+                      {t("contactPage.emailRefNote")}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 rounded-sm border border-[#B8862E]/40 bg-[#B8862E]/10 p-3.5 text-xs text-[var(--ed-ink-muted)]">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6118] dark:text-[#E0B45B]" />
+                  <p>{t("contactPage.noPhonesNote")}</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={100} className="lg:col-span-7">
+            <div className="border border-[var(--ed-rule)] border-t-4 border-t-[#B8862E] bg-[var(--ed-surface)] p-8">
+              <div className="mb-6">
+                <h2 className="font-editorial-serif text-2xl font-semibold text-[var(--ed-ink)]">
+                  {t("contactPage.formTitle")}
+                </h2>
+                <p className="mt-1.5 text-sm text-[var(--ed-ink-muted)]">
+                  {t("contactPage.formDesc")}
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                {submittedRef ? (
+                  <Alert variant="success" title={t("contactPage.successTitle")}>
+                    <div className="space-y-1">
+                      <p className="flex items-center gap-1.5 font-medium text-foreground">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                        {t("contactPage.successHeading")}
+                      </p>
+                      <p>{tf("contactPage.successBody", { ref: submittedRef })}</p>
+                    </div>
+                  </Alert>
+                ) : null}
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-name">{t("contactPage.nameLabel")}</Label>
+                    <Input
+                      id="contact-name"
+                      placeholder={t("contactPage.namePlaceholder")}
+                      value={name}
+                      hasError={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "contact-name-error" : undefined}
+                      className="rounded-sm"
+                      onChange={(event) => {
+                        setName(event.target.value);
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                    />
+                    {errors.name ? (
+                      <p id="contact-name-error" role="alert" className="text-xs font-medium text-danger">
+                        {errors.name}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-email">{t("contactPage.emailLabel")}</Label>
+                    <Input
+                      id="contact-email"
+                      type="email"
+                      placeholder={t("contactPage.emailPlaceholder")}
+                      value={email}
+                      hasError={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "contact-email-error" : undefined}
+                      className="rounded-sm"
+                      onChange={(event) => {
+                        setEmail(event.target.value);
+                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                    />
+                    {errors.email ? (
+                      <p id="contact-email-error" role="alert" className="text-xs font-medium text-danger">
+                        {errors.email}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+
                 <div className="space-y-1.5">
-                  <Label htmlFor="contact-name">{t("contactPage.nameLabel")}</Label>
-                  <Input
-                    id="contact-name"
-                    placeholder={t("contactPage.namePlaceholder")}
-                    value={name}
-                    hasError={Boolean(errors.name)}
-                    aria-describedby={errors.name ? "contact-name-error" : undefined}
+                  <Label htmlFor="contact-topic">{t("contactPage.topicLabel")}</Label>
+                  <Select
+                    id="contact-topic"
+                    value={topic}
+                    hasError={Boolean(errors.topic)}
+                    className="rounded-sm"
                     onChange={(event) => {
-                      setName(event.target.value);
-                      if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                      setTopic(event.target.value);
+                      if (errors.topic) setErrors((prev) => ({ ...prev, topic: undefined }));
                     }}
-                  />
-                  {errors.name ? (
-                    <p id="contact-name-error" role="alert" className="text-xs font-medium text-danger">
-                      {errors.name}
+                  >
+                    <option value="pilot">{t("contactPage.topicPilot")}</option>
+                    <option value="academics">{t("contactPage.topicAcademics")}</option>
+                    <option value="portal">{t("contactPage.topicPortal")}</option>
+                    <option value="general">{t("contactPage.topicGeneral")}</option>
+                  </Select>
+                  {errors.topic ? (
+                    <p role="alert" className="text-xs font-medium text-danger">
+                      {errors.topic}
                     </p>
                   ) : null}
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="contact-email">{t("contactPage.emailLabel")}</Label>
-                  <Input
-                    id="contact-email"
-                    type="email"
-                    placeholder={t("contactPage.emailPlaceholder")}
-                    value={email}
-                    hasError={Boolean(errors.email)}
-                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                  <Label htmlFor="contact-message">{t("contactPage.messageLabel")}</Label>
+                  <Textarea
+                    id="contact-message"
+                    rows={4}
+                    placeholder={t("contactPage.messagePlaceholder")}
+                    value={message}
+                    hasError={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "contact-message-error" : undefined}
+                    className="rounded-sm"
                     onChange={(event) => {
-                      setEmail(event.target.value);
-                      if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      setMessage(event.target.value);
+                      if (errors.message) {
+                        setErrors((prev) => ({ ...prev, message: undefined }));
+                      }
                     }}
                   />
-                  {errors.email ? (
-                    <p id="contact-email-error" role="alert" className="text-xs font-medium text-danger">
-                      {errors.email}
+                  {errors.message ? (
+                    <p id="contact-message-error" role="alert" className="text-xs font-medium text-danger">
+                      {errors.message}
                     </p>
                   ) : null}
                 </div>
-              </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="contact-topic">{t("contactPage.topicLabel")}</Label>
-                <Select
-                  id="contact-topic"
-                  value={topic}
-                  hasError={Boolean(errors.topic)}
-                  onChange={(event) => {
-                    setTopic(event.target.value);
-                    if (errors.topic) setErrors((prev) => ({ ...prev, topic: undefined }));
-                  }}
-                >
-                  <option value="pilot">{t("contactPage.topicPilot")}</option>
-                  <option value="academics">{t("contactPage.topicAcademics")}</option>
-                  <option value="portal">{t("contactPage.topicPortal")}</option>
-                  <option value="general">{t("contactPage.topicGeneral")}</option>
-                </Select>
-                {errors.topic ? (
-                  <p role="alert" className="text-xs font-medium text-danger">
-                    {errors.topic}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="contact-message">{t("contactPage.messageLabel")}</Label>
-                <Textarea
-                  id="contact-message"
-                  rows={4}
-                  placeholder={t("contactPage.messagePlaceholder")}
-                  value={message}
-                  hasError={Boolean(errors.message)}
-                  aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  onChange={(event) => {
-                    setMessage(event.target.value);
-                    if (errors.message) {
-                      setErrors((prev) => ({ ...prev, message: undefined }));
-                    }
-                  }}
-                />
-                {errors.message ? (
-                  <p id="contact-message-error" role="alert" className="text-xs font-medium text-danger">
-                    {errors.message}
-                  </p>
-                ) : null}
-              </div>
-
-              <Button type="submit" variant="default">
-                <Send className="h-4 w-4" />
-                {t("contactPage.submitBtn")}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+                <Button type="submit" variant="default" className="rounded-sm px-6">
+                  <Send className="h-4 w-4" />
+                  {t("contactPage.submitBtn")}
+                </Button>
+              </form>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </div>
   );

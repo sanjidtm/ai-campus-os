@@ -27,6 +27,7 @@ All 8 modules (70 App Router routes covering all 63 main blueprint screen areas)
 | Central Admin Portal | `modules/admin.ts` | All 12 screens including CRUD forms, inline validation, filter controls, metadata sync notices, settings & reports |
 | AI Digital Library | `modules/library.ts` | All 6 screens including search/filters, empty states, sample PDF viewer toolbar/search/notes, canned AI chat disclaimer/citations, My Library |
 | AI Virtual Lab | `modules/virtual-lab.ts` | All 7 screens + Ohm's Law SVG schematic & V–I curve chart, localized validation errors (`0`, negative, empty, out-of-range), CSV/TXT/Print reports, progress checklist |
+| Editorial Public Website (M8.1) | `modules/editorial.ts` | Redesigned header/dropdowns, hero, 12 homepage sections (incl. Research/Campus Life/Admissions demo sections), footer, and inner-page banner strings |
 
 Exact EN/ML key parity is enforced at compile time via `Record<keyof typeof modEn, string>`. Language preference persists solely in `localStorage` under `ai-campus-os.locale`, updates `<html lang="en|ml">`, and never resets demo data, logs out the user, or changes the current route.
 
